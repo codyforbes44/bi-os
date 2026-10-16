@@ -1,0 +1,2 @@
+ALTER TABLE public.pc_connections ADD COLUMN IF NOT EXISTS inventory jsonb;
+COMMENT ON COLUMN public.pc_connections.inventory IS 'Read-only hardware inventory reported by the Windows companion (no serial numbers)';

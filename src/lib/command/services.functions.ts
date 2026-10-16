@@ -27,11 +27,11 @@ export const readCommand = createServerFn({method:'POST'}).middleware([requireSu
  const events:CalendarEvent[]=results[1].status==='fulfilled'?dedupeEvents((results[1].value.items||[]).filter((e:any)=>e.status!=='cancelled'&&e.start).map((e:any)=>({id:String(e.id),title:e.summary||'Untitled event',start:e.start.dateTime||e.start.date,end:e.end?.dateTime||e.end?.date||'',location:e.location||'',url:e.htmlLink}))):[];
  const domains=results[2].status==='fulfilled'?results[2].value.data||[]:[];
  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
- const {data:pc}=await supabaseAdmin.from('pc_connections').select('readings,updated_at').eq('user_id',context.userId).maybeSingle();
+ const {data:pc}=await supabaseAdmin.from('pc_connections').select('readings,inventory,updated_at').eq('user_id',context.userId).maybeSingle();
  return {owner:true,entries:entries||[],mail,events,services,pc,unread:mail.filter((m:any)=>m.unread).length,domains:domains.filter((d:any)=>d.status==='verified').map((d:any)=>d.name)};
 });
 
-export const saveEntry=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.string().uuid().optional(),kind:z.enum(['task','project','contact','settings','video','focus','chat','draft']),title:z.string().max(400),payload:z.record(z.any()).default({})})).handler(async({context,data})=>{
+export const saveEntry=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.string().uuid().optional(),kind:z.enum(['task','project','contact','settings','video','focus','chat','draft','app']),title:z.string().max(400),payload:z.record(z.any()).default({})})).handler(async({context,data})=>{
  const {data:owner}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'owner'});if(!owner)throw new Error('Owner access required');
  const payload=data.kind==='settings'?settingsSchema.parse(data.payload):data.payload;
  let id=data.id;if(data.kind==='settings'){const existing=await context.supabase.from('command_entries').select('id').eq('kind','settings').eq('user_id',context.userId).order('created_at',{ascending:false}).limit(1).maybeSingle();if(existing.error)throw new Error(existing.error.message);id=existing.data?.id;}

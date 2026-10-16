@@ -36,6 +36,13 @@
       "when": 1792124853856,
       "tag": "0004_drive_sync",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792128797579,
+      "tag": "0005_0005_pc_inventory",
+      "breakpoints": true
     }
   ]
 }

@@ -1,6 +1,7 @@
 # Command center
 - [x] Document the new-OS first-release specification, dependency register and local-service contract in docs/operating-system/.
-- [ ] Finalize native OS hardware target and essential Windows application inventory — awaiting Cody’s PC specifications and daily-workflow list.
+- [ ] Finalize native OS hardware target — hardware inventory is now auto-collected by the companion (System Monitoring shows it once it runs); record the real specs from Cody's PC.
+- [x] Add Apps & Workflows page (/inventory) so Cody records each essential Windows app, its purpose and whether it is required — list still to be filled in by Cody.
 - [x] Add location, email, calendar and playlist source settings; wire weather, clock, inbox, sending defaults, calendar and persistent playlist playback; validate rules and editing controls.
 - [ ] Verify source saving and reload as owner — no auth user exists; Cody must sign in first.
 - [x] Build nine portrait screens and persistent controls.
@@ -14,7 +15,8 @@
 - [ ] Verify signed-in saved-data and service flows — waiting for Cody to sign in; no auth user exists yet.
 - [ ] Verify email sending and Calendar writes — waiting for explicit approval for external test actions and a Resend sender.
 - [ ] Verify YouTube playback with Cody’s chosen video — waiting for owner sign-in and a video link.
-- [ ] Verify hardware readings — waiting for companion execution on Cody’s Windows PC.
+- [ ] Verify hardware readings — companion script verified end-to-end with a simulated reading (readings, process list and inventory all land); waiting for the real run on Cody's Windows PC.
+- [ ] Run companion v2 on the PC (sends readings, process list and one-time hardware inventory) — Cody: download from System Monitoring and keep the PowerShell window open.
 - [ ] Assess private YouTube playlists — waiting for authorization scope approval; not connected.
 
 - [x] Dashboard, Desktop, Task Manager, OS Settings, Drive sync log
