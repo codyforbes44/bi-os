@@ -1,7 +1,7 @@
 import { UpdatePill } from './update-pill';
 import { Link,useLocation } from '@tanstack/react-router';
 import { useState,type ReactNode } from 'react';
-import { Gauge,AppWindow,ListChecks,SlidersHorizontal,HardDrive,LayoutGrid,CalendarDays,Mail,Music2,ChartNoAxesCombined,ContactRound,Monitor,Settings2,Sparkles,Search,Bell,CloudSun,Wifi,Maximize,LogOut,ArrowUpRight,ChevronRight,Headphones,Volume2,ListMusic,Blocks,Table2,ShieldCheck } from 'lucide-react';
+import { Gauge,AppWindow,ListChecks,SlidersHorizontal,HardDrive,LayoutGrid,CalendarDays,Mail,Music2,ChartNoAxesCombined,ContactRound,Monitor,Settings2,Sparkles,Search,Bell,CloudSun,Wifi,Maximize,LogOut,ArrowUpRight,ChevronRight,Headphones,Volume2,ListMusic,Blocks,Table2,ShieldCheck,Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { lovable } from '@/integrations/lovable';
 import { supabase } from '@/integrations/supabase/client';
@@ -11,7 +11,7 @@ import { telemetryIsFresh } from '@/lib/command/rules';
 import mountain from '@/assets/focus-landscape.jpg';
 import { formatClock, formatDay, formatTime, formatDateTime, formatZoneName, dayKey } from '@/lib/time/format';
 import { toast } from 'sonner';
-const navigation=[['/dashboard','Dashboard',Gauge],['/','Overview',LayoutGrid],['/calendar','Calendar & Tasks',CalendarDays],['/communications','Communications',Mail],['/media','Media',Music2],['/drive','Drive',HardDrive],['/sheets','Sheets',Table2],['/analytics','Analytics & Insights',ChartNoAxesCombined],['/contacts','Contacts & CRM',ContactRound],['/system','System Monitoring',Monitor],['/assistant','AI Assistant',Sparkles],['/settings','Settings',Settings2]] as const;
+const navigation=[['/dashboard','Dashboard',Gauge],['/','Overview',LayoutGrid],['/calendar','Calendar & Tasks',CalendarDays],['/communications','Communications',Mail],['/media','Media',Music2],['/drive','Drive',HardDrive],['/sheets','Sheets',Table2],['/browser','Browser',Globe],['/analytics','Analytics & Insights',ChartNoAxesCombined],['/contacts','Contacts & CRM',ContactRound],['/system','System Monitoring',Monitor],['/assistant','AI Assistant',Sparkles],['/settings','Settings',Settings2]] as const;
 const osNavigation=[['/os/desktop','Desktop',AppWindow],['/os/tasks','Task Manager',ListChecks],['/inventory','Apps & Workflows',Blocks],['/os/replacement','Windows Replacement',ShieldCheck],['/os/settings','OS Settings',SlidersHorizontal]] as const;
 const allNav=[...navigation,...osNavigation];
 export function CommandShell({children}:{children:ReactNode}){

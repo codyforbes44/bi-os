@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnalyticsRouteImport } from './routes/analytics'
 import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as BrowserRouteImport } from './routes/browser'
 import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as CommunicationsRouteImport } from './routes/communications'
 import { Route as ContactsRouteImport } from './routes/contacts'
@@ -43,6 +44,11 @@ const AnalyticsRoute = AnalyticsRouteImport.update({
 const AssistantRoute = AssistantRouteImport.update({
   id: '/assistant',
   path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrowserRoute = BrowserRouteImport.update({
+  id: '/browser',
+  path: '/browser',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalendarRoute = CalendarRouteImport.update({
@@ -135,6 +141,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
   '/assistant': typeof AssistantRoute
+  '/browser': typeof BrowserRoute
   '/calendar': typeof CalendarRoute
   '/communications': typeof CommunicationsRoute
   '/contacts': typeof ContactsRoute
@@ -157,6 +164,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
   '/assistant': typeof AssistantRoute
+  '/browser': typeof BrowserRoute
   '/calendar': typeof CalendarRoute
   '/communications': typeof CommunicationsRoute
   '/contacts': typeof ContactsRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
   '/assistant': typeof AssistantRoute
+  '/browser': typeof BrowserRoute
   '/calendar': typeof CalendarRoute
   '/communications': typeof CommunicationsRoute
   '/contacts': typeof ContactsRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/'
     | '/analytics'
     | '/assistant'
+    | '/browser'
     | '/calendar'
     | '/communications'
     | '/contacts'
@@ -226,6 +236,7 @@ export interface FileRouteTypes {
     | '/'
     | '/analytics'
     | '/assistant'
+    | '/browser'
     | '/calendar'
     | '/communications'
     | '/contacts'
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/'
     | '/analytics'
     | '/assistant'
+    | '/browser'
     | '/calendar'
     | '/communications'
     | '/contacts'
@@ -271,6 +283,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnalyticsRoute: typeof AnalyticsRoute
   AssistantRoute: typeof AssistantRoute
+  BrowserRoute: typeof BrowserRoute
   CalendarRoute: typeof CalendarRoute
   CommunicationsRoute: typeof CommunicationsRoute
   ContactsRoute: typeof ContactsRoute
@@ -311,6 +324,13 @@ declare module '@tanstack/react-router' {
       path: '/assistant'
       fullPath: '/assistant'
       preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/browser': {
+      id: '/browser'
+      path: '/browser'
+      fullPath: '/browser'
+      preLoaderRoute: typeof BrowserRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calendar': {
@@ -439,6 +459,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnalyticsRoute: AnalyticsRoute,
   AssistantRoute: AssistantRoute,
+  BrowserRoute: BrowserRoute,
   CalendarRoute: CalendarRoute,
   CommunicationsRoute: CommunicationsRoute,
   ContactsRoute: ContactsRoute,

@@ -31,7 +31,7 @@ export const readCommand = createServerFn({method:'POST'}).middleware([requireSu
  return {owner:true,entries:entries||[],mail,events,services,pc,unread:mail.filter((m:any)=>m.unread).length,domains:domains.filter((d:any)=>d.status==='verified').map((d:any)=>d.name)};
 });
 
-export const saveEntry=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.string().uuid().optional(),kind:z.enum(['task','project','contact','settings','video','focus','chat','draft','app']),title:z.string().max(400),payload:z.record(z.any()).default({})})).handler(async({context,data})=>{
+export const saveEntry=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.string().uuid().optional(),kind:z.enum(['task','project','contact','settings','video','focus','chat','draft','app','bookmark','history']),title:z.string().max(400),payload:z.record(z.any()).default({})})).handler(async({context,data})=>{
  const {data:owner}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'owner'});if(!owner)throw new Error('Owner access required');
  const payload=data.kind==='settings'?settingsSchema.parse(data.payload):data.payload;
  let id=data.id;if(data.kind==='settings'){const existing=await context.supabase.from('command_entries').select('id').eq('kind','settings').eq('user_id',context.userId).order('created_at',{ascending:false}).limit(1).maybeSingle();if(existing.error)throw new Error(existing.error.message);id=existing.data?.id;}
