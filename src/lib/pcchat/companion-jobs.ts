@@ -55,4 +55,4 @@ while ($true) {
 `.replace('PROTECTEDLIST', PROTECTED_PROCESSES.map((p) => `'${p}'`).join(','));
 
 /** Builds the job loop around the existing telemetry block. */
-export const companionLoop = (telemetryBlock: string) => COMPANION_JOBS_PS.replace('SENDTELEMETRY', telemetryBlock);
+export const companionLoop = (telemetryBlock: string) => COMPANION_JOBS_PS.replace('SENDTELEMETRY', () => telemetryBlock);
