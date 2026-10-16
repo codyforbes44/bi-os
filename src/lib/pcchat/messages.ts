@@ -32,7 +32,7 @@ export function evaluateAlerts(input: AlertInput, state: AlertState, now: number
   if (100 - input.disk < DISK_FREE_ALERT_PCT) due.push('disk');
   if (input.restartPending) due.push('restart');
   const lastSent = { ...state.lastSent };
-  const send = due.filter((k) => !(lastSent[k] && now - lastSent[k]! < ALERT_COOLDOWN_MS));
+  const send = due.filter((k) => !(lastSent[k] !== undefined && now - lastSent[k]! < ALERT_COOLDOWN_MS));
   for (const k of send) lastSent[k] = now;
   return { send, state: { ramHighSince, lastSent } };
 }
