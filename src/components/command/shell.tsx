@@ -6,6 +6,7 @@ import {
   Gauge,
   AppWindow,
   ListChecks,
+  MessagesSquare,
   SlidersHorizontal,
   HardDrive,
   LayoutGrid,
@@ -67,6 +68,7 @@ const navigation = [
 const osNavigation = [
   ["/os/desktop", "Desktop", AppWindow],
   ["/os/tasks", "Task Manager", ListChecks],
+  ["/pc-chat", "PC Chat", MessagesSquare],
   ["/inventory", "Apps & Workflows", Blocks],
   ["/os/replacement", "Windows Replacement", ShieldCheck],
   ["/os/settings", "OS Settings", SlidersHorizontal],

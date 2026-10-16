@@ -65,9 +65,8 @@ function ChatWindow({ initial, pcOnline }: { initial: UIMessage[]; pcOnline: boo
   return (
     <div className="pcchat">
       <PageHeading
-        eyebrow="SYSTEM"
         title="PC Chat"
-        text={pcOnline ? "Ask about your PC — answers use its live readings." : "Your PC companion is offline — answers use the last readings it sent."}
+        description={pcOnline ? "Ask about your PC — answers use its live readings." : "Your PC companion is offline — answers use the last readings it sent."}
         action={
           <Button type="button" variant="outline" onClick={clear} disabled={busy || !messages.length}>
             <RotateCcw /> New chat

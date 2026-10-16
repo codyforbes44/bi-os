@@ -20,6 +20,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DriveRouteImport } from './routes/drive'
 import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as MediaRouteImport } from './routes/media'
+import { Route as PcChatRouteImport } from './routes/pc-chat'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SheetsRouteImport } from './routes/sheets'
 import { Route as SystemRouteImport } from './routes/system'
@@ -85,6 +86,11 @@ const InventoryRoute = InventoryRouteImport.update({
 const MediaRoute = MediaRouteImport.update({
   id: '/media',
   path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PcChatRoute = PcChatRouteImport.update({
+  id: '/pc-chat',
+  path: '/pc-chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -155,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/drive': typeof DriveRoute
   '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
+  '/pc-chat': typeof PcChatRoute
   '/settings': typeof SettingsRoute
   '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
@@ -179,6 +186,7 @@ export interface FileRoutesByTo {
   '/drive': typeof DriveRoute
   '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
+  '/pc-chat': typeof PcChatRoute
   '/settings': typeof SettingsRoute
   '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
@@ -204,6 +212,7 @@ export interface FileRoutesById {
   '/drive': typeof DriveRoute
   '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
+  '/pc-chat': typeof PcChatRoute
   '/settings': typeof SettingsRoute
   '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
     | '/drive'
     | '/inventory'
     | '/media'
+    | '/pc-chat'
     | '/settings'
     | '/sheets'
     | '/system'
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
     | '/drive'
     | '/inventory'
     | '/media'
+    | '/pc-chat'
     | '/settings'
     | '/sheets'
     | '/system'
@@ -278,6 +289,7 @@ export interface FileRouteTypes {
     | '/drive'
     | '/inventory'
     | '/media'
+    | '/pc-chat'
     | '/settings'
     | '/sheets'
     | '/system'
@@ -303,6 +315,7 @@ export interface RootRouteChildren {
   DriveRoute: typeof DriveRoute
   InventoryRoute: typeof InventoryRoute
   MediaRoute: typeof MediaRoute
+  PcChatRoute: typeof PcChatRoute
   SettingsRoute: typeof SettingsRoute
   SheetsRoute: typeof SheetsRoute
   SystemRoute: typeof SystemRoute
@@ -393,6 +406,13 @@ declare module '@tanstack/react-router' {
       path: '/media'
       fullPath: '/media'
       preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pc-chat': {
+      id: '/pc-chat'
+      path: '/pc-chat'
+      fullPath: '/pc-chat'
+      preLoaderRoute: typeof PcChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -487,6 +507,7 @@ const rootRouteChildren: RootRouteChildren = {
   DriveRoute: DriveRoute,
   InventoryRoute: InventoryRoute,
   MediaRoute: MediaRoute,
+  PcChatRoute: PcChatRoute,
   SettingsRoute: SettingsRoute,
   SheetsRoute: SheetsRoute,
   SystemRoute: SystemRoute,
