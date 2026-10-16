@@ -41,6 +41,7 @@ import {
 
 const ICONS: Record<string, LucideIcon> = {
   browser: Globe,
+  pcchat: Cpu,
   media: Music2,
   drive: HardDrive,
   dashboard: LayoutGrid,
