@@ -68,11 +68,15 @@ export const getPcStatus = createServerFn({ method: 'POST' })
   .handler(async ({ context }) => {
     await requireOwner(context);
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-    const { data } = await supabaseAdmin.from('pc_connections').select('readings,history,updated_at').eq('user_id', context.userId).maybeSingle();
+    const { data, error } = await supabaseAdmin.from('pc_connections').select('readings,history,updated_at,inventory').eq('user_id', context.userId).maybeSingle();
+    if (error) throw new Error(error.message);
     if (!data) return null;
     const r = (data.readings ?? {}) as { cpu?: number | null; ram?: number; disk?: number; network?: number | null };
+    const inventory = data.inventory as { ramTotalGb?: unknown } | null;
+    const total = inventory?.ramTotalGb;
     return {
       updatedAt: data.updated_at,
+      memoryTotalGb: typeof total === 'number' && Number.isFinite(total) && total > 0 ? total : null,
       now: { cpu: r.cpu ?? null, ram: r.ram ?? null, disk: r.disk ?? null, network: r.network ?? null },
       history: (Array.isArray(data.history) ? data.history : []) as unknown as HistoryPoint[],
     };
