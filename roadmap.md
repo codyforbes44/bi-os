@@ -22,3 +22,5 @@
 - [x] Dashboard, Desktop, Task Manager, OS Settings, Drive sync log
 - [ ] Native local drive (blocked: separate OS project)
 - [ ] Re-download Windows companion to send process list (blocked: needs Cody on the PC)
+
+- Sheets page: Excel/CSV open from Drive or device, edit, save back to Drive (done, verified end-to-end)
