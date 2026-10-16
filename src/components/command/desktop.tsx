@@ -60,8 +60,8 @@ export function DesktopScreen() {
     <div className={`launcher wall-${layout.wallpaper}`} onKeyDown={onKey}>
       <header className="launcher-status">
         <div className="min-w-0">
-          <strong>{formatClock(c.now, c.timeZone, c.clockFormat)}</strong>
-          <span>{c.now.toLocaleDateString('en-US', { timeZone: c.timeZone, weekday: 'long', month: 'short', day: 'numeric' })}</span>
+          <strong>{c.now ? formatClock(c.now, c.timeZone, c.clockFormat) : '\u00a0'}</strong>
+          <span>{c.now && c.now.toLocaleDateString('en-US', { timeZone: c.timeZone, weekday: 'long', month: 'short', day: 'numeric' })}</span>
         </div>
         <div className="launcher-indicators">
           <span title={online ? 'Internet connected' : 'Offline'}>{online ? <Wifi /> : <WifiOff />}</span>
