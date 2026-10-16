@@ -1,3 +1,4 @@
+import type React from "react";
 import { useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
@@ -64,7 +65,7 @@ export function DriveScreen() {
   const download = async (i: Item) => { try { const { url } = await sign({ data: { id: i.id, download: true } }); window.location.assign(url); } catch (e) { toast.error(String(e)); } };
   const rename = (i: Item) => { const n = window.prompt('Rename', i.name); if (n && n !== i.name) void run(() => update({ data: { id: i.id, name: n } }), 'Renamed'); };
   const newFolder = () => { const n = window.prompt('Folder name'); if (n) void run(() => mkdir({ data: { name: n, parentId: folder === TRASH ? null : folder } }), 'Folder created'); };
-  const tree = (parent: string | null, depth = 0): JSX.Element[] => live.filter(i => i.type === 'folder' && i.parent_id === parent).sort((a, b) => a.name.localeCompare(b.name)).flatMap(f => [
+  const tree = (parent: string | null, depth = 0): React.ReactElement[] => live.filter(i => i.type === 'folder' && i.parent_id === parent).sort((a, b) => a.name.localeCompare(b.name)).flatMap(f => [
     <button type="button" key={f.id} className={`drive-tree-item ${folder === f.id ? 'active' : ''}`} style={{ paddingLeft: 10 + depth * 14 }} onClick={() => { setSearch(''); setFolder(f.id); }}><Folder size={14}/><span>{f.name}</span></button>,
     ...tree(f.id, depth + 1)]);
 

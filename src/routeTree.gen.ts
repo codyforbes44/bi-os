@@ -15,6 +15,7 @@ import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as CommunicationsRouteImport } from './routes/communications'
 import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as DriveRouteImport } from './routes/drive'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SystemRouteImport } from './routes/system'
@@ -51,6 +52,11 @@ const ContactsRoute = ContactsRouteImport.update({
   path: '/contacts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DriveRoute = DriveRouteImport.update({
+  id: '/drive',
+  path: '/drive',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MediaRoute = MediaRouteImport.update({
   id: '/media',
   path: '/media',
@@ -84,6 +90,7 @@ export interface FileRoutesByFullPath {
   '/calendar': typeof CalendarRoute
   '/communications': typeof CommunicationsRoute
   '/contacts': typeof ContactsRoute
+  '/drive': typeof DriveRoute
   '/media': typeof MediaRoute
   '/settings': typeof SettingsRoute
   '/system': typeof SystemRoute
@@ -97,6 +104,7 @@ export interface FileRoutesByTo {
   '/calendar': typeof CalendarRoute
   '/communications': typeof CommunicationsRoute
   '/contacts': typeof ContactsRoute
+  '/drive': typeof DriveRoute
   '/media': typeof MediaRoute
   '/settings': typeof SettingsRoute
   '/system': typeof SystemRoute
@@ -111,6 +119,7 @@ export interface FileRoutesById {
   '/calendar': typeof CalendarRoute
   '/communications': typeof CommunicationsRoute
   '/contacts': typeof ContactsRoute
+  '/drive': typeof DriveRoute
   '/media': typeof MediaRoute
   '/settings': typeof SettingsRoute
   '/system': typeof SystemRoute
@@ -126,6 +135,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/communications'
     | '/contacts'
+    | '/drive'
     | '/media'
     | '/settings'
     | '/system'
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/communications'
     | '/contacts'
+    | '/drive'
     | '/media'
     | '/settings'
     | '/system'
@@ -152,6 +163,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/communications'
     | '/contacts'
+    | '/drive'
     | '/media'
     | '/settings'
     | '/system'
@@ -166,6 +178,7 @@ export interface RootRouteChildren {
   CalendarRoute: typeof CalendarRoute
   CommunicationsRoute: typeof CommunicationsRoute
   ContactsRoute: typeof ContactsRoute
+  DriveRoute: typeof DriveRoute
   MediaRoute: typeof MediaRoute
   SettingsRoute: typeof SettingsRoute
   SystemRoute: typeof SystemRoute
@@ -217,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/drive': {
+      id: '/drive'
+      path: '/drive'
+      fullPath: '/drive'
+      preLoaderRoute: typeof DriveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/media': {
       id: '/media'
       path: '/media'
@@ -262,6 +282,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarRoute: CalendarRoute,
   CommunicationsRoute: CommunicationsRoute,
   ContactsRoute: ContactsRoute,
+  DriveRoute: DriveRoute,
   MediaRoute: MediaRoute,
   SettingsRoute: SettingsRoute,
   SystemRoute: SystemRoute,
