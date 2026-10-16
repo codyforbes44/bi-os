@@ -143,7 +143,7 @@ export function DashboardScreen() {
                 {!events.length && <span className="muted">No upcoming events</span>}
               </>
             ) : (
-              <Unavailable text="Calendar unavailable" onRetry={() => void c.refresh()} />
+              !c.data && c.loading ? <span className="muted">Loading…</span> : <Unavailable text="Calendar unavailable" onRetry={() => void c.refresh()} />
             )}
           </Link>
           <Link to="/communications" className="dash-card">
@@ -165,7 +165,7 @@ export function DashboardScreen() {
                 ))}
               </>
             ) : (
-              <Unavailable text="Gmail unavailable" onRetry={() => void c.refresh()} />
+              !c.data && c.loading ? <span className="muted">Loading…</span> : <Unavailable text="Gmail unavailable" onRetry={() => void c.refresh()} />
             )}
           </Link>
           <Link to="/drive" className="dash-card">
@@ -193,7 +193,7 @@ export function DashboardScreen() {
                   </div>
                 ))}
               </>
-            ) : drive.isLoading ? (
+            ) : drive.isLoading || (!c.data && c.loading) ? (
               <span className="muted">Loading…</span>
             ) : (
               <Unavailable text="Drive unavailable" onRetry={() => void drive.refetch()} />
