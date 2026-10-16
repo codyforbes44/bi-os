@@ -2,11 +2,11 @@ import { createServerFn } from '@tanstack/react-start';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
 import { locationSchema, normalizeSettings, settingsSchema } from './settings';
+import { isOwner, requireOwner } from './owner';
 import { dedupeEvents, startOfToday, type CalendarEvent } from '@/lib/time/format';
 
 export const readCommand = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async ({context}) => {
- const {data:owner,error:roleError} = await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'owner'});
- if(roleError || !owner) return {owner:false,entries:[],mail:[],events:[],services:[],pc:null,unread:0};
+  if(!(await isOwner(context))) return {owner:false,entries:[],mail:[],events:[],services:[],pc:null,unread:0};
  const {data:entries,error} = await context.supabase.from('command_entries').select('*').order('created_at',{ascending:false});
  if(error) throw new Error(error.message);
  const settings=normalizeSettings(entries?.find(e=>e.kind==='settings')?.payload);
@@ -32,7 +32,7 @@ export const readCommand = createServerFn({method:'POST'}).middleware([requireSu
 });
 
 export const saveEntry=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.string().uuid().optional(),kind:z.enum(['task','project','contact','settings','video','focus','chat','draft','app','bookmark','history','launcher']),title:z.string().max(400),payload:z.record(z.any()).default({})})).handler(async({context,data})=>{
- const {data:owner}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'owner'});if(!owner)throw new Error('Owner access required');
+ await requireOwner(context);
  const payload=data.kind==='settings'?settingsSchema.parse(data.payload):data.payload;
  let id=data.id;if(data.kind==='settings'){const existing=await context.supabase.from('command_entries').select('id').eq('kind','settings').eq('user_id',context.userId).order('created_at',{ascending:false}).limit(1).maybeSingle();if(existing.error)throw new Error(existing.error.message);id=existing.data?.id;}
  const row={kind:data.kind,title:data.title,payload,user_id:context.userId}; const result=id?await context.supabase.from('command_entries').update(row).eq('id',id).select().single():await context.supabase.from('command_entries').insert(row).select().single();if(result.error)throw new Error(result.error.message);return result.data;
@@ -40,7 +40,7 @@ export const saveEntry=createServerFn({method:'POST'}).middleware([requireSupaba
 export const deleteEntry=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.string().uuid()})).handler(async({context,data})=>{const r=await context.supabase.from('command_entries').delete().eq('id',data.id);if(r.error)throw new Error(r.error.message);return {ok:true};});
 
 export const sendEmail=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({service:z.enum(['gmail','resend']),to:z.string().email(),subject:z.string().min(1).max(300),text:z.string().min(1).max(50000),from:z.string().email().optional(),confirmed:z.literal(true)})).handler(async({context,data})=>{
- const {data:owner}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'owner'});if(!owner)throw new Error('Owner access required');
+ await requireOwner(context);
  const key=process.env['LOVABLE_API_KEY'];const connection=process.env[data.service==='gmail'?'GOOGLE_MAIL_API_KEY':'RESEND_API_KEY'];if(!key||!connection)throw new Error('Email service not connected');
  let body:object;
  if(data.service==='gmail'){const subject='=?UTF-8?B?'+btoa(String.fromCharCode(...new TextEncoder().encode(data.subject)))+'?=';const raw=`To: ${data.to}\r\nSubject: ${subject}\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n${data.text}`;body={raw:btoa(String.fromCharCode(...new TextEncoder().encode(raw))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};}
@@ -49,7 +49,7 @@ export const sendEmail=createServerFn({method:'POST'}).middleware([requireSupaba
  if(!r.ok){const text=await r.text();console.error(`Email [${r.status}] ${text}`);throw new Error(`Email [${r.status}]: ${text}`);}return {ok:true};
 });
 export const createEvent=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({title:z.string().min(1).max(300),start:z.string().datetime(),end:z.string().datetime(),confirmed:z.literal(true)}).refine(d=>Date.parse(d.end)>Date.parse(d.start),'End must follow start')).handler(async({context,data})=>{
- const {data:owner}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'owner'});if(!owner)throw new Error('Owner access required');const key=process.env['LOVABLE_API_KEY'];const connection=process.env['GOOGLE_CALENDAR_API_KEY'];if(!key||!connection)throw new Error('Calendar is not connected');
+ await requireOwner(context);const key=process.env['LOVABLE_API_KEY'];const connection=process.env['GOOGLE_CALENDAR_API_KEY'];if(!key||!connection)throw new Error('Calendar is not connected');
  const saved=await context.supabase.from('command_entries').select('payload').eq('kind','settings').order('created_at',{ascending:false}).limit(1).maybeSingle();if(saved.error)throw new Error(saved.error.message);const settings=normalizeSettings(saved.data?.payload);
  const r=await fetch(`https://connector-gateway.lovable.dev/google_calendar/calendar/v3/calendars/${encodeURIComponent(settings.calendarId)}/events`,{method:'POST',headers:{Authorization:`Bearer ${key}`,'X-Connection-Api-Key':connection,'Content-Type':'application/json'},body:JSON.stringify({summary:data.title,start:{dateTime:data.start,timeZone:settings.location.timeZone},end:{dateTime:data.end,timeZone:settings.location.timeZone}})});if(!r.ok){const b=await r.text();console.error(`Calendar [${r.status}] ${b}`);throw new Error(`Calendar [${r.status}]: ${b}`);}return {ok:true};
 });
@@ -57,4 +57,4 @@ export const searchLocations=createServerFn({method:'GET'}).inputValidator(z.obj
  const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?${new URLSearchParams({name:data.query,count:'8',language:'en',format:'json'})}`);if(!r.ok)throw new Error('Location search is unavailable');const d=await r.json();return (d.results||[]).map((v:any)=>({name:[v.name,v.admin1,v.country].filter(Boolean).join(', '),latitude:v.latitude,longitude:v.longitude,timeZone:v.timezone||'UTC'}));
 });
 export const getWeather=createServerFn({method:'GET'}).inputValidator(z.object({location:locationSchema,temperatureUnit:z.enum(['fahrenheit','celsius'])})).handler(async({data})=>{try{const params=new URLSearchParams({latitude:String(data.location.latitude),longitude:String(data.location.longitude),temperature_unit:data.temperatureUnit,current:'temperature_2m,weather_code,wind_speed_10m',daily:'temperature_2m_max,temperature_2m_min',wind_speed_unit:'mph',timezone:data.location.timeZone,forecast_days:'1'});const r=await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);if(!r.ok)return null;const d=await r.json();return {temperature:d.current.temperature_2m,code:d.current.weather_code,high:d.daily.temperature_2m_max[0],low:d.daily.temperature_2m_min[0],time:d.current.time};}catch{return null;}});
-export const pairPC=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{const {data:owner}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'owner'});if(!owner)throw new Error('Owner access required');const bytes=crypto.getRandomValues(new Uint8Array(32));const token=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),x=>x.toString(16).padStart(2,'0')).join('');const {supabaseAdmin}=await import('@/integrations/supabase/client.server');const r=await supabaseAdmin.from('pc_connections').upsert({user_id:context.userId,token_hash:hash,readings:{},updated_at:null});if(r.error)throw new Error(r.error.message);return {token};});
+export const pairPC=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{await requireOwner(context);const bytes=crypto.getRandomValues(new Uint8Array(32));const token=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),x=>x.toString(16).padStart(2,'0')).join('');const {supabaseAdmin}=await import('@/integrations/supabase/client.server');const r=await supabaseAdmin.from('pc_connections').upsert({user_id:context.userId,token_hash:hash,readings:{},updated_at:null});if(r.error)throw new Error(r.error.message);return {token};});
