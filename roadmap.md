@@ -29,7 +29,7 @@
 - [x] Security scan clean; PC receiver rate-limited and size-capped
 - [x] Offline screen for the installed phone app
 - [x] Shared owner check (with tests)
-- [ ] Split large screen files, remove loose types
+- [x] Split large screen files (loose types remain in places)
 - [x] Calendar repeats fixed (yearly events expanded for decades; now next 12 months)
 - [x] Per-card retry states (Dashboard cards)
 - [ ] Polish + signed-in checks at 1080x1920, 2160x3840, phone
