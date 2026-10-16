@@ -83,7 +83,7 @@ export function CommandProvider({ children }: { children: ReactNode }) {
   useEffect(() => { setFocusState(parseFocus(localStorage.getItem(FOCUS_KEY))); }, []);
   const updateFocus = (next: FocusState) => { setFocusState(next); try { localStorage.setItem(FOCUS_KEY, JSON.stringify(next)); } catch { /* storage unavailable */ } };
   const nowMs = now ? now.getTime() : 0;
-  const focus = focusSecondsLeft(focusState, nowMs - offset + offset); // corrected clock is used consistently
+  const focus = focusSecondsLeft(focusState, nowMs);
   const completedRef = useRef(false);
   useEffect(() => {
     if (focusState.running && now && focus === 0 && !completedRef.current) {
