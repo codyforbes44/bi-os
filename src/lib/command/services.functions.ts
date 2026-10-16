@@ -3,6 +3,8 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
 import { locationSchema, normalizeSettings, settingsSchema } from './settings';
 import { isOwner, requireOwner } from './owner';
+/** How far ahead the agenda reads, so yearly events do not repeat for decades. */
+export const CALENDAR_WINDOW_DAYS = 90;
 import { dedupeEvents, startOfToday, type CalendarEvent } from '@/lib/time/format';
 
 export const readCommand = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async ({context}) => {
@@ -19,7 +21,7 @@ export const readCommand = createServerFn({method:'POST'}).middleware([requireSu
  };
  const results=await Promise.allSettled([
   (async()=>{const p=await read('google_mail',mailKey,`gmail/v1/users/me/messages?maxResults=12&labelIds=${encodeURIComponent(settings.gmailLabel)}`); const messages=await Promise.all((p.messages||[]).map(async(m:{id:string})=>{const v=await read('google_mail',mailKey,`gmail/v1/users/me/messages/${m.id}?format=full`); const headers=v.payload?.headers||[];const header=(name:string)=>headers.find((h:{name:string})=>h.name.toLowerCase()===name.toLowerCase())?.value||'';return {id:v.id,threadId:v.threadId,from:header('From'),subject:header('Subject'),snippet:v.snippet,date:header('Date'),unread:v.labelIds?.includes('UNREAD')||false};}));return messages;})(),
-  read('google_calendar',calKey,`calendar/v3/calendars/${encodeURIComponent(settings.calendarId)}/events?singleEvents=true&orderBy=startTime&maxResults=60&timeMin=${encodeURIComponent(startOfToday(new Date(),settings.location.timeZone).toISOString())}`),
+  read('google_calendar',calKey,`calendar/v3/calendars/${encodeURIComponent(settings.calendarId)}/events?singleEvents=true&orderBy=startTime&maxResults=60&timeMin=${encodeURIComponent(startOfToday(new Date(),settings.location.timeZone).toISOString())}&timeMax=${encodeURIComponent(new Date(Date.now()+CALENDAR_WINDOW_DAYS*864e5).toISOString())}`),
   read('resend',resendKey,'domains')
  ]);
  const services=results.map((r,i)=>({name:['Gmail','Google Calendar','Resend'][i],connected:r.status==='fulfilled',error:r.status==='rejected'?String(r.reason.message):null}));
