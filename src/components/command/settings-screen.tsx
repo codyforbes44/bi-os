@@ -53,7 +53,7 @@ export function SettingsScreen() {
       <PageHeading title="Settings" description="Make this space feel like yours." />
       <SettingsSources />
       <Section title="Connected services" kicker="YOUR PERSONAL CONNECTIONS">
-        {["Gmail", "Google Calendar", "Resend"].map((name) => {
+        {["Gmail", "Google Calendar"].map((name) => {
           const service = c.data?.services?.find((s: any) => s.name === name);
           return (
             <div className="event-row" key={name}>
