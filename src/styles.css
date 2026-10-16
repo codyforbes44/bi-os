@@ -68,3 +68,4 @@
 .launcher-pick svg{width:18px;height:18px}.launcher-pick small{display:flex;align-items:center;gap:4px;color:var(--muted-foreground)}
 .launcher-pick.on{border-color:var(--primary)}.launcher-pick.on small{color:var(--primary)}
 .unavailable-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+@media (max-width:640px){.os-tr{grid-template-columns:minmax(0,1fr) 56px 72px 52px;gap:6px}.os-tr>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
