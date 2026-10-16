@@ -1,5 +1,6 @@
 # Command center
-- [ ] Add saved location, email, calendar and playlist settings; wire sources and verify saving.
+- [x] Add location, email, calendar and playlist source settings; wire weather, clock, inbox, sending defaults, calendar and persistent playlist playback; validate rules and editing controls.
+- [ ] Verify source saving and reload as owner — no auth user exists; Cody must sign in first.
 - [x] Build nine portrait screens and persistent controls.
 - [x] Owner-only service access and saved tasks, contacts, projects, settings, focus sessions.
 - [x] Link Gmail, Calendar, Resend and verify harmless provider reads.
