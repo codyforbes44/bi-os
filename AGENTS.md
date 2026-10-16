@@ -14,3 +14,4 @@
 - Store personal records by kind in command_entries with owner-only RLS; calculate insights only from real saved records.
 - Validate workspace source settings with the shared settings schema and consume the saved settings in weather, mail, calendar and playback; keep source selection separate from connected-account authorization.
 - Accept read-only Windows telemetry only with a hashed pairing token and bounded sensor values; hardware execution remains local to the user's PC.
+- Keep native OS work in a separate development project and describe local capabilities through a platform-neutral interface contract; the web app cannot build or deploy a kernel or drivers.
