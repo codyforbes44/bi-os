@@ -31,4 +31,6 @@ Status values: inventoried, needs inventory, proposed replacement, feasibility p
 - Status:
 
 ## Retirement rule
-Do not mark a dependency retired based on a mockup or implementation alone. Require repeatable test evidence, preserved personal data and an accepted rollback/recovery path. Removing Windows is the final gate, not the first development step.| File storage (Windows filesystem / OneDrive) | OS Drive: owner-only cloud folders and files | Cloud implementation live; native local store pending |
+Do not mark a dependency retired based on a mockup or implementation alone. Require repeatable test evidence, preserved personal data and an accepted rollback/recovery path. Removing Windows is the final gate, not the first development step.
+
+| File storage (Windows filesystem / OneDrive) | OS Drive: owner-only cloud folders and files | Replaced by local drive + cloud sync: cloud change log and device cursors live; native local store pending ([spec](./local-drive.md)) |
