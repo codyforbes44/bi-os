@@ -1,4 +1,5 @@
 # Command center
+- [ ] Add saved location, email, calendar and playlist settings; wire sources and verify saving.
 - [x] Build nine portrait screens and persistent controls.
 - [x] Owner-only service access and saved tasks, contacts, projects, settings, focus sessions.
 - [x] Link Gmail, Calendar, Resend and verify harmless provider reads.

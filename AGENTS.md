@@ -12,4 +12,5 @@
 - Render all command-center pages inside the shared root provider and shell so navigation preserves the focus timer and visible YouTube player.
 - Keep private service calls in authenticated server functions with an owner-role check; the public shell must never load connected private data without a session.
 - Store personal records by kind in command_entries with owner-only RLS; calculate insights only from real saved records.
+- Validate workspace source settings with the shared settings schema and consume the saved settings in weather, mail, calendar and playback; keep source selection separate from connected-account authorization.
 - Accept read-only Windows telemetry only with a hashed pairing token and bounded sensor values; hardware execution remains local to the user's PC.
