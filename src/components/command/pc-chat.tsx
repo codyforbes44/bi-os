@@ -186,7 +186,7 @@ function Approvals() {
         <div key={r.id} className={`pcchat-approval ${r.status}`}>
           <div>
             <strong>{r.summary}</strong>
-            <span>{STATUS[r.status] ?? r.status}{r.result && typeof r.result["message"] === "string" ? ` — ${r.result["message"]}` : ""}</span>
+            <span>{STATUS[r.status] ?? r.status}{r.message ? ` — ${r.message}` : ""}</span>
           </div>
           {r.status === "awaiting_approval" && (
             <div className="pcchat-approval-actions">

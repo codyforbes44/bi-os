@@ -12,7 +12,10 @@ export const listPcActions = createServerFn({ method: 'POST' })
       .select('id,tool,summary,status,result,created_at').eq('needs_approval', true)
       .order('created_at', { ascending: false }).limit(6);
     if (error) throw new Error(error.message);
-    return (data ?? []).map((r) => ({ ...r, result: r.result as unknown as Record<string, unknown> | null }));
+    return (data ?? []).map(({ result, ...r }) => {
+      const m = (result as { message?: unknown } | null)?.message;
+      return { ...r, message: typeof m === 'string' ? m : null };
+    });
   });
 
 export const decidePcAction = createServerFn({ method: 'POST' })
