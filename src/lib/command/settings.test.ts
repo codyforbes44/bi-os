@@ -8,4 +8,5 @@ describe('Saved source settings',()=>{
  it('rejects non-YouTube playlist sources',()=>{expect(settingsSchema.safeParse({playlists:[{name:'Unsafe',url:'https://example.com/?list=PL1234567890abc'}]}).success).toBe(false);});
  it('rejects invalid locations and email addresses',()=>{expect(settingsSchema.safeParse({location:{name:'Bad',latitude:91,longitude:0,timeZone:'Invalid'}}).success).toBe(false);expect(settingsSchema.safeParse({senderEmail:'not-an-email'}).success).toBe(false);});
  it('retains legacy display preferences with source defaults',()=>{expect(normalizeSettings({density:'compact'}).density).toBe('compact');expect(normalizeSettings({density:'compact'}).calendarId).toBe('primary');});
+  it('saves screen rotation and rejects other angles',()=>{expect(settingsSchema.parse({rotation:'90'}).rotation).toBe('90');expect(settingsSchema.parse({}).rotation).toBe('0');expect(settingsSchema.safeParse({rotation:'45'}).success).toBe(false);});
 });

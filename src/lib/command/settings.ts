@@ -14,7 +14,7 @@ export const settingsSchema = z.object({
  gmailLabel:z.string().trim().min(1).max(150).default('INBOX'),
  calendarId:z.string().trim().min(1).max(300).default('primary'),
  playlists:z.array(z.object({name:z.string().trim().min(1).max(100),url:z.string().max(2048).refine(value=>!!youtubePlaylistId(value),'Enter a valid HTTPS YouTube playlist link')})).max(20).default([]),
- density:z.enum(['comfortable','compact']).default('comfortable'),textSize:z.enum(['normal','large']).default('normal'),notifications:z.boolean().default(true),
+ density:z.enum(['comfortable','compact']).default('comfortable'),textSize:z.enum(['normal','large']).default('normal'),notifications:z.boolean().default(true),rotation:z.enum(['0','90','270']).default('0'),
 });
 export type WorkspaceSettings=z.infer<typeof settingsSchema>;
 export const defaultSettings=settingsSchema.parse({});
