@@ -110,6 +110,39 @@ export function SettingsScreen() {
         </div>
         <div className="setting-row">
           <div>
+            <strong>Screen rotation</strong>
+            <span>For a TV mounted on its side · press R three times to reset</span>
+          </div>
+          <select
+            aria-label="Screen rotation"
+            value={c.rotation}
+            onChange={(e) =>
+              c.deviceRotation === null && c.settings.rotation !== "0"
+                ? update("rotation", e.target.value)
+                : c.setDeviceRotation(e.target.value)
+            }
+          >
+            <option value="0">Off</option>
+            <option value="90">90° (clockwise)</option>
+            <option value="270">270° (counter-clockwise)</option>
+          </select>
+        </div>
+        <div className="setting-row">
+          <div>
+            <strong>Rotation for this screen only</strong>
+            <span>Keeps your phone and PC upright</span>
+          </div>
+          <input
+            aria-label="Rotation for this screen only"
+            type="checkbox"
+            checked={c.deviceRotation !== null || c.settings.rotation === "0"}
+            onChange={(e) =>
+              e.target.checked ? c.setDeviceRotation(c.rotation) : (update("rotation", c.rotation), c.setDeviceRotation(null))
+            }
+          />
+        </div>
+        <div className="setting-row">
+          <div>
             <strong>Notifications</strong>
             <span>Workspace reminders</span>
           </div>

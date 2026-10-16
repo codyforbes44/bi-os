@@ -35,6 +35,7 @@ export type Entry = {
   created_at: string;
 };
 const FOCUS_KEY = "command.focus";
+const ROTATION_KEY = "command.rotation";
 // Kept on globalThis so a live code update reuses the same context instead of orphaning consumers.
 const g = globalThis as { __commandContext?: ReturnType<typeof createContext<any>> };
 const CommandContext = (g.__commandContext ??= createContext<any>(null));
@@ -200,7 +201,44 @@ export function CommandProvider({ children }: { children: ReactNode }) {
       remainingMs: Math.max(0, Math.min(seconds * 1000, FOCUS_MS * 8)),
     });
 
+  // Screen rotation: a device-only choice wins over the account setting.
+  const [deviceRotation, setDeviceRotationState] = useState<string | null>(null);
+  useEffect(() => {
+    setDeviceRotationState(localStorage.getItem(ROTATION_KEY));
+  }, []);
+  const setDeviceRotation = (r: string | null) => {
+    setDeviceRotationState(r);
+    try {
+      if (r === null) localStorage.removeItem(ROTATION_KEY);
+      else localStorage.setItem(ROTATION_KEY, r);
+    } catch {
+      /* storage unavailable */
+    }
+  };
+  const rotation = deviceRotation ?? settings.rotation;
+  useEffect(() => {
+    document.documentElement.setAttribute("data-rotation", rotation);
+  }, [rotation]);
+  useEffect(() => {
+    let presses: number[] = [];
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== "r") return;
+      const t = Date.now();
+      presses = [...presses.filter((p) => t - p < 1500), t];
+      if (presses.length >= 3) {
+        presses = [];
+        setDeviceRotation("0");
+        toast.success("Screen rotation reset");
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const value = {
+    rotation,
+    deviceRotation,
+    setDeviceRotation,
     session,
     ready,
     now,

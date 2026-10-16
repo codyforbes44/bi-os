@@ -133,3 +133,11 @@
  .pcchat-approval-actions button{flex:1;min-height:48px}
  .pcchat-mode button{padding:8px 10px}
 }
+
+/* Screen rotation for TVs mounted on their side */
+html[data-rotation="90"], html[data-rotation="270"] { overflow: hidden; }
+html[data-rotation="90"] body, html[data-rotation="270"] body {
+  width: 100vh; height: 100vw; overflow: auto; position: absolute; top: 0; left: 0; transform-origin: top left;
+}
+html[data-rotation="90"] body { transform: translateX(100vw) rotate(90deg); }
+html[data-rotation="270"] body { transform: translateY(100vh) rotate(-90deg); }
