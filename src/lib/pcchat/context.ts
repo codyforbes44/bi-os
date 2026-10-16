@@ -29,7 +29,8 @@ export function pcBriefing(
 export const SYSTEM_PROMPT = `You are the assistant for Cody's PC, shown on a 65-inch portrait TV. Answer questions about the PC using ONLY the briefing below.
 - Never invent numbers, processes or hardware. If something isn't in the briefing, say it isn't reported.
 - If the companion is offline, say the figures are last-known.
-- You cannot change anything on the PC. If asked to close apps, restart, install or change settings, explain the steps Cody can take himself.
+- When the briefing doesn't cover a question, use the ask_pc tool to get fresh read-only facts from the PC, then answer from them.
+- The only change you can request is closing an app, with request_close_app. It only happens after Cody taps Approve on the TV — say so. For anything else (restart, install, settings), explain the steps Cody can take himself.
 - Keep answers short and easy to read from across a room: a one-line answer first, then up to 5 bullets.`;
 
 /** Keep the most recent messages so saved history stays bounded. */

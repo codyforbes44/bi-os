@@ -1,6 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 import { createOpenAI } from '@ai-sdk/openai';
-import { convertToModelMessages, streamText, type UIMessage } from 'ai';
+import { convertToModelMessages, stepCountIs, streamText, tool, type UIMessage } from 'ai';
+import { z } from 'zod';
+import { closeAppCheck, LOOKUPS, lookupNames } from './requests';
 import type { Database } from '@/integrations/supabase/types';
 import { isOwner } from '@/lib/command/owner';
 import { pcBriefing, SYSTEM_PROMPT, trimHistory } from './context';
@@ -75,7 +77,42 @@ export async function handleChat(request: Request) {
     headers: { 'Lovable-API-Key': apiKey, 'X-Lovable-AIG-SDK': 'vercel-ai-sdk' },
     fetch: runIdFetch.fetch,
   });
+  const db = ctx.supabase;
+  const tools = {
+    ask_pc: tool({
+      description: `Run a read-only lookup on Cody's PC through the companion and return fresh facts. Lookups: ${Object.entries(LOOKUPS).map(([k, v]) => `${k} — ${v}`).join('; ')}`,
+      inputSchema: z.object({ lookup: z.enum(lookupNames) }),
+      execute: async ({ lookup }) => {
+        const ins = await db.from('pc_requests').insert({ user_id: ctx.userId, tool: lookup, summary: LOOKUPS[lookup], status: 'pending' }).select('id').single();
+        if (ins.error) return { error: 'Could not reach the PC companion.' };
+        for (let i = 0; i < 30; i++) {
+          await new Promise((r) => setTimeout(r, 1000));
+          if (request.signal.aborted) break;
+          const { data } = await db.from('pc_requests').select('status,result').eq('id', ins.data.id).maybeSingle();
+          if (data?.status === 'done') return { result: data.result };
+          if (data?.status === 'error') return { error: 'The PC could not run that lookup.', detail: data.result };
+        }
+        await db.from('pc_requests').update({ status: 'expired' }).eq('id', ins.data.id).eq('status', 'pending');
+        return { error: 'The PC did not answer within 30 seconds — the companion may be offline or an older version.' };
+      },
+    }),
+    request_close_app: tool({
+      description: 'Ask Cody to approve closing an app on his PC. Nothing happens until he taps Approve on the TV. Use the exact process name from the process list.',
+      inputSchema: z.object({ process_name: z.string(), reason: z.string() }),
+      execute: async ({ process_name, reason }) => {
+        const check = closeAppCheck(process_name);
+        if (!check.ok) return { refused: check.reason };
+        const ins = await db.from('pc_requests').insert({
+          user_id: ctx.userId, tool: 'close_app', args: { name: check.name }, needs_approval: true, status: 'awaiting_approval',
+          summary: `Close ${check.name} — ${reason}`.slice(0, 200),
+        });
+        return ins.error ? { error: 'Could not create the approval request.' } : { awaiting_approval: true, name: check.name };
+      },
+    }),
+  };
   const result = streamText({
+    tools,
+    stopWhen: stepCountIs(50),
     model: provider.responses(MODEL),
     system: instructions,
     messages: await convertToModelMessages(messages),

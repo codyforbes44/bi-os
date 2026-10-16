@@ -193,6 +193,45 @@ export type Database = {
         }
         Relationships: []
       }
+      pc_requests: {
+        Row: {
+          args: Json
+          created_at: string
+          id: string
+          needs_approval: boolean
+          result: Json | null
+          status: string
+          summary: string
+          tool: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          args?: Json
+          created_at?: string
+          id?: string
+          needs_approval?: boolean
+          result?: Json | null
+          status?: string
+          summary?: string
+          tool: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          args?: Json
+          created_at?: string
+          id?: string
+          needs_approval?: boolean
+          result?: Json | null
+          status?: string
+          summary?: string
+          tool?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
