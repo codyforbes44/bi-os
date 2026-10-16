@@ -58,7 +58,10 @@ function ChatWindow({ initial, pcOnline }: { initial: UIMessage[]; pcOnline: boo
   };
   const clear = async () => {
     const r = await fetch("/api/pc-chat", { method: "DELETE", headers: await authHeaders() });
-    if (!r.ok) return toast.error("Chat could not be cleared");
+    if (!r.ok) {
+      toast.error("Chat could not be cleared");
+      return;
+    }
     setMessages([]);
   };
 
