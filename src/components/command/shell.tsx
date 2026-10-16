@@ -1,4 +1,5 @@
 import { UpdatePill } from "./update-pill";
+import { RemoteControl } from "./remote";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import {
@@ -144,6 +145,7 @@ export function CommandShell({ children }: { children: ReactNode }) {
         </div>
         <div className="status-right">
           <UpdatePill />
+          <RemoteControl />
           <span className={`connection-label ${isOwner ? "text-primary" : ""}`}>
             <Wifi size={14} />
             {isOwner ? "Connected" : "Standby"}
