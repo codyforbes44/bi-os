@@ -22,7 +22,7 @@ The future native implementation lives in a separate project. This app may later
 | identity | Get local identity; lock session | Local permissions remain distinct from cloud authentication; account lifecycle design deferred |
 | settings | Read and atomically save versioned settings | Validate shared source values; return conflicts rather than silently overwriting concurrent edits; no credentials in ordinary settings |
 | records | List, read, create, update, delete owner records | Scope to local owner; validate kind/payload; preserve stable IDs; revisions for conflicting changes |
-| files | Pick, read and write user-authorized files | Use opaque handles rather than unrestricted paths; prevent traversal and unauthorized access; atomic writes where supported |
+| files | Pick, read and write user-authorized files | Use opaque handles rather than unrestricted paths; prevent traversal and unauthorized access; atomic writes where supported. Status: cloud implementation live (OS Drive), native local store pending |
 | telemetry | Read supported sensor values and observation times | Read-only; finite bounded values based on sensor type; stale timestamps remain visible; unavailable values are not zero |
 | applications | List approved apps; launch an approved app | Allowlisted IDs, validated arguments, least privilege; no arbitrary command execution |
 | media | Query local media support and control approved local playback | YouTube stays provider/runtime-dependent; report actual playback state, not assumed autoplay success |

@@ -59,6 +59,56 @@ export type Database = {
         }
         Relationships: []
       }
+      drive_items: {
+        Row: {
+          created_at: string
+          deleted_at: string | null
+          id: string
+          mime_type: string | null
+          name: string
+          parent_id: string | null
+          size_bytes: number
+          storage_path: string | null
+          type: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          mime_type?: string | null
+          name: string
+          parent_id?: string | null
+          size_bytes?: number
+          storage_path?: string | null
+          type: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          mime_type?: string | null
+          name?: string
+          parent_id?: string | null
+          size_bytes?: number
+          storage_path?: string | null
+          type?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "drive_items_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "drive_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pc_connections: {
         Row: {
           readings: Json

@@ -1,6 +1,6 @@
 import { Link,useLocation } from '@tanstack/react-router';
 import { useState,type ReactNode } from 'react';
-import { LayoutGrid,CalendarDays,Mail,Music2,ChartNoAxesCombined,ContactRound,Monitor,Settings2,Sparkles,Search,Bell,CloudSun,Wifi,Maximize,LogOut,ArrowUpRight,ChevronRight,Headphones,Volume2,ListMusic } from 'lucide-react';
+import { HardDrive,LayoutGrid,CalendarDays,Mail,Music2,ChartNoAxesCombined,ContactRound,Monitor,Settings2,Sparkles,Search,Bell,CloudSun,Wifi,Maximize,LogOut,ArrowUpRight,ChevronRight,Headphones,Volume2,ListMusic } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { lovable } from '@/integrations/lovable';
 import { supabase } from '@/integrations/supabase/client';
@@ -9,7 +9,7 @@ import { IconButton } from './shared';
 import { telemetryIsFresh } from '@/lib/command/rules';
 import mountain from '@/assets/focus-landscape.jpg';
 import { toast } from 'sonner';
-const navigation=[['/','Overview',LayoutGrid],['/calendar','Calendar & Tasks',CalendarDays],['/communications','Communications',Mail],['/media','Media',Music2],['/analytics','Analytics & Insights',ChartNoAxesCombined],['/contacts','Contacts & CRM',ContactRound],['/system','System Monitoring',Monitor],['/assistant','AI Assistant',Sparkles],['/settings','Settings',Settings2]] as const;
+const navigation=[['/','Overview',LayoutGrid],['/calendar','Calendar & Tasks',CalendarDays],['/communications','Communications',Mail],['/media','Media',Music2],['/drive','Drive',HardDrive],['/analytics','Analytics & Insights',ChartNoAxesCombined],['/contacts','Contacts & CRM',ContactRound],['/system','System Monitoring',Monitor],['/assistant','AI Assistant',Sparkles],['/settings','Settings',Settings2]] as const;
 export function CommandShell({children}:{children:ReactNode}){
  const c=useCommand();const path=useLocation().pathname;const [login,setLogin]=useState(false);const [search,setSearch]=useState('');const [searchOpen,setSearchOpen]=useState(false);const [notifications,setNotifications]=useState(false);
  const date=c.now?.toLocaleDateString('en-US',{timeZone:c.timeZone,weekday:'short',month:'short',day:'numeric'});const time=c.now?.toLocaleTimeString('en-US',{timeZone:c.timeZone,hour:'2-digit',minute:'2-digit',hour12:false});

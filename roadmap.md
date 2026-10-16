@@ -10,6 +10,7 @@
 - [x] AI assistant with actual workspace context; gateway answer verified.
 - [x] Windows telemetry receiver and downloadable read-only companion.
 - [x] Navigation, timer continuity, unauthenticated endpoint checks, portrait checks, and rules tests.
+- [x] OS Drive: private folder tree and file storage.
 - [ ] Verify signed-in saved-data and service flows — waiting for Cody to sign in; no auth user exists yet.
 - [ ] Verify email sending and Calendar writes — waiting for explicit approval for external test actions and a Resend sender.
 - [ ] Verify YouTube playback with Cody’s chosen video — waiting for owner sign-in and a video link.
