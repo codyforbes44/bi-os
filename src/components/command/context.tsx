@@ -11,7 +11,9 @@ import { clockIsOff, clockOffset, FOCUS_MS, focusSecondsLeft, initialFocus, pars
 
 export type Entry = { id: string; kind: string; title: string; payload: Record<string, any>; created_at: string };
 const FOCUS_KEY = 'command.focus';
-const CommandContext = createContext<any>(null);
+// Kept on globalThis so a live code update reuses the same context instead of orphaning consumers.
+const g = globalThis as { __commandContext?: ReturnType<typeof createContext<any>> };
+const CommandContext = (g.__commandContext ??= createContext<any>(null));
 
 /** Device clock corrected by the server offset, ticking on each whole second. */
 function useSyncedClock() {
