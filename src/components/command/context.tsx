@@ -12,7 +12,7 @@ import { useServerFn } from "@tanstack/react-start";
 import type { Session } from "@supabase/supabase-js";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { readCommand, saveEntry, deleteEntry, getWeather } from "@/lib/command/services.functions";
+import { readCommand, saveEntry, deleteEntry, getWeather, calendarChanged } from "@/lib/command/services.functions";
 import { normalizeSettings } from "@/lib/command/settings";
 import { getServerTime } from "@/lib/time/time.functions";
 import {
