@@ -44,7 +44,7 @@ export function ReplacementScreen() {
         <ShieldCheck className="text-primary" />
         <div><strong>{e.title}</strong><span>{p.replacement || 'No replacement chosen yet'}</span>{p.status === 'review' && (e.payload as any).suggested && <p>Suggested: {statusLabel[(e.payload as any).suggested as AppStatus]}</p>}</div>
         <span className={`tag ${p.required ? 'mint' : 'neutral'}`}>{p.required ? 'Required' : 'Optional'}</span>
-        <select aria-label={'Status of ' + e.title} value={p.status} onChange={(ev) => setStatus(e, ev.target.value as AppStatus)}>{appStatuses.map((s) => <option key={s} value={s}>{statusLabel[s]}</option>)}</select>
+        <span style={{ flex: "0 0 11rem", width: "11rem" }}><select style={{ width: "100%" }} aria-label={"Status of " + e.title} value={p.status} onChange={(ev) => setStatus(e, ev.target.value as AppStatus)}>{appStatuses.map((s) => <option key={s} value={s}>{statusLabel[s]}</option>)}</select></span>
       </div>) : <Empty text={c.session ? 'No apps yet — import them from your PC' : 'Sign in to see your plan'} icon={ShieldCheck} />}
     </Section>
     <Section title="Hardware drivers" kicker="FROM YOUR PC REPORT">
