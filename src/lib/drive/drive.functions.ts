@@ -79,6 +79,14 @@ export const deleteForever = createServerFn({ method: 'POST' }).middleware([requ
     if (r.error) throw new Error(r.error.message); return { ok: true };
   });
 
+export const recordSave = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ id: z.string().uuid(), size: fileSizeSchema }))
+  .handler(async ({ context, data }) => {
+    await owner(context);
+    const r = await context.supabase.from('drive_items').update({ size_bytes: data.size }).eq('id', data.id).select().single();
+    if (r.error) throw new Error(r.error.message); return r.data;
+  });
+
 export const signedUrl = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
   .inputValidator(z.object({ id: z.string().uuid(), download: z.boolean().default(false) }))
   .handler(async ({ context, data }) => {
