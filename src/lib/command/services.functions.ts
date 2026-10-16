@@ -2,6 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
 import { locationSchema, normalizeSettings, settingsSchema } from './settings';
+import { dedupeEvents, startOfToday, type CalendarEvent } from '@/lib/time/format';
 
 export const readCommand = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async ({context}) => {
  const {data:owner,error:roleError} = await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'owner'});
@@ -18,12 +19,12 @@ export const readCommand = createServerFn({method:'POST'}).middleware([requireSu
  };
  const results=await Promise.allSettled([
   (async()=>{const p=await read('google_mail',mailKey,`gmail/v1/users/me/messages?maxResults=12&labelIds=${encodeURIComponent(settings.gmailLabel)}`); const messages=await Promise.all((p.messages||[]).map(async(m:{id:string})=>{const v=await read('google_mail',mailKey,`gmail/v1/users/me/messages/${m.id}?format=full`); const headers=v.payload?.headers||[];const header=(name:string)=>headers.find((h:{name:string})=>h.name.toLowerCase()===name.toLowerCase())?.value||'';return {id:v.id,threadId:v.threadId,from:header('From'),subject:header('Subject'),snippet:v.snippet,date:header('Date'),unread:v.labelIds?.includes('UNREAD')||false};}));return messages;})(),
-  read('google_calendar',calKey,`calendar/v3/calendars/${encodeURIComponent(settings.calendarId)}/events?singleEvents=true&orderBy=startTime&maxResults=60&timeMin=${encodeURIComponent(new Date().toISOString())}`),
+  read('google_calendar',calKey,`calendar/v3/calendars/${encodeURIComponent(settings.calendarId)}/events?singleEvents=true&orderBy=startTime&maxResults=60&timeMin=${encodeURIComponent(startOfToday(new Date(),settings.location.timeZone).toISOString())}`),
   read('resend',resendKey,'domains')
  ]);
  const services=results.map((r,i)=>({name:['Gmail','Google Calendar','Resend'][i],connected:r.status==='fulfilled',error:r.status==='rejected'?String(r.reason.message):null}));
  const mail=results[0].status==='fulfilled'?results[0].value:[];
- const events=results[1].status==='fulfilled'?(results[1].value.items||[]).map((e:any)=>({id:e.id,title:e.summary||'Untitled event',start:e.start.dateTime||e.start.date,end:e.end.dateTime||e.end.date,location:e.location||'',url:e.htmlLink})):[];
+ const events:CalendarEvent[]=results[1].status==='fulfilled'?dedupeEvents((results[1].value.items||[]).filter((e:any)=>e.status!=='cancelled'&&e.start).map((e:any)=>({id:String(e.id),title:e.summary||'Untitled event',start:e.start.dateTime||e.start.date,end:e.end?.dateTime||e.end?.date||'',location:e.location||'',url:e.htmlLink}))):[];
  const domains=results[2].status==='fulfilled'?results[2].value.data||[]:[];
  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
  const {data:pc}=await supabaseAdmin.from('pc_connections').select('readings,updated_at').eq('user_id',context.userId).maybeSingle();

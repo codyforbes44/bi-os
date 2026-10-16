@@ -8,6 +8,7 @@ export const locationSchema = z.object({name:z.string().trim().min(1).max(180),l
 export const settingsSchema = z.object({
  location:locationSchema.default({name:'Durant, Oklahoma',latitude:WEATHER_LOCATION.latitude,longitude:WEATHER_LOCATION.longitude,timeZone:TIME_ZONE}),
  temperatureUnit:z.enum(['fahrenheit','celsius']).default('fahrenheit'),
+ clockFormat:z.enum(['12h','24h']).default('12h'),
  emailService:z.enum(['gmail','resend']).default('gmail'),
  senderEmail:z.union([z.literal(''),z.string().trim().email().max(254)]).default(''),
  gmailLabel:z.string().trim().min(1).max(150).default('INBOX'),
