@@ -37,6 +37,7 @@
 - [x] Test email + calendar event
 
 # Finish production release (plan 2026-10-16, part 2)
+- [x] Show live memory usage to one decimal place and real installed memory capacity on PC Status; retain five-second refresh and memory trend.
 - [x] Repair companion download endpoint to use the published site rather than the access-gated preview
 - [ ] Confirm companion starts with Windows — waiting: Cody installs the corrected download and readings arrive after a restart
 - [x] PC Status page with live tiles and 10-minute trend

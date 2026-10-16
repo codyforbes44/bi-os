@@ -59,9 +59,15 @@ export function PcStatusScreen() {
             <div key={t.key} className={`pcs-tile ${fresh ? "" : "stale"}`}>
               <span className="pcs-label">{t.label}</span>
               <strong>
-                {v == null ? "Not reported" : t.key === "network" ? fmtNet(v) : `${Math.round(v)}${t.unit === "%" ? "%" : ""}`}
+                {v == null ? "Not reported" : t.key === "network" ? fmtNet(v) : `${t.key === "ram" ? v.toFixed(1) : Math.round(v)}${t.unit === "%" ? "%" : ""}`}
                 {v != null && t.unit === "% used" && <small>% used</small>}
               </strong>
+              {t.key === "ram" && (
+                <span className="pcs-foot">
+                  {v == null ? "Memory usage not reported" : "Memory in use"}
+                  {s.memoryTotalGb != null && ` · ${s.memoryTotalGb} GB installed`}
+                </span>
+              )}
               <Spark points={pts} max={t.key === "network" ? 0 : 100} />
               <span className="pcs-foot">Last 10 minutes</span>
             </div>
