@@ -10,6 +10,7 @@ import { Section, Empty } from './shared';
 import { PageHeading } from './screens';
 import { driveSummary, listDevices } from '@/lib/drive/sync.functions';
 import { telemetryIsFresh } from '@/lib/command/rules';
+import { formatClock, formatDay, formatTime, formatDateTime, formatZoneName, dayKey } from '@/lib/time/format';
 import { capabilities, detectPlatform, type CapabilityState, type ProcessInfo } from '@/lib/platform/bridge';
 
 const QUOTA = 1024 ** 3; // 1 GB plan display
@@ -25,16 +26,16 @@ function enterFullscreen() { if (!document.fullscreenElement) void document.docu
 export function DashboardScreen() {
   const c = useCommand(); const drive = useDrive();
   const svc = (n: string) => c.data?.services?.find((s: any) => s.name === n)?.connected;
-  const tz = c.timeZone; const today = new Date().toLocaleDateString('en-CA', { timeZone: tz });
+  const tz = c.timeZone; const today = dayKey(c.now ?? new Date(), tz);
   const events = (c.data?.events || []) as any[];
-  const todayCount = events.filter(e => new Date(e.start).toLocaleDateString('en-CA', { timeZone: tz }) === today).length;
+  const todayCount = events.filter(e => dayKey(e.start, tz) === today).length;
   return <>
     <PageHeading title="Dashboard" description="Weather, calendar, mail and storage at a glance." />
     {!c.session ? <SignInGate /> : <div className="dash-grid">
       <Link to="/" className="dash-card"><div className="metric-top"><span>WEATHER · {c.settings.location.name}</span><CloudSun size={18} /></div>
         {c.weather ? <><strong>{Math.round(c.weather.temperature)}°{c.temperatureSymbol}</strong><span className="muted">High {Math.round(c.weather.high)}° · Low {Math.round(c.weather.low)}°</span></> : <span className="muted">Weather unavailable</span>}</Link>
       <Link to="/calendar" className="dash-card"><div className="metric-top"><span>CALENDAR</span><CalendarDays size={18} /></div>
-        {svc('Google Calendar') ? <><strong>{todayCount}<small> today</small></strong>{events.slice(0, 5).map(e => <div className="dash-row" key={e.id}><span>{e.title}</span><span className="muted">{new Date(e.start).toLocaleString('en-US', { timeZone: tz, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</span></div>)}{!events.length && <span className="muted">No upcoming events</span>}</> : <span className="muted">Calendar unavailable</span>}</Link>
+        {svc('Google Calendar') ? <><strong>{todayCount}<small> today</small></strong>{events.slice(0, 5).map(e => <div className="dash-row" key={e.id}><span>{e.title}</span><span className="muted">{formatDateTime(e.start, tz, c.clockFormat)}</span></div>)}{!events.length && <span className="muted">No upcoming events</span>}</> : <span className="muted">Calendar unavailable</span>}</Link>
       <Link to="/communications" className="dash-card"><div className="metric-top"><span>GMAIL · {c.settings.gmailLabel}</span><Mail size={18} /></div>
         {svc('Gmail') ? <><strong>{c.data?.unread ?? 0}<small> unread</small></strong>{(c.data?.mail || []).slice(0, 5).map((m: any) => <div className="dash-row" key={m.id}><span>{m.subject || '(no subject)'}</span><span className="muted">{m.from.replace(/<.*>/, '').trim()}</span></div>)}</> : <span className="muted">Gmail unavailable</span>}</Link>
       <Link to="/drive" className="dash-card"><div className="metric-top"><span>DRIVE</span><HardDrive size={18} /></div>
@@ -48,7 +49,7 @@ const tiles = [['/dashboard', 'Dashboard', LayoutGrid], ['/calendar', 'Calendar'
 export function DesktopScreen() {
   const c = useCommand(); const drive = useDrive();
   return <div className="os-desktop">
-    <div className="os-desktop-clock"><strong>{c.now.toLocaleTimeString('en-US', { timeZone: c.timeZone, hour: 'numeric', minute: '2-digit' })}</strong><span>{c.now.toLocaleDateString('en-US', { timeZone: c.timeZone, weekday: 'long', month: 'long', day: 'numeric' })}{c.weather ? ` · ${Math.round(c.weather.temperature)}°${c.temperatureSymbol} ${c.settings.location.name}` : ''}</span>
+    <div className="os-desktop-clock"><strong>{formatClock(c.now, c.timeZone, c.clockFormat)}</strong><span>{c.now.toLocaleDateString('en-US', { timeZone: c.timeZone, weekday: 'long', month: 'long', day: 'numeric' })}{c.weather ? ` · ${Math.round(c.weather.temperature)}°${c.temperatureSymbol} ${c.settings.location.name}` : ''}</span>
       <Button onClick={enterFullscreen}><Maximize />Open on display</Button></div>
     <div className="os-tiles">{tiles.map(([to, label, Icon]) => <Link key={to} to={to} className="os-tile"><Icon size={34} /><span>{label}</span></Link>)}</div>
     <Section title="Recent files" kicker="DRIVE">{drive.data?.recent.length ? drive.data.recent.map(f => <div className="event-row" key={f.id}><strong>{f.name}</strong><span className="muted">{fmtBytes(f.size)}</span></div>) : <Empty text={c.session ? 'No files yet' : 'Sign in to see your files'} />}</Section>
@@ -96,7 +97,7 @@ export function OSSettingsScreen() {
     <PageHeading title="OS Settings" description="Device settings for the command center system." action={<span className="tag neutral">{kindLabel[p.kind]}</span>} />
     <Section title="Device" kicker="SYSTEM BRIDGE">{rows.map(([l, Icon, cap, v]) => <div className="event-row" key={l}><div className="flex items-center gap-3"><Icon size={18} /><div><strong>{l}</strong><span className="muted block">{v}</span></div></div><StateTag s={p.caps[cap]} /></div>)}</Section>
     <Section title="Display controls"><div className="flex gap-3"><Button onClick={enterFullscreen}><Maximize />Full screen</Button></div></Section>
-    {devices.data?.length ? <Section title="Synced devices" kicker="LOCAL DRIVE">{devices.data.map((d: any) => <div className="event-row" key={d.id}><strong>{d.name}</strong><span className="muted">Last seen {new Date(d.last_seen_at).toLocaleString('en-US', { timeZone: c.timeZone })}</span></div>)}</Section> : null}
+    {devices.data?.length ? <Section title="Synced devices" kicker="LOCAL DRIVE">{devices.data.map((d: any) => <div className="event-row" key={d.id}><strong>{d.name}</strong><span className="muted">Last seen {formatDateTime(d.last_seen_at, c.timeZone, c.clockFormat)}</span></div>)}</Section> : null}
     <p className="muted text-sm">Your location, email, calendar and playlist sources live in <Link to="/settings" className="inline-link">Settings</Link>.</p>
   </>;
 }

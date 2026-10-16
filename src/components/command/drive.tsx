@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useCommand } from './context';
 import { Section, Empty, IconButton } from './shared';
 import { listDrive, createFolder, prepareUpload, updateItem, deleteForever, signedUrl } from '@/lib/drive/drive.functions';
+import { formatClock, formatDay, formatTime, formatDateTime, formatZoneName, dayKey } from '@/lib/time/format';
 import { MAX_FILE_BYTES, TRASH_DAYS, formatBytes, nameSchema } from '@/lib/drive/rules';
 
 type Item = Awaited<ReturnType<typeof listDrive>>[number];
@@ -91,7 +92,7 @@ export function DriveScreen() {
           <div className="drive-list">{shown.map(i => <div key={i.id} className="drive-row">
             <button type="button" className="drive-name" onClick={() => folder !== TRASH && void open(i)}>{i.type === 'folder' ? <Folder size={17} className="text-primary"/> : <FileText size={17}/>}<strong>{i.name}</strong></button>
             <span className="muted">{i.type === 'file' ? formatBytes(i.size_bytes) : '—'}</span>
-            <span className="muted">{new Date(i.deleted_at || i.updated_at).toLocaleDateString('en-US', { timeZone: c.timeZone, month: 'short', day: 'numeric', year: 'numeric' })}</span>
+            <span className="muted">{formatDay(i.deleted_at || i.updated_at, c.timeZone, 'medium')}</span>
             <div className="drive-actions">{folder === TRASH ? <>
               <IconButton label="Restore" onClick={() => void run(() => update({ data: { id: i.id, trashed: false } }), 'Restored')}><RotateCcw size={15}/></IconButton>
               <IconButton label="Delete forever" onClick={() => { if (window.confirm(`Permanently delete ${i.name}?`)) void run(() => purge({ data: { id: i.id } }), 'Deleted forever'); }}><X size={15}/></IconButton></> : <>
