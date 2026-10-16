@@ -33,7 +33,7 @@ export const listChangesSince = createServerFn({ method: 'POST' }).middleware([r
     const changes = r.data || [];
     const ids = [...new Set(changes.map((c: any) => c.item_id))];
     const items = ids.length ? (await context.supabase.from('drive_items').select('*').in('id', ids)).data || [] : [];
-    return { changes, items, cursor: changes.length ? changes[changes.length - 1].id : data.cursor, more: changes.length === data.limit };
+    return { changes, items, cursor: changes.length ? (changes[changes.length - 1] as any).id : data.cursor, more: changes.length === data.limit };
   });
 
 export const ackCursor = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
