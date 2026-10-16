@@ -1,11 +1,25 @@
 /** On-screen keyboard for TV remotes: a fixed grid navigated with arrows. */
-export const KEY_ROWS: string[][] = [
+export type Layer = 'letters' | 'symbols';
+const LETTERS: string[][] = [
   ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
   ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
-  ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', "'"],
-  ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '?'],
-  ['SPACE', 'DEL', 'SEND', 'CLOSE'],
+  ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
+  ['SHIFT', 'z', 'x', 'c', 'v', 'b', 'n', 'm', 'DEL'],
+  ['SYM', ',', 'SPACE', '.', '?', 'SEND', 'CLOSE'],
 ];
+const SYMBOLS: string[][] = [
+  ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')'],
+  ['-', '_', '=', '+', '/', '\\', ':', ';', '"', "'"],
+  ['[', ']', '{', '}', '<', '>', '~', '|', '`'],
+  ['SHIFT', '€', '£', '°', '•', '…', '¿', '¡', 'DEL'],
+  ['ABC', ',', 'SPACE', '.', '?', 'SEND', 'CLOSE'],
+];
+/** Full QWERTY layout; both layers share row lengths so the highlighted key stays put when switching. */
+export function keyRows(layer: Layer = 'letters', shift = false): string[][] {
+  const rows = layer === 'symbols' ? SYMBOLS : LETTERS;
+  return shift && layer === 'letters' ? rows.map((r) => r.map((k) => (k.length === 1 ? k.toUpperCase() : k))) : rows;
+}
+export const KEY_ROWS = keyRows();
 export type KeyPos = { row: number; col: number };
 export type Dir = 'up' | 'down' | 'left' | 'right';
 
@@ -23,7 +37,9 @@ export function moveKey(pos: KeyPos, dir: Dir, rows = KEY_ROWS): KeyPos {
 }
 
 /** Apply a pressed key to the draft text. */
-export function applyKey(text: string, key: string): { text: string; action?: 'send' | 'close' } {
+export function applyKey(text: string, key: string): { text: string; action?: 'send' | 'close' | 'shift' | 'layer' } {
+  if (key === 'SHIFT') return { text, action: 'shift' };
+  if (key === 'SYM' || key === 'ABC') return { text, action: 'layer' };
   if (key === 'SPACE') return { text: text + ' ' };
   if (key === 'DEL') return { text: text.slice(0, -1) };
   if (key === 'SEND') return { text, action: 'send' };
