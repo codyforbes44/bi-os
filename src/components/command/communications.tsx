@@ -152,11 +152,11 @@ export function CommunicationsScreen() {
 function ComposeDialog({ onClose }: { onClose: () => void }) {
   const c = useCommand();
   const send = useServerFn(sendEmail);
-  const [service, setService] = useState<"gmail" | "resend">(c.settings.emailService);
+  const service = "gmail" as const;
   const [to, setTo] = useState("");
   const [subject, setSubject] = useState("");
   const [text, setText] = useState("");
-  const [from, setFrom] = useState(c.settings.senderEmail);
+  const from = "";
   const [confirmed, setConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
   return (
@@ -183,36 +183,9 @@ function ComposeDialog({ onClose }: { onClose: () => void }) {
         }}
       >
         <h2>{confirmed ? "Send this email?" : "New message"}</h2>
-        <label>
-          Sending service
-          <select
-            value={service}
-            onChange={(e) => {
-              setService(e.target.value as any);
-              setConfirmed(false);
-            }}
-          >
-            <option value="gmail">Gmail</option>
-            <option value="resend">Resend</option>
-          </select>
-        </label>
-        {service === "resend" && (
-          <label>
-            From · verified domain
-            <input
-              type="email"
-              required
-              value={from}
-              onChange={(e) => {
-                setFrom(e.target.value);
-                setConfirmed(false);
-              }}
-              placeholder={
-                c.data?.domains?.[0] ? "you@" + c.data.domains[0] : "Verified sender email"
-              }
-            />
-          </label>
-        )}
+        <p className="muted" style={{ marginTop: 12 }}>
+          Sends from your connected Gmail — it appears in Gmail's Sent folder.
+        </p>
         <label>
           To
           <input
