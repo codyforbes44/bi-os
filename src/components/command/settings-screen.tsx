@@ -117,11 +117,9 @@ export function SettingsScreen() {
             aria-label="Screen rotation"
             value={c.rotation}
             onChange={(e) =>
-              c.deviceRotation !== null || !settings
-                ? c.deviceRotation !== null
-                  ? c.setDeviceRotation(e.target.value)
-                  : c.setDeviceRotation(e.target.value)
-                : update("rotation", e.target.value)
+              c.deviceRotation === null && c.settings.rotation !== "0"
+                ? update("rotation", e.target.value)
+                : c.setDeviceRotation(e.target.value)
             }
           >
             <option value="0">Off</option>
@@ -137,7 +135,7 @@ export function SettingsScreen() {
           <input
             aria-label="Rotation for this screen only"
             type="checkbox"
-            checked={c.deviceRotation !== null}
+            checked={c.deviceRotation !== null || c.settings.rotation === "0"}
             onChange={(e) =>
               e.target.checked ? c.setDeviceRotation(c.rotation) : (update("rotation", c.rotation), c.setDeviceRotation(null))
             }
