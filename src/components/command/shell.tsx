@@ -4,6 +4,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import {
   Gauge,
+  Activity,
   AppWindow,
   ListChecks,
   MessagesSquare,
@@ -68,6 +69,7 @@ const navigation = [
 const osNavigation = [
   ["/os/desktop", "Desktop", AppWindow],
   ["/os/tasks", "Task Manager", ListChecks],
+  ["/pc-status", "PC Status", Activity],
   ["/pc-chat", "PC Chat", MessagesSquare],
   ["/inventory", "Apps & Workflows", Blocks],
   ["/os/replacement", "Windows Replacement", ShieldCheck],

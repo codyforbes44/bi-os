@@ -171,6 +171,7 @@ export type Database = {
       }
       pc_connections: {
         Row: {
+          history: Json
           inventory: Json | null
           readings: Json
           token_hash: string
@@ -178,6 +179,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          history?: Json
           inventory?: Json | null
           readings?: Json
           token_hash: string
@@ -185,10 +187,41 @@ export type Database = {
           user_id: string
         }
         Update: {
+          history?: Json
           inventory?: Json | null
           readings?: Json
           token_hash?: string
           updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      pc_messages: {
+        Row: {
+          author: string
+          body: string
+          created_at: string
+          delivered: boolean
+          id: string
+          kind: string
+          user_id: string
+        }
+        Insert: {
+          author: string
+          body: string
+          created_at?: string
+          delivered?: boolean
+          id?: string
+          kind?: string
+          user_id: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          created_at?: string
+          delivered?: boolean
+          id?: string
+          kind?: string
           user_id?: string
         }
         Relationships: []

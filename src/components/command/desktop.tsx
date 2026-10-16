@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { toast } from "sonner";
 import {
+  Activity,
   Globe,
   Music2,
   HardDrive,
@@ -42,6 +43,7 @@ import {
 const ICONS: Record<string, LucideIcon> = {
   browser: Globe,
   pcchat: Cpu,
+  pcstatus: Activity,
   media: Music2,
   drive: HardDrive,
   dashboard: LayoutGrid,

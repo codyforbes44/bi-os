@@ -19,6 +19,7 @@ export const LAUNCHER_ITEMS: LauncherItem[] = [
   { id: 'replacement', label: 'Windows Replacement', to: '/os/replacement', tone: 'violet' },
   { id: 'contacts', label: 'Contacts', to: '/contacts', tone: 'pink' },
   { id: 'assistant', label: 'Assistant', to: '/assistant', tone: 'cyan' },
+  { id: 'pcstatus', label: 'PC Status', to: '/pc-status', tone: 'green' },
   { id: 'pcchat', label: 'PC Chat', to: '/pc-chat', tone: 'cyan' },
   { id: 'analytics', label: 'Analytics', to: '/analytics', tone: 'green' },
 ];

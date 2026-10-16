@@ -173,30 +173,6 @@ function SourcesForm() {
         </div>
       </Section>
       <Section title="Email sources" kicker="INBOX AND SENDING">
-        <div className="settings-fields">
-          <label>
-            Default sending service
-            <select
-              value={draft.emailService}
-              onChange={(e) =>
-                change("emailService", e.target.value as WorkspaceSettings["emailService"])
-              }
-            >
-              <option value="gmail">Gmail · connected account</option>
-              <option value="resend">Resend</option>
-            </select>
-          </label>
-          <label>
-            Sender email
-            <input
-              type="email"
-              value={draft.senderEmail}
-              onChange={(e) => change("senderEmail", e.target.value)}
-              placeholder="you@yourdomain.com"
-              maxLength={254}
-            />
-          </label>
-        </div>
         <label>
           Gmail label
           <select value={draft.gmailLabel} onChange={(e) => change("gmailLabel", e.target.value)}>
@@ -217,8 +193,8 @@ function SourcesForm() {
           </select>
         </label>
         <p className="settings-note">
-          Gmail uses the connected Google account; Resend requires a verified sender. These settings
-          do not change your sign-in email.
+          Email is read from and sent through your connected Gmail. These settings do not change
+          your sign-in email.
         </p>
       </Section>
       <Section title="Calendar source" kicker="GOOGLE CALENDAR">

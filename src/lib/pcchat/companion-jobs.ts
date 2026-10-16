@@ -1,4 +1,5 @@
 import { PROTECTED_PROCESSES } from './requests';
+import { DISK_FREE_ALERT_PCT, RAM_ALERT_PCT, RAM_ALERT_SUSTAIN_MS } from './messages';
 
 /**
  * PowerShell for the companion's job loop. Each lookup is a fixed, read-only block; close_app is the only
@@ -37,14 +38,56 @@ function Invoke-CompanionJob($job) {
   return @{ id = $job.id; ok = $true; result = $res }
  } catch { return @{ id = $job.id; ok = $false; result = @{ message = $_.Exception.Message } } }
 }
+function Send-PcMessage($kind, $text) {
+ try { Invoke-RestMethod -Uri $JobsEndpoint -Method Post -Headers @{Authorization="Bearer $Token"} -ContentType "application/json" -Body (@{ kind = $kind; body = $text } | ConvertTo-Json -Compress) | Out-Null } catch { Write-Warning "Message could not be sent: $($_.Exception.Message)" }
+}
+$ReplyJob = {
+ param($Uri, $Tok, $Text)
+ Add-Type -AssemblyName Microsoft.VisualBasic
+ $reply = [Microsoft.VisualBasic.Interaction]::InputBox("Message from the Command Center:" + [Environment]::NewLine + [Environment]::NewLine + $Text + [Environment]::NewLine + [Environment]::NewLine + "Type a reply (or Cancel):", "Command Center", "")
+ if ($reply) { Invoke-RestMethod -Uri $Uri -Method Post -Headers @{Authorization="Bearer $Tok"} -ContentType "application/json" -Body (@{ kind = 'message'; body = $reply.Substring(0, [math]::Min(1000, $reply.Length)) } | ConvertTo-Json -Compress) | Out-Null }
+}
+function Show-PcMessage($text) {
+ try {
+  Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+  $n = New-Object System.Windows.Forms.NotifyIcon
+  $n.Icon = [System.Drawing.SystemIcons]::Information; $n.Visible = $true
+  $n.ShowBalloonTip(8000, 'Command Center', $text, 'Info')
+  Start-Job -ScriptBlock $ReplyJob -ArgumentList $JobsEndpoint, $Token, $text | Out-Null
+ } catch { Write-Warning "Message could not be shown: $($_.Exception.Message)" }
+}
+$RamHighSince = $null
+$LastAlert = @{}
+$Started = $true
+function Test-Alerts {
+ try {
+  $o = Get-CimInstance Win32_OperatingSystem
+  $ramPct = 100 * (1 - $o.FreePhysicalMemory / $o.TotalVisibleMemorySize)
+  $c = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
+  $freePct = 100 * $c.FreeSpace / $c.Size
+  $due = @()
+  if ($script:Started) { $script:Started = $false; if (((Get-Date) - $o.LastBootUpTime).TotalMinutes -lt 15) { $due += @{ k = 'started'; t = 'Your PC just started and the companion is running.' } } }
+  if ($ramPct -ge RAMPCT) { if (-not $script:RamHighSince) { $script:RamHighSince = Get-Date } } else { $script:RamHighSince = $null }
+  if ($script:RamHighSince -and ((Get-Date) - $script:RamHighSince).TotalSeconds -ge RAMSECS) { $due += @{ k = 'ram'; t = ('Memory has been above RAMPCT% for 2 minutes (now ' + [math]::Round($ramPct) + '%).') } }
+  if ($freePct -lt DISKPCT) { $due += @{ k = 'disk'; t = ('Drive C: is almost full - only ' + [math]::Round($freePct,1) + '% free.') } }
+  if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired') { $due += @{ k = 'restart'; t = 'Windows needs a restart to finish installing updates.' } }
+  foreach ($a in $due) {
+   $last = $script:LastAlert[$a.k]
+   if (-not $last -or ((Get-Date) - $last).TotalMinutes -ge 60) { $script:LastAlert[$a.k] = Get-Date; Send-PcMessage 'alert' $a.t }
+  }
+ } catch { Write-Warning "Alerts could not be checked: $($_.Exception.Message)" }
+}
 $lastTelemetry = [datetime]::MinValue
 while ($true) {
  if (((Get-Date) - $lastTelemetry).TotalSeconds -ge 15) {
   $lastTelemetry = Get-Date
   SENDTELEMETRY
+  Test-Alerts
+  Get-Job -State Completed | Remove-Job
  }
  try {
   $r = Invoke-RestMethod -Uri $JobsEndpoint -Headers @{Authorization="Bearer $Token"}
+  foreach ($m in @($r.messages)) { if ($m) { Show-PcMessage ([string]$m.body) } }
   foreach ($job in @($r.jobs)) {
    $out = Invoke-CompanionJob $job
    Invoke-RestMethod -Uri $JobsEndpoint -Method Post -Headers @{Authorization="Bearer $Token"} -ContentType "application/json" -Body ($out | ConvertTo-Json -Depth 6 -Compress) | Out-Null
@@ -52,7 +95,11 @@ while ($true) {
  } catch { Write-Warning "Chat requests could not be checked: $($_.Exception.Message)" }
  Start-Sleep -Seconds 3
 }
-`.replace('PROTECTEDLIST', PROTECTED_PROCESSES.map((p) => `'${p}'`).join(','));
+`
+  .replace('PROTECTEDLIST', PROTECTED_PROCESSES.map((p) => `'${p}'`).join(','))
+  .replaceAll('RAMPCT', String(RAM_ALERT_PCT))
+  .replace('RAMSECS', String(RAM_ALERT_SUSTAIN_MS / 1000))
+  .replace('DISKPCT', String(DISK_FREE_ALERT_PCT));
 
 /** Builds the job loop around the existing telemetry block. */
 export const companionLoop = (telemetryBlock: string) => COMPANION_JOBS_PS.replace('SENDTELEMETRY', () => telemetryBlock);
