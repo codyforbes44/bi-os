@@ -37,7 +37,8 @@
 - [x] Test email + calendar event
 
 # Finish production release (plan 2026-10-16, part 2)
-- [x] Companion starts with Windows (setup script) — waiting: Cody runs the setup and restarts the PC
+- [x] Repair companion download endpoint to use the published site rather than the access-gated preview
+- [ ] Confirm companion starts with Windows — waiting: Cody installs the corrected download and readings arrive after a restart
 - [x] PC Status page with live tiles and 10-minute trend
 - [x] Two-way PC messages (Send to PC, Windows pop-up with reply) and automatic PC alerts — waiting: new companion on the PC to deliver them
 - [x] On-screen keyboard for the TV remote in PC Chat — waiting: Cody tries the real remote
