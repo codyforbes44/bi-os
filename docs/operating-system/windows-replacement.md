@@ -16,7 +16,7 @@ Source of truth: the Apps & Workflows list and the PC hardware report in the app
 ## App mapping (detected running apps)
 | Windows app | Replacement | Status |
 |---|---|---|
-| Chrome | Built-in web runtime | Planned |
+| Chrome | Built-in Browser page (tabs, bookmarks, history) | Covered |
 | VS Code | VS Code for the web / code-server | Needs evaluation |
 | ChatGPT, Copilot | Web versions | Covered |
 | Codex | Codex web | Needs evaluation |
