@@ -128,6 +128,11 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    // Offline fallback only in the published app; skip inside the editor preview.
+    if (!("serviceWorker" in navigator) || import.meta.env.DEV || window.self !== window.top) return;
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
