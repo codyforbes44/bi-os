@@ -70,7 +70,3 @@
 .unavailable-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
 @media (max-width:640px){.os-tr{grid-template-columns:minmax(0,1fr) 56px 72px 52px;gap:6px}.os-tr>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 
-/* 4K portrait at 100% Windows scaling: enlarge the whole interface so it matches the 1080-wide layout. */
-@media (min-width: 2000px) and (orientation: portrait) {
-  html { zoom: 2; }
-}
