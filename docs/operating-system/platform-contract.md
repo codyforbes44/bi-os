@@ -45,3 +45,8 @@ Keep the current hashed-pairing-token telemetry receiver during prototyping. The
 
 ## Deferred implementation choices
 Transport, kernel architecture, native language, browser engine, local storage engine, local authentication, synchronization, permission prompts and update tooling require platform feasibility work. This contract fixes the boundaries, not those implementation decisions.
+## Implemented capability names (web side)
+The command center's system bridge (`src/lib/platform/bridge.ts`) asks for: `display`, `tasks.read`, `tasks.control`, `power`, `network`, `audio`, `updates`, `files.sync`. Each returns `available`, `read-only`, or `unsupported`. The browser reports display only; the Windows companion reports read-only display, tasks and network and never `tasks.control`. A native system exposes `window.commandOS` and decides every action with its own permission check.
+
+### files.sync
+See [local-drive.md](./local-drive.md) for the change log, cursor and conflict rules.

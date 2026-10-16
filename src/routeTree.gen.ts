@@ -15,11 +15,15 @@ import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as CommunicationsRouteImport } from './routes/communications'
 import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DriveRouteImport } from './routes/drive'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SystemRouteImport } from './routes/system'
 import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
+import { Route as OsDesktopRouteImport } from './routes/os/desktop'
+import { Route as OsSettingsRouteImport } from './routes/os/settings'
+import { Route as OsTasksRouteImport } from './routes/os/tasks'
 import { Route as ApiPublicTelemetryRouteImport } from './routes/api/public/telemetry'
 
 const IndexRoute = IndexRouteImport.update({
@@ -52,6 +56,11 @@ const ContactsRoute = ContactsRouteImport.update({
   path: '/contacts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DriveRoute = DriveRouteImport.update({
   id: '/drive',
   path: '/drive',
@@ -77,6 +86,21 @@ const ApiAssistantRoute = ApiAssistantRouteImport.update({
   path: '/api/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OsDesktopRoute = OsDesktopRouteImport.update({
+  id: '/os/desktop',
+  path: '/os/desktop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OsSettingsRoute = OsSettingsRouteImport.update({
+  id: '/os/settings',
+  path: '/os/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OsTasksRoute = OsTasksRouteImport.update({
+  id: '/os/tasks',
+  path: '/os/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicTelemetryRoute = ApiPublicTelemetryRouteImport.update({
   id: '/api/public/telemetry',
   path: '/api/public/telemetry',
@@ -90,11 +114,15 @@ export interface FileRoutesByFullPath {
   '/calendar': typeof CalendarRoute
   '/communications': typeof CommunicationsRoute
   '/contacts': typeof ContactsRoute
+  '/dashboard': typeof DashboardRoute
   '/drive': typeof DriveRoute
   '/media': typeof MediaRoute
   '/settings': typeof SettingsRoute
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
+  '/os/desktop': typeof OsDesktopRoute
+  '/os/settings': typeof OsSettingsRoute
+  '/os/tasks': typeof OsTasksRoute
   '/api/public/telemetry': typeof ApiPublicTelemetryRoute
 }
 export interface FileRoutesByTo {
@@ -104,11 +132,15 @@ export interface FileRoutesByTo {
   '/calendar': typeof CalendarRoute
   '/communications': typeof CommunicationsRoute
   '/contacts': typeof ContactsRoute
+  '/dashboard': typeof DashboardRoute
   '/drive': typeof DriveRoute
   '/media': typeof MediaRoute
   '/settings': typeof SettingsRoute
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
+  '/os/desktop': typeof OsDesktopRoute
+  '/os/settings': typeof OsSettingsRoute
+  '/os/tasks': typeof OsTasksRoute
   '/api/public/telemetry': typeof ApiPublicTelemetryRoute
 }
 export interface FileRoutesById {
@@ -119,11 +151,15 @@ export interface FileRoutesById {
   '/calendar': typeof CalendarRoute
   '/communications': typeof CommunicationsRoute
   '/contacts': typeof ContactsRoute
+  '/dashboard': typeof DashboardRoute
   '/drive': typeof DriveRoute
   '/media': typeof MediaRoute
   '/settings': typeof SettingsRoute
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
+  '/os/desktop': typeof OsDesktopRoute
+  '/os/settings': typeof OsSettingsRoute
+  '/os/tasks': typeof OsTasksRoute
   '/api/public/telemetry': typeof ApiPublicTelemetryRoute
 }
 export interface FileRouteTypes {
@@ -135,11 +171,15 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/communications'
     | '/contacts'
+    | '/dashboard'
     | '/drive'
     | '/media'
     | '/settings'
     | '/system'
     | '/api/assistant'
+    | '/os/desktop'
+    | '/os/settings'
+    | '/os/tasks'
     | '/api/public/telemetry'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -149,11 +189,15 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/communications'
     | '/contacts'
+    | '/dashboard'
     | '/drive'
     | '/media'
     | '/settings'
     | '/system'
     | '/api/assistant'
+    | '/os/desktop'
+    | '/os/settings'
+    | '/os/tasks'
     | '/api/public/telemetry'
   id:
     | '__root__'
@@ -163,11 +207,15 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/communications'
     | '/contacts'
+    | '/dashboard'
     | '/drive'
     | '/media'
     | '/settings'
     | '/system'
     | '/api/assistant'
+    | '/os/desktop'
+    | '/os/settings'
+    | '/os/tasks'
     | '/api/public/telemetry'
   fileRoutesById: FileRoutesById
 }
@@ -178,11 +226,15 @@ export interface RootRouteChildren {
   CalendarRoute: typeof CalendarRoute
   CommunicationsRoute: typeof CommunicationsRoute
   ContactsRoute: typeof ContactsRoute
+  DashboardRoute: typeof DashboardRoute
   DriveRoute: typeof DriveRoute
   MediaRoute: typeof MediaRoute
   SettingsRoute: typeof SettingsRoute
   SystemRoute: typeof SystemRoute
   ApiAssistantRoute: typeof ApiAssistantRoute
+  OsDesktopRoute: typeof OsDesktopRoute
+  OsSettingsRoute: typeof OsSettingsRoute
+  OsTasksRoute: typeof OsTasksRoute
   ApiPublicTelemetryRoute: typeof ApiPublicTelemetryRoute
 }
 
@@ -230,6 +282,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/drive': {
       id: '/drive'
       path: '/drive'
@@ -265,6 +324,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/os/desktop': {
+      id: '/os/desktop'
+      path: '/os/desktop'
+      fullPath: '/os/desktop'
+      preLoaderRoute: typeof OsDesktopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/os/settings': {
+      id: '/os/settings'
+      path: '/os/settings'
+      fullPath: '/os/settings'
+      preLoaderRoute: typeof OsSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/os/tasks': {
+      id: '/os/tasks'
+      path: '/os/tasks'
+      fullPath: '/os/tasks'
+      preLoaderRoute: typeof OsTasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/telemetry': {
       id: '/api/public/telemetry'
       path: '/api/public/telemetry'
@@ -282,11 +362,15 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarRoute: CalendarRoute,
   CommunicationsRoute: CommunicationsRoute,
   ContactsRoute: ContactsRoute,
+  DashboardRoute: DashboardRoute,
   DriveRoute: DriveRoute,
   MediaRoute: MediaRoute,
   SettingsRoute: SettingsRoute,
   SystemRoute: SystemRoute,
   ApiAssistantRoute: ApiAssistantRoute,
+  OsDesktopRoute: OsDesktopRoute,
+  OsSettingsRoute: OsSettingsRoute,
+  OsTasksRoute: OsTasksRoute,
   ApiPublicTelemetryRoute: ApiPublicTelemetryRoute,
 }
 export const routeTree = rootRouteImport

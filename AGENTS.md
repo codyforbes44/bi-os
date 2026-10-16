@@ -16,3 +16,6 @@
 - Accept read-only Windows telemetry only with a hashed pairing token and bounded sensor values; hardware execution remains local to the user's PC.
 - Keep native OS work in a separate development project and describe local capabilities through a platform-neutral interface contract; the web app cannot build or deploy a kernel or drivers.
 - Drive metadata (folder tree, names, trash state) lives in the drive_items table and file bytes in the private `drive` bucket at `{user_id}/{item_id}`; renames and moves touch only rows so storage paths never change.
+
+- Device capabilities go through src/lib/platform/bridge.ts (web / windows-companion / native); screens never assume a capability the bridge reports unsupported — keeps one UI for browser today and the native OS later.
+- Drive sync uses the drive_changes log written by a database trigger plus per-device cursors; clients never write the log directly — guarantees every change is captured once.

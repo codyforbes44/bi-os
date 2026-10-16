@@ -16,3 +16,7 @@
 - [ ] Verify YouTube playback with Cody’s chosen video — waiting for owner sign-in and a video link.
 - [ ] Verify hardware readings — waiting for companion execution on Cody’s Windows PC.
 - [ ] Assess private YouTube playlists — waiting for authorization scope approval; not connected.
+
+- [x] Dashboard, Desktop, Task Manager, OS Settings, Drive sync log
+- [ ] Native local drive (blocked: separate OS project)
+- [ ] Re-download Windows companion to send process list (blocked: needs Cody on the PC)
