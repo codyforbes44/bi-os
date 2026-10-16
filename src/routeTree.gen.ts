@@ -30,6 +30,7 @@ import { Route as OsDesktopRouteImport } from './routes/os/desktop'
 import { Route as OsReplacementRouteImport } from './routes/os/replacement'
 import { Route as OsSettingsRouteImport } from './routes/os/settings'
 import { Route as OsTasksRouteImport } from './routes/os/tasks'
+import { Route as ApiPublicPcRequestsRouteImport } from './routes/api/public/pc-requests'
 import { Route as ApiPublicTelemetryRouteImport } from './routes/api/public/telemetry'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
@@ -138,6 +139,11 @@ const OsTasksRoute = OsTasksRouteImport.update({
   path: '/os/tasks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPcRequestsRoute = ApiPublicPcRequestsRouteImport.update({
+  id: '/api/public/pc-requests',
+  path: '/api/public/pc-requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicTelemetryRoute = ApiPublicTelemetryRouteImport.update({
   id: '/api/public/telemetry',
   path: '/api/public/telemetry',
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/os/replacement': typeof OsReplacementRoute
   '/os/settings': typeof OsSettingsRoute
   '/os/tasks': typeof OsTasksRoute
+  '/api/public/pc-requests': typeof ApiPublicPcRequestsRoute
   '/api/public/telemetry': typeof ApiPublicTelemetryRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
@@ -196,6 +203,7 @@ export interface FileRoutesByTo {
   '/os/replacement': typeof OsReplacementRoute
   '/os/settings': typeof OsSettingsRoute
   '/os/tasks': typeof OsTasksRoute
+  '/api/public/pc-requests': typeof ApiPublicPcRequestsRoute
   '/api/public/telemetry': typeof ApiPublicTelemetryRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   '/os/replacement': typeof OsReplacementRoute
   '/os/settings': typeof OsSettingsRoute
   '/os/tasks': typeof OsTasksRoute
+  '/api/public/pc-requests': typeof ApiPublicPcRequestsRoute
   '/api/public/telemetry': typeof ApiPublicTelemetryRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
@@ -249,6 +258,7 @@ export interface FileRouteTypes {
     | '/os/replacement'
     | '/os/settings'
     | '/os/tasks'
+    | '/api/public/pc-requests'
     | '/api/public/telemetry'
     | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
@@ -274,6 +284,7 @@ export interface FileRouteTypes {
     | '/os/replacement'
     | '/os/settings'
     | '/os/tasks'
+    | '/api/public/pc-requests'
     | '/api/public/telemetry'
     | '/api/public/version'
   id:
@@ -299,6 +310,7 @@ export interface FileRouteTypes {
     | '/os/replacement'
     | '/os/settings'
     | '/os/tasks'
+    | '/api/public/pc-requests'
     | '/api/public/telemetry'
     | '/api/public/version'
   fileRoutesById: FileRoutesById
@@ -325,6 +337,7 @@ export interface RootRouteChildren {
   OsReplacementRoute: typeof OsReplacementRoute
   OsSettingsRoute: typeof OsSettingsRoute
   OsTasksRoute: typeof OsTasksRoute
+  ApiPublicPcRequestsRoute: typeof ApiPublicPcRequestsRoute
   ApiPublicTelemetryRoute: typeof ApiPublicTelemetryRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
@@ -478,6 +491,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OsTasksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/pc-requests': {
+      id: '/api/public/pc-requests'
+      path: '/api/public/pc-requests'
+      fullPath: '/api/public/pc-requests'
+      preLoaderRoute: typeof ApiPublicPcRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/telemetry': {
       id: '/api/public/telemetry'
       path: '/api/public/telemetry'
@@ -517,6 +537,7 @@ const rootRouteChildren: RootRouteChildren = {
   OsReplacementRoute: OsReplacementRoute,
   OsSettingsRoute: OsSettingsRoute,
   OsTasksRoute: OsTasksRoute,
+  ApiPublicPcRequestsRoute: ApiPublicPcRequestsRoute,
   ApiPublicTelemetryRoute: ApiPublicTelemetryRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
