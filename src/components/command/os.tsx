@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
@@ -24,7 +25,7 @@ function SignInGate() { const c = useCommand(); return <Section title="Sign in r
 function enterFullscreen() { if (!document.fullscreenElement) void document.documentElement.requestFullscreen().catch(() => toast.error('Full screen is unavailable here')); }
 
 export function DashboardScreen() {
-  const c = useCommand(); const drive = useDrive();
+  const c = useCommand(); const drive = useDrive(); const qc = useQueryClient();
   const svc = (n: string) => c.data?.services?.find((s: any) => s.name === n)?.connected;
   const tz = c.timeZone; const today = dayKey(c.now ?? new Date(), tz);
   const events = (c.data?.events || []) as any[];
