@@ -18,8 +18,9 @@ export function pcBriefing(
     `Readings (${live ? 'live' : 'last known'}): ${JSON.stringify(sensors).slice(0, 1500)}`,
   ];
   if (Array.isArray(processes)) {
-    const top = (processes as Proc[]).slice(0, 40).map((p) => ({ name: p.name, cpu: p.cpu, memoryMb: p.memoryMb ?? p.mem }));
-    lines.push(`Processes (${processes.length} total, first 40): ${JSON.stringify(top).slice(0, 4000)}`);
+    const mem = (p: Proc) => Number(p.memoryMb ?? p.mem) || 0;
+    const top = [...(processes as Proc[])].sort((a, b) => mem(b) - mem(a)).slice(0, 40).map((p) => ({ name: p.name, cpu: p.cpu, memoryMb: p.memoryMb ?? p.mem }));
+    lines.push(`Processes (${processes.length} total, top 40 by memory): ${JSON.stringify(top).slice(0, 4000)}`);
   } else lines.push('Process list: not reported.');
   lines.push(pc.inventory ? `Hardware: ${JSON.stringify(pc.inventory).slice(0, 3000)}` : 'Hardware report: not reported.');
   return lines.join('\n');
