@@ -13,7 +13,7 @@ const clean = (msg: string) => msg.includes('drive_items_live_name') || msg.incl
 export const listDrive = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   await owner(context);
   const sb = context.supabase;
-  let { data, error } = await sb.from('drive_items').select('*').order('name');
+  let { data: rows, error } = await sb.from('drive_items').select('*').order('name'); let data: any[] = rows || [];
   if (error) throw new Error(error.message);
   if (!data.length) {
     const ins = await sb.from('drive_items').insert(DEFAULT_FOLDERS.map(name => ({ name, type: 'folder', user_id: context.userId }))).select('*');
@@ -51,16 +51,16 @@ export const updateItem = createServerFn({ method: 'POST' }).middleware([require
   .inputValidator(z.object({ id: z.string().uuid(), name: nameSchema.optional(), parentId: z.string().uuid().nullable().optional(), trashed: z.boolean().optional() }))
   .handler(async ({ context, data }) => {
     await owner(context);
-    const patch: Record<string, unknown> = {};
-    if (data.name !== undefined) patch.name = data.name;
+    const patch: any = {};
+    if (data.name !== undefined) patch['name'] = data.name;
     if (data.parentId !== undefined) {
       const all = await context.supabase.from('drive_items').select('id,parent_id');
       if (all.error) throw new Error(all.error.message);
       const parents = Object.fromEntries(all.data.map((i: any) => [i.id, i.parent_id]));
       if (wouldCreateCycle(data.id, data.parentId, parents)) throw new Error('A folder cannot move into itself');
-      patch.parent_id = data.parentId;
+      patch['parent_id'] = data.parentId;
     }
-    if (data.trashed !== undefined) patch.deleted_at = data.trashed ? new Date().toISOString() : null;
+    if (data.trashed !== undefined) patch['deleted_at'] = data.trashed ? new Date().toISOString() : null;
     const r = await context.supabase.from('drive_items').update(patch).eq('id', data.id).select().single();
     if (r.error) throw new Error(clean(r.error.message)); return r.data;
   });
