@@ -68,7 +68,9 @@ export async function handleChat(request: Request) {
 
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
   const { data: pc } = await supabaseAdmin.from('pc_connections').select('readings,inventory,updated_at').eq('user_id', ctx.userId).maybeSingle();
-  const instructions = `${SYSTEM_PROMPT}\n\nBRIEFING (as of ${new Date().toISOString()}):\n${pcBriefing(pc, Date.now())}`;
+  const { data: recent } = await ctx.supabase.from('pc_messages').select('author,kind,body,created_at').order('created_at', { ascending: false }).limit(10);
+  const msgLines = (recent ?? []).reverse().map((m) => `${m.created_at} ${m.author === 'pc' ? (m.kind === 'alert' ? 'PC alert' : 'PC reply') : 'Cody to PC'}: ${m.body}`).join('\n');
+  const instructions = `${SYSTEM_PROMPT}\n\nBRIEFING (as of ${new Date().toISOString()}):\n${pcBriefing(pc, Date.now())}\n\nRECENT PC MESSAGES AND ALERTS:\n${msgLines || 'none'}`;
 
   const runIdFetch = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
   const provider = createOpenAI({
