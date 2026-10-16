@@ -24,6 +24,7 @@ import { Route as SheetsRouteImport } from './routes/sheets'
 import { Route as SystemRouteImport } from './routes/system'
 import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
 import { Route as OsDesktopRouteImport } from './routes/os/desktop'
+import { Route as OsReplacementRouteImport } from './routes/os/replacement'
 import { Route as OsSettingsRouteImport } from './routes/os/settings'
 import { Route as OsTasksRouteImport } from './routes/os/tasks'
 import { Route as ApiPublicTelemetryRouteImport } from './routes/api/public/telemetry'
@@ -104,6 +105,11 @@ const OsDesktopRoute = OsDesktopRouteImport.update({
   path: '/os/desktop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OsReplacementRoute = OsReplacementRouteImport.update({
+  id: '/os/replacement',
+  path: '/os/replacement',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OsSettingsRoute = OsSettingsRouteImport.update({
   id: '/os/settings',
   path: '/os/settings',
@@ -141,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/os/desktop': typeof OsDesktopRoute
+  '/os/replacement': typeof OsReplacementRoute
   '/os/settings': typeof OsSettingsRoute
   '/os/tasks': typeof OsTasksRoute
   '/api/public/telemetry': typeof ApiPublicTelemetryRoute
@@ -162,6 +169,7 @@ export interface FileRoutesByTo {
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/os/desktop': typeof OsDesktopRoute
+  '/os/replacement': typeof OsReplacementRoute
   '/os/settings': typeof OsSettingsRoute
   '/os/tasks': typeof OsTasksRoute
   '/api/public/telemetry': typeof ApiPublicTelemetryRoute
@@ -184,6 +192,7 @@ export interface FileRoutesById {
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/os/desktop': typeof OsDesktopRoute
+  '/os/replacement': typeof OsReplacementRoute
   '/os/settings': typeof OsSettingsRoute
   '/os/tasks': typeof OsTasksRoute
   '/api/public/telemetry': typeof ApiPublicTelemetryRoute
@@ -207,6 +216,7 @@ export interface FileRouteTypes {
     | '/system'
     | '/api/assistant'
     | '/os/desktop'
+    | '/os/replacement'
     | '/os/settings'
     | '/os/tasks'
     | '/api/public/telemetry'
@@ -228,6 +238,7 @@ export interface FileRouteTypes {
     | '/system'
     | '/api/assistant'
     | '/os/desktop'
+    | '/os/replacement'
     | '/os/settings'
     | '/os/tasks'
     | '/api/public/telemetry'
@@ -249,6 +260,7 @@ export interface FileRouteTypes {
     | '/system'
     | '/api/assistant'
     | '/os/desktop'
+    | '/os/replacement'
     | '/os/settings'
     | '/os/tasks'
     | '/api/public/telemetry'
@@ -271,6 +283,7 @@ export interface RootRouteChildren {
   SystemRoute: typeof SystemRoute
   ApiAssistantRoute: typeof ApiAssistantRoute
   OsDesktopRoute: typeof OsDesktopRoute
+  OsReplacementRoute: typeof OsReplacementRoute
   OsSettingsRoute: typeof OsSettingsRoute
   OsTasksRoute: typeof OsTasksRoute
   ApiPublicTelemetryRoute: typeof ApiPublicTelemetryRoute
@@ -384,6 +397,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OsDesktopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/os/replacement': {
+      id: '/os/replacement'
+      path: '/os/replacement'
+      fullPath: '/os/replacement'
+      preLoaderRoute: typeof OsReplacementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/os/settings': {
       id: '/os/settings'
       path: '/os/settings'
@@ -431,6 +451,7 @@ const rootRouteChildren: RootRouteChildren = {
   SystemRoute: SystemRoute,
   ApiAssistantRoute: ApiAssistantRoute,
   OsDesktopRoute: OsDesktopRoute,
+  OsReplacementRoute: OsReplacementRoute,
   OsSettingsRoute: OsSettingsRoute,
   OsTasksRoute: OsTasksRoute,
   ApiPublicTelemetryRoute: ApiPublicTelemetryRoute,
