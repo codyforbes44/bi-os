@@ -1,8 +1,13 @@
 # Command center
-- [ ] Build nine portrait screens and persistent controls.
-- [ ] Owner-only sign-in and saved tasks, contacts, settings, focus sessions.
-- [ ] Connect and verify Gmail, Calendar, Resend.
-- [ ] Durant weather and YouTube playback.
-- [ ] AI summaries and drafts.
-- [ ] Windows telemetry receiver and companion.
-- [ ] End-to-end and portrait checks.
+- [x] Build nine portrait screens and persistent controls.
+- [x] Owner-only service access and saved tasks, contacts, projects, settings, focus sessions.
+- [x] Link Gmail, Calendar, Resend and verify harmless provider reads.
+- [x] Durant weather, YouTube link queue and persistent embedded player.
+- [x] AI assistant with actual workspace context; gateway answer verified.
+- [x] Windows telemetry receiver and downloadable read-only companion.
+- [x] Navigation, timer continuity, unauthenticated endpoint checks, portrait checks, and rules tests.
+- [ ] Verify signed-in saved-data and service flows — waiting for Cody to sign in; no auth user exists yet.
+- [ ] Verify email sending and Calendar writes — waiting for explicit approval for external test actions and a Resend sender.
+- [ ] Verify YouTube playback with Cody’s chosen video — waiting for owner sign-in and a video link.
+- [ ] Verify hardware readings — waiting for companion execution on Cody’s Windows PC.
+- [ ] Assess private YouTube playlists — waiting for authorization scope approval; not connected.
