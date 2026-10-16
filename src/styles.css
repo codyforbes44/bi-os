@@ -141,3 +141,5 @@ html[data-rotation="90"] body, html[data-rotation="270"] body {
 }
 html[data-rotation="90"] body { transform: translateX(100vw) rotate(90deg); }
 html[data-rotation="270"] body { transform: translateY(100vh) rotate(-90deg); }
+.osk-key.space{flex:4}
+.osk-key.active{background:color-mix(in oklab,var(--primary) 35%,var(--background))}

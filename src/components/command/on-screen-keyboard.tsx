@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { applyKey, ARROW_DIRS, KEY_ROWS, moveKey, OSK_ATTR, type KeyPos } from "@/lib/os/keyboard";
+import { applyKey, ARROW_DIRS, keyRows, moveKey, OSK_ATTR, type KeyPos } from "@/lib/os/keyboard";
 
-const LABEL: Record<string, string> = { SPACE: "Space", DEL: "⌫ Delete", SEND: "Send", CLOSE: "Close" };
+const LABEL: Record<string, string> = { SPACE: "Space", DEL: "⌫ Delete", SEND: "Send", CLOSE: "Close", SHIFT: "⇧ Shift", SYM: "?123", ABC: "ABC" };
 
 /** TV-remote keyboard: arrows move, OK types, Back deletes (or closes when empty). Owns the remote while open. */
 export function OnScreenKeyboard({
@@ -19,6 +19,9 @@ export function OnScreenKeyboard({
 }) {
   const [pos, setPos] = useState<KeyPos>({ row: 1, col: 0 });
   const [quickIdx, setQuickIdx] = useState<number | null>(null);
+  const [layer, setLayer] = useState<"letters" | "symbols">("letters");
+  const [shift, setShift] = useState(false);
+  const KEY_ROWS = keyRows(layer, shift);
   const val = useRef(value);
   val.current = value;
 
@@ -32,7 +35,10 @@ export function OnScreenKeyboard({
       const r = applyKey(val.current, key);
       if (r.action === "send") return onSend(val.current);
       if (r.action === "close") return onClose();
+      if (r.action === "shift") return setShift((v) => !v);
+      if (r.action === "layer") return setLayer((l) => (l === "letters" ? "symbols" : "letters"));
       onChange(r.text);
+      if (key.length === 1) setShift(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -69,14 +75,14 @@ export function OnScreenKeyboard({
         consume();
         return val.current ? onChange(val.current.slice(0, -1)) : onClose();
       }
-      if (/^[0-9]$/.test(e.key)) {
+      if (e.key.length === 1) {
         consume();
         onChange(val.current + e.key);
       }
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [pos, quickIdx, quick, onChange, onSend, onClose]);
+  }, [pos, quickIdx, quick, onChange, onSend, onClose, KEY_ROWS]);
 
   return (
     <div className="osk" role="dialog" aria-label="On-screen keyboard">
@@ -94,13 +100,18 @@ export function OnScreenKeyboard({
             <button
               type="button"
               key={k}
-              className={`osk-key ${k.length > 1 ? "wide" : ""} ${quickIdx === null && pos.row === r && pos.col === col ? "on" : ""}`}
+              className={`osk-key ${k === "SPACE" ? "space" : k.length > 1 ? "wide" : ""} ${k === "SHIFT" && shift ? "active" : ""} ${quickIdx === null && pos.row === r && pos.col === col ? "on" : ""}`}
               onClick={() => {
                 setPos({ row: r, col });
                 const res = applyKey(value, k);
                 if (res.action === "send") onSend(value);
                 else if (res.action === "close") onClose();
-                else onChange(res.text);
+                else if (res.action === "shift") setShift((v) => !v);
+                else if (res.action === "layer") setLayer((l) => (l === "letters" ? "symbols" : "letters"));
+                else {
+                  onChange(res.text);
+                  if (k.length === 1) setShift(false);
+                }
               }}
             >
               {LABEL[k] ?? k}
