@@ -4,7 +4,6 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import {
   Gauge,
-  Gauge,
   AppWindow,
   ListChecks,
   MessagesSquare,
