@@ -31,7 +31,7 @@ export const readCommand = createServerFn({method:'POST'}).middleware([requireSu
 
 export const saveEntry=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.string().uuid().optional(),kind:z.enum(['task','project','contact','settings','video','focus','chat','draft']),title:z.string().max(400),payload:z.record(z.any()).default({})})).handler(async({context,data})=>{
  const {data:owner}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'owner'});if(!owner)throw new Error('Owner access required');
- const row={...data,user_id:context.userId}; const result=data.id?await context.supabase.from('command_entries').update(row).eq('id',data.id).select().single():await context.supabase.from('command_entries').insert(row).select().single();if(result.error)throw new Error(result.error.message);return result.data;
+ const row={kind:data.kind,title:data.title,payload:data.payload,user_id:context.userId}; const result=data.id?await context.supabase.from('command_entries').update(row).eq('id',data.id).select().single():await context.supabase.from('command_entries').insert(row).select().single();if(result.error)throw new Error(result.error.message);return result.data;
 });
 export const deleteEntry=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.string().uuid()})).handler(async({context,data})=>{const r=await context.supabase.from('command_entries').delete().eq('id',data.id);if(r.error)throw new Error(r.error.message);return {ok:true};});
 
