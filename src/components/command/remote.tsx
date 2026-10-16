@@ -54,7 +54,7 @@ export function RemoteControl() {
       e.preventDefault();
       if (a.type === "digit") {
         digits.current = (digits.current + a.digit).slice(-2);
-        show(`CH ${digits.current.padStart(2, "-")}`);
+        show(`CH ${digits.current.padStart(2, "_")}`);
         window.clearTimeout(timer.current);
         timer.current = window.setTimeout(commit, digits.current.length >= 2 ? 0 : 1200);
       } else if (a.type === "up" || a.type === "down") go(stepChannel(channels, path, a.type === "up" ? 1 : -1), "");
