@@ -12,7 +12,7 @@ import { useServerFn } from "@tanstack/react-start";
 import type { Session } from "@supabase/supabase-js";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { readCommand, saveEntry, deleteEntry, getWeather } from "@/lib/command/services.functions";
+import { readCommand, saveEntry, deleteEntry, getWeather, calendarChanged } from "@/lib/command/services.functions";
 import { normalizeSettings } from "@/lib/command/settings";
 import { getServerTime } from "@/lib/time/time.functions";
 import {
@@ -138,6 +138,7 @@ export function CommandProvider({ children }: { children: ReactNode }) {
     () => queryClient.invalidateQueries({ queryKey: ["command"] }),
     [queryClient],
   );
+  useLiveCalendar(!!session, settings.calendarId, query.dataUpdatedAt, refresh);
   const persist = useCallback(
     async (kind: string, title: string, payload: Record<string, any> = {}, id?: string) => {
       if (!session) {
@@ -237,3 +238,31 @@ export function CommandProvider({ children }: { children: ReactNode }) {
   return <CommandContext.Provider value={value}>{children}</CommandContext.Provider>;
 }
 export const useCommand = () => useContext(CommandContext);
+
+/** Checks Google Calendar for edits every 15 s while the screen is visible, and right away on focus; refreshes only when something changed. */
+function useLiveCalendar(enabled: boolean, calendarId: string, loadedAt: number, refresh: () => unknown) {
+  const check = useServerFn(calendarChanged);
+  useEffect(() => {
+    if (!enabled || !loadedAt) return;
+    let busy = false;
+    const run = async () => {
+      if (busy || document.visibilityState !== "visible") return;
+      busy = true;
+      try {
+        const r = await check({ data: { calendarId, since: new Date(loadedAt - 5_000).toISOString() } });
+        if (r.changed) await refresh();
+      } catch {
+        /* offline or signed out: the regular refresh still runs */
+      }
+      busy = false;
+    };
+    const id = window.setInterval(run, 15_000);
+    window.addEventListener("focus", run);
+    document.addEventListener("visibilitychange", run);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener("focus", run);
+      document.removeEventListener("visibilitychange", run);
+    };
+  }, [enabled, calendarId, loadedAt, check, refresh]);
+}
