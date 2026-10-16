@@ -1,0 +1,1 @@
+CREATE POLICY drive_owner_update ON storage.objects FOR UPDATE TO authenticated USING (bucket_id='drive' AND (storage.foldername(name))[1]=auth.uid()::text AND public.has_role(auth.uid(),'owner')) WITH CHECK (bucket_id='drive' AND (storage.foldername(name))[1]=auth.uid()::text AND public.has_role(auth.uid(),'owner'));

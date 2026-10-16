@@ -20,6 +20,7 @@ import { Route as DriveRouteImport } from './routes/drive'
 import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SheetsRouteImport } from './routes/sheets'
 import { Route as SystemRouteImport } from './routes/system'
 import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
 import { Route as OsDesktopRouteImport } from './routes/os/desktop'
@@ -83,6 +84,11 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SheetsRoute = SheetsRouteImport.update({
+  id: '/sheets',
+  path: '/sheets',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SystemRoute = SystemRouteImport.update({
   id: '/system',
   path: '/system',
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
   '/settings': typeof SettingsRoute
+  '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/os/desktop': typeof OsDesktopRoute
@@ -151,6 +158,7 @@ export interface FileRoutesByTo {
   '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
   '/settings': typeof SettingsRoute
+  '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/os/desktop': typeof OsDesktopRoute
@@ -172,6 +180,7 @@ export interface FileRoutesById {
   '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
   '/settings': typeof SettingsRoute
+  '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/os/desktop': typeof OsDesktopRoute
@@ -194,6 +203,7 @@ export interface FileRouteTypes {
     | '/inventory'
     | '/media'
     | '/settings'
+    | '/sheets'
     | '/system'
     | '/api/assistant'
     | '/os/desktop'
@@ -214,6 +224,7 @@ export interface FileRouteTypes {
     | '/inventory'
     | '/media'
     | '/settings'
+    | '/sheets'
     | '/system'
     | '/api/assistant'
     | '/os/desktop'
@@ -234,6 +245,7 @@ export interface FileRouteTypes {
     | '/inventory'
     | '/media'
     | '/settings'
+    | '/sheets'
     | '/system'
     | '/api/assistant'
     | '/os/desktop'
@@ -255,6 +267,7 @@ export interface RootRouteChildren {
   InventoryRoute: typeof InventoryRoute
   MediaRoute: typeof MediaRoute
   SettingsRoute: typeof SettingsRoute
+  SheetsRoute: typeof SheetsRoute
   SystemRoute: typeof SystemRoute
   ApiAssistantRoute: typeof ApiAssistantRoute
   OsDesktopRoute: typeof OsDesktopRoute
@@ -343,6 +356,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sheets': {
+      id: '/sheets'
+      path: '/sheets'
+      fullPath: '/sheets'
+      preLoaderRoute: typeof SheetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/system': {
       id: '/system'
       path: '/system'
@@ -407,6 +427,7 @@ const rootRouteChildren: RootRouteChildren = {
   InventoryRoute: InventoryRoute,
   MediaRoute: MediaRoute,
   SettingsRoute: SettingsRoute,
+  SheetsRoute: SheetsRoute,
   SystemRoute: SystemRoute,
   ApiAssistantRoute: ApiAssistantRoute,
   OsDesktopRoute: OsDesktopRoute,

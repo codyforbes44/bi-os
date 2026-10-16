@@ -43,6 +43,13 @@
       "when": 1792128797579,
       "tag": "0005_0005_pc_inventory",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1792132157270,
+      "tag": "0006_drive_storage_update_policy",
+      "breakpoints": true
     }
   ]
 }
