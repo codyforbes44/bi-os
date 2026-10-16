@@ -3,9 +3,9 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
 import { locationSchema, normalizeSettings, settingsSchema } from './settings';
 import { isOwner, requireOwner } from './owner';
-/** How far ahead the agenda reads, so yearly events do not repeat for decades. */
-export const CALENDAR_WINDOW_DAYS = 365;
 import { dedupeEvents, startOfToday, type CalendarEvent } from '@/lib/time/format';
+/** How far ahead the agenda reads, so yearly events do not repeat for decades. */
+const CALENDAR_WINDOW_DAYS = 365;
 
 export const readCommand = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async ({context}) => {
   if(!(await isOwner(context))) return {owner:false,entries:[],mail:[],events:[],services:[],pc:null,unread:0};
