@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
@@ -6,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { useEffect, useState } from 'react';
 import { useCommand } from './context';
-import { Section, Empty } from './shared';
+import { Section, Empty, Unavailable } from './shared';
 import { PageHeading } from './screens';
 import { driveSummary, listDevices } from '@/lib/drive/sync.functions';
 import { telemetryIsFresh } from '@/lib/command/rules';
@@ -24,7 +25,7 @@ function SignInGate() { const c = useCommand(); return <Section title="Sign in r
 function enterFullscreen() { if (!document.fullscreenElement) void document.documentElement.requestFullscreen().catch(() => toast.error('Full screen is unavailable here')); }
 
 export function DashboardScreen() {
-  const c = useCommand(); const drive = useDrive();
+  const c = useCommand(); const drive = useDrive(); const qc = useQueryClient();
   const svc = (n: string) => c.data?.services?.find((s: any) => s.name === n)?.connected;
   const tz = c.timeZone; const today = dayKey(c.now ?? new Date(), tz);
   const events = (c.data?.events || []) as any[];
@@ -33,13 +34,13 @@ export function DashboardScreen() {
     <PageHeading title="Dashboard" description="Weather, calendar, mail and storage at a glance." />
     {!c.session ? <SignInGate /> : <div className="dash-grid">
       <Link to="/" className="dash-card"><div className="metric-top"><span>WEATHER · {c.settings.location.name}</span><CloudSun size={18} /></div>
-        {c.weather ? <><strong>{Math.round(c.weather.temperature)}°{c.temperatureSymbol}</strong><span className="muted">High {Math.round(c.weather.high)}° · Low {Math.round(c.weather.low)}°</span></> : <span className="muted">Weather unavailable</span>}</Link>
+        {c.weather ? <><strong>{Math.round(c.weather.temperature)}°{c.temperatureSymbol}</strong><span className="muted">High {Math.round(c.weather.high)}° · Low {Math.round(c.weather.low)}°</span></> : <Unavailable text="Weather unavailable" onRetry={()=>void qc.invalidateQueries({queryKey:['weather']})}/>}</Link>
       <Link to="/calendar" className="dash-card"><div className="metric-top"><span>CALENDAR</span><CalendarDays size={18} /></div>
-        {svc('Google Calendar') ? <><strong>{todayCount}<small> today</small></strong>{events.slice(0, 5).map(e => <div className="dash-row" key={e.id}><span>{e.title}</span><span className="muted">{formatDateTime(e.start, tz, c.clockFormat)}</span></div>)}{!events.length && <span className="muted">No upcoming events</span>}</> : <span className="muted">Calendar unavailable</span>}</Link>
+        {svc('Google Calendar') ? <><strong>{todayCount}<small> today</small></strong>{events.slice(0, 5).map(e => <div className="dash-row" key={e.id}><span>{e.title}</span><span className="muted">{formatDateTime(e.start, tz, c.clockFormat)}</span></div>)}{!events.length && <span className="muted">No upcoming events</span>}</> : <Unavailable text="Calendar unavailable" onRetry={()=>void c.refresh()}/>}</Link>
       <Link to="/communications" className="dash-card"><div className="metric-top"><span>GMAIL · {c.settings.gmailLabel}</span><Mail size={18} /></div>
-        {svc('Gmail') ? <><strong>{c.data?.unread ?? 0}<small> unread</small></strong>{(c.data?.mail || []).slice(0, 5).map((m: any) => <div className="dash-row" key={m.id}><span>{m.subject || '(no subject)'}</span><span className="muted">{m.from.replace(/<.*>/, '').trim()}</span></div>)}</> : <span className="muted">Gmail unavailable</span>}</Link>
+        {svc('Gmail') ? <><strong>{c.data?.unread ?? 0}<small> unread</small></strong>{(c.data?.mail || []).slice(0, 5).map((m: any) => <div className="dash-row" key={m.id}><span>{m.subject || '(no subject)'}</span><span className="muted">{m.from.replace(/<.*>/, '').trim()}</span></div>)}</> : <Unavailable text="Gmail unavailable" onRetry={()=>void c.refresh()}/>}</Link>
       <Link to="/drive" className="dash-card"><div className="metric-top"><span>DRIVE</span><HardDrive size={18} /></div>
-        {drive.data ? <><strong>{fmtBytes(drive.data.usedBytes)}<small> of {fmtBytes(QUOTA)}</small></strong><div className="dash-bar"><i style={{ width: `${Math.min(100, drive.data.usedBytes / QUOTA * 100)}%` }} /></div><span className="muted">{drive.data.files} files · {drive.data.folders} folders · Trash {fmtBytes(drive.data.trashBytes)}</span>{drive.data.recent.map(f => <div className="dash-row" key={f.id}><span>{f.name}</span><span className="muted">{fmtBytes(f.size)}</span></div>)}</> : <span className="muted">{drive.isLoading ? 'Loading…' : 'Drive unavailable'}</span>}</Link>
+        {drive.data ? <><strong>{fmtBytes(drive.data.usedBytes)}<small> of {fmtBytes(QUOTA)}</small></strong><div className="dash-bar"><i style={{ width: `${Math.min(100, drive.data.usedBytes / QUOTA * 100)}%` }} /></div><span className="muted">{drive.data.files} files · {drive.data.folders} folders · Trash {fmtBytes(drive.data.trashBytes)}</span>{drive.data.recent.map(f => <div className="dash-row" key={f.id}><span>{f.name}</span><span className="muted">{fmtBytes(f.size)}</span></div>)}</> : (drive.isLoading ? <span className="muted">Loading…</span> : <Unavailable text="Drive unavailable" onRetry={()=>void drive.refetch()}/>)}</Link>
     </div>}
   </>;
 }
