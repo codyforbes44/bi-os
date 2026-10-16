@@ -1,4 +1,6 @@
 # Command center
+- [x] Document the new-OS first-release specification, dependency register and local-service contract in docs/operating-system/.
+- [ ] Finalize native OS hardware target and essential Windows application inventory — awaiting Cody’s PC specifications and daily-workflow list.
 - [x] Add location, email, calendar and playlist source settings; wire weather, clock, inbox, sending defaults, calendar and persistent playlist playback; validate rules and editing controls.
 - [ ] Verify source saving and reload as owner — no auth user exists; Cody must sign in first.
 - [x] Build nine portrait screens and persistent controls.
