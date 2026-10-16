@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { Bookmark, ExternalLink, Globe, History, Plus, Trash2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { IconButton } from './shared';
 import { useCommand, type Entry } from './context';
-import { Empty, Section } from './shared';
+import { Empty, IconButton, Section } from './shared';
 import { PageHeading } from './screens';
 import { addTab, closeTab, historyPayloadSchema, hostOf, pushHistory, resolveInput, type Tab } from '@/lib/browser/rules';
 

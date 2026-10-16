@@ -1,7 +1,7 @@
 import { UpdatePill } from './update-pill';
 import { Link,useLocation } from '@tanstack/react-router';
 import { useState,type ReactNode } from 'react';
-import { Gauge,AppWindow,ListChecks,SlidersHorizontal,HardDrive,LayoutGrid,CalendarDays,Mail,Music2,ChartNoAxesCombined,ContactRound,Monitor,Settings2,Sparkles,Search,Bell,CloudSun,Wifi,Maximize,LogOut,ArrowUpRight,ChevronRight,Headphones,Volume2,ListMusic,Blocks,Table2,ShieldCheck } from 'lucide-react';
+import { Gauge,AppWindow,ListChecks,SlidersHorizontal,HardDrive,LayoutGrid,CalendarDays,Mail,Music2,ChartNoAxesCombined,ContactRound,Monitor,Settings2,Sparkles,Search,Bell,CloudSun,Wifi,Maximize,LogOut,ArrowUpRight,ChevronRight,Headphones,Volume2,ListMusic,Blocks,Table2,ShieldCheck,Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { lovable } from '@/integrations/lovable';
 import { supabase } from '@/integrations/supabase/client';
