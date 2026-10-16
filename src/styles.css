@@ -73,3 +73,18 @@
 @media (min-width:1800px){.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.dash-card{padding:40px;gap:20px;min-height:520px;font-size:20px}.dash-card strong{font-size:56px}.dash-row{font-size:20px;padding-top:14px}.dash-bar{height:10px}}
 .remote-osd{position:fixed;z-index:80;top:calc(var(--top,80px) + 24px);right:32px;padding:14px 22px;border-radius:var(--radius);background:color-mix(in oklab,var(--card) 88%,transparent);border:1px solid var(--primary);color:var(--foreground);font-size:clamp(18px,1.6vw,40px);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.04em;box-shadow:0 20px 50px -20px var(--background)}
 .launcher-ch{font-size:clamp(10px,.8vw,18px);opacity:.75;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.pcchat{display:flex;flex-direction:column;gap:18px;min-height:calc(100dvh - var(--top) - var(--dock) - 120px)}
+.pcchat-log{flex:1;display:flex;flex-direction:column;gap:16px;overflow-y:auto;padding:6px 2px}
+.pcchat-msg{max-width:86%;font-size:clamp(15px,1.2vw,26px);line-height:1.55}
+.pcchat-msg.user{align-self:flex-end;background:var(--primary);color:var(--primary-foreground);padding:12px 18px;border-radius:calc(var(--radius) * 1.4)}
+.pcchat-msg.assistant{align-self:flex-start;color:var(--foreground)}
+.pcchat-md ul{padding-left:1.2em;list-style:disc;margin:.4em 0}.pcchat-md p{margin:.3em 0}.pcchat-md strong{color:var(--primary)}
+.pcchat-typing{color:var(--muted-foreground);font-style:italic}
+.pcchat-error{color:var(--destructive);font-size:14px}
+.pcchat-suggest{margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted-foreground);text-align:center}
+.pcchat-suggest svg{width:40px;height:40px;color:var(--primary)}
+.pcchat-suggest>div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pcchat-suggest button{border:1px solid var(--border);background:var(--card);color:var(--foreground);padding:12px 18px;border-radius:999px;font-size:clamp(14px,1.1vw,24px)}
+.pcchat-suggest button:hover,.pcchat-suggest button:focus-visible{border-color:var(--primary);outline:none}
+.pcchat-compose{display:flex;gap:12px;align-items:flex-end;border-top:1px solid var(--border);padding-top:16px}
+.pcchat-compose textarea{resize:none;font-size:clamp(15px,1.2vw,26px)}

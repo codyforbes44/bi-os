@@ -20,10 +20,12 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DriveRouteImport } from './routes/drive'
 import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as MediaRouteImport } from './routes/media'
+import { Route as PcChatRouteImport } from './routes/pc-chat'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SheetsRouteImport } from './routes/sheets'
 import { Route as SystemRouteImport } from './routes/system'
 import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
+import { Route as ApiPcChatRouteImport } from './routes/api/pc-chat'
 import { Route as OsDesktopRouteImport } from './routes/os/desktop'
 import { Route as OsReplacementRouteImport } from './routes/os/replacement'
 import { Route as OsSettingsRouteImport } from './routes/os/settings'
@@ -86,6 +88,11 @@ const MediaRoute = MediaRouteImport.update({
   path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PcChatRoute = PcChatRouteImport.update({
+  id: '/pc-chat',
+  path: '/pc-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -104,6 +111,11 @@ const SystemRoute = SystemRouteImport.update({
 const ApiAssistantRoute = ApiAssistantRouteImport.update({
   id: '/api/assistant',
   path: '/api/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPcChatRoute = ApiPcChatRouteImport.update({
+  id: '/api/pc-chat',
+  path: '/api/pc-chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OsDesktopRoute = OsDesktopRouteImport.update({
@@ -149,10 +161,12 @@ export interface FileRoutesByFullPath {
   '/drive': typeof DriveRoute
   '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
+  '/pc-chat': typeof PcChatRoute
   '/settings': typeof SettingsRoute
   '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
+  '/api/pc-chat': typeof ApiPcChatRoute
   '/os/desktop': typeof OsDesktopRoute
   '/os/replacement': typeof OsReplacementRoute
   '/os/settings': typeof OsSettingsRoute
@@ -172,10 +186,12 @@ export interface FileRoutesByTo {
   '/drive': typeof DriveRoute
   '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
+  '/pc-chat': typeof PcChatRoute
   '/settings': typeof SettingsRoute
   '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
+  '/api/pc-chat': typeof ApiPcChatRoute
   '/os/desktop': typeof OsDesktopRoute
   '/os/replacement': typeof OsReplacementRoute
   '/os/settings': typeof OsSettingsRoute
@@ -196,10 +212,12 @@ export interface FileRoutesById {
   '/drive': typeof DriveRoute
   '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
+  '/pc-chat': typeof PcChatRoute
   '/settings': typeof SettingsRoute
   '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
+  '/api/pc-chat': typeof ApiPcChatRoute
   '/os/desktop': typeof OsDesktopRoute
   '/os/replacement': typeof OsReplacementRoute
   '/os/settings': typeof OsSettingsRoute
@@ -221,10 +239,12 @@ export interface FileRouteTypes {
     | '/drive'
     | '/inventory'
     | '/media'
+    | '/pc-chat'
     | '/settings'
     | '/sheets'
     | '/system'
     | '/api/assistant'
+    | '/api/pc-chat'
     | '/os/desktop'
     | '/os/replacement'
     | '/os/settings'
@@ -244,10 +264,12 @@ export interface FileRouteTypes {
     | '/drive'
     | '/inventory'
     | '/media'
+    | '/pc-chat'
     | '/settings'
     | '/sheets'
     | '/system'
     | '/api/assistant'
+    | '/api/pc-chat'
     | '/os/desktop'
     | '/os/replacement'
     | '/os/settings'
@@ -267,10 +289,12 @@ export interface FileRouteTypes {
     | '/drive'
     | '/inventory'
     | '/media'
+    | '/pc-chat'
     | '/settings'
     | '/sheets'
     | '/system'
     | '/api/assistant'
+    | '/api/pc-chat'
     | '/os/desktop'
     | '/os/replacement'
     | '/os/settings'
@@ -291,10 +315,12 @@ export interface RootRouteChildren {
   DriveRoute: typeof DriveRoute
   InventoryRoute: typeof InventoryRoute
   MediaRoute: typeof MediaRoute
+  PcChatRoute: typeof PcChatRoute
   SettingsRoute: typeof SettingsRoute
   SheetsRoute: typeof SheetsRoute
   SystemRoute: typeof SystemRoute
   ApiAssistantRoute: typeof ApiAssistantRoute
+  ApiPcChatRoute: typeof ApiPcChatRoute
   OsDesktopRoute: typeof OsDesktopRoute
   OsReplacementRoute: typeof OsReplacementRoute
   OsSettingsRoute: typeof OsSettingsRoute
@@ -382,6 +408,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pc-chat': {
+      id: '/pc-chat'
+      path: '/pc-chat'
+      fullPath: '/pc-chat'
+      preLoaderRoute: typeof PcChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -408,6 +441,13 @@ declare module '@tanstack/react-router' {
       path: '/api/assistant'
       fullPath: '/api/assistant'
       preLoaderRoute: typeof ApiAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/pc-chat': {
+      id: '/api/pc-chat'
+      path: '/api/pc-chat'
+      fullPath: '/api/pc-chat'
+      preLoaderRoute: typeof ApiPcChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/os/desktop': {
@@ -467,10 +507,12 @@ const rootRouteChildren: RootRouteChildren = {
   DriveRoute: DriveRoute,
   InventoryRoute: InventoryRoute,
   MediaRoute: MediaRoute,
+  PcChatRoute: PcChatRoute,
   SettingsRoute: SettingsRoute,
   SheetsRoute: SheetsRoute,
   SystemRoute: SystemRoute,
   ApiAssistantRoute: ApiAssistantRoute,
+  ApiPcChatRoute: ApiPcChatRoute,
   OsDesktopRoute: OsDesktopRoute,
   OsReplacementRoute: OsReplacementRoute,
   OsSettingsRoute: OsSettingsRoute,
