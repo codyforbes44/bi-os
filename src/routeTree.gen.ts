@@ -17,6 +17,7 @@ import { Route as CommunicationsRouteImport } from './routes/communications'
 import { Route as ContactsRouteImport } from './routes/contacts'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DriveRouteImport } from './routes/drive'
+import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SystemRouteImport } from './routes/system'
@@ -65,6 +66,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const DriveRoute = DriveRouteImport.update({
   id: '/drive',
   path: '/drive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventoryRoute = InventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MediaRoute = MediaRouteImport.update({
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/contacts': typeof ContactsRoute
   '/dashboard': typeof DashboardRoute
   '/drive': typeof DriveRoute
+  '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
   '/settings': typeof SettingsRoute
   '/system': typeof SystemRoute
@@ -141,6 +148,7 @@ export interface FileRoutesByTo {
   '/contacts': typeof ContactsRoute
   '/dashboard': typeof DashboardRoute
   '/drive': typeof DriveRoute
+  '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
   '/settings': typeof SettingsRoute
   '/system': typeof SystemRoute
@@ -161,6 +169,7 @@ export interface FileRoutesById {
   '/contacts': typeof ContactsRoute
   '/dashboard': typeof DashboardRoute
   '/drive': typeof DriveRoute
+  '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
   '/settings': typeof SettingsRoute
   '/system': typeof SystemRoute
@@ -182,6 +191,7 @@ export interface FileRouteTypes {
     | '/contacts'
     | '/dashboard'
     | '/drive'
+    | '/inventory'
     | '/media'
     | '/settings'
     | '/system'
@@ -201,6 +211,7 @@ export interface FileRouteTypes {
     | '/contacts'
     | '/dashboard'
     | '/drive'
+    | '/inventory'
     | '/media'
     | '/settings'
     | '/system'
@@ -220,6 +231,7 @@ export interface FileRouteTypes {
     | '/contacts'
     | '/dashboard'
     | '/drive'
+    | '/inventory'
     | '/media'
     | '/settings'
     | '/system'
@@ -240,6 +252,7 @@ export interface RootRouteChildren {
   ContactsRoute: typeof ContactsRoute
   DashboardRoute: typeof DashboardRoute
   DriveRoute: typeof DriveRoute
+  InventoryRoute: typeof InventoryRoute
   MediaRoute: typeof MediaRoute
   SettingsRoute: typeof SettingsRoute
   SystemRoute: typeof SystemRoute
@@ -307,6 +320,13 @@ declare module '@tanstack/react-router' {
       path: '/drive'
       fullPath: '/drive'
       preLoaderRoute: typeof DriveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventory': {
+      id: '/inventory'
+      path: '/inventory'
+      fullPath: '/inventory'
+      preLoaderRoute: typeof InventoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/media': {
@@ -384,6 +404,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactsRoute: ContactsRoute,
   DashboardRoute: DashboardRoute,
   DriveRoute: DriveRoute,
+  InventoryRoute: InventoryRoute,
   MediaRoute: MediaRoute,
   SettingsRoute: SettingsRoute,
   SystemRoute: SystemRoute,
