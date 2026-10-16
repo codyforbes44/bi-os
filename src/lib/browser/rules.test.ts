@@ -13,7 +13,7 @@ describe('tabs', () => {
   it('adds a tab and makes it active', () => {
     const r = addTab([], 'https://a.com');
     expect(r.tabs).toHaveLength(1);
-    expect(r.active).toBe(r.tabs[0].id);
+    expect(r.active).toBe(r.tabs[0]!.id);
   });
   it('caps the tab count', () => {
     let tabs: ReturnType<typeof addTab>['tabs'] = [];
@@ -24,7 +24,7 @@ describe('tabs', () => {
     const a = addTab([], 'https://a.com');
     const b = addTab(a.tabs, 'https://b.com');
     const r = closeTab(b.tabs, b.active, b.active);
-    expect(r.active).toBe(a.tabs[0].id);
+    expect(r.active).toBe(a.tabs[0]!.id);
   });
   it('closing the last tab clears active', () => {
     const a = addTab([], 'https://a.com');
@@ -38,7 +38,7 @@ describe('history', () => {
     for (let i = 0; i < MAX_HISTORY + 5; i++) items = pushHistory(items, `https://a${i}.com`, `a${i}`, '2026-10-16T00:00:00Z');
     items = pushHistory(items, `https://a${MAX_HISTORY + 4}.com`, 'again', '2026-10-16T01:00:00Z');
     expect(items).toHaveLength(MAX_HISTORY);
-    expect(items[0].title).toBe('again');
+    expect(items[0]!.title).toBe('again');
     expect(items.filter((i) => i.url === `https://a${MAX_HISTORY + 4}.com`)).toHaveLength(1);
   });
 });
