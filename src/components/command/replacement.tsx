@@ -28,7 +28,7 @@ export function useImportApps() {
 export function ReplacementScreen() {
   const c = useCommand();
   const imp = useImportApps();
-  const apps = c.entries.filter((e: Entry) => e.kind === 'app').map((e: Entry) => ({ e, p: parseAppPayload(e.payload) }));
+  const apps: { e: Entry; p: ReturnType<typeof parseAppPayload> }[] = c.entries.filter((e: Entry) => e.kind === "app").map((e: Entry) => ({ e, p: parseAppPayload(e.payload) }));
   const hw = hardwareParts((c.data?.pc?.inventory as any) || null);
   const r = readiness(apps.map((a) => ({ required: a.p.required, status: a.p.status })), hw);
   const setStatus = (e: Entry, status: AppStatus) => c.persist('app', e.title, { ...e.payload, status }, e.id);

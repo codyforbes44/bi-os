@@ -5,7 +5,7 @@ describe('windows replacement', () => {
   it('detects user apps, skips system processes and existing entries', () => {
     const r = detectApps(['chrome', 'svchost', 'dwm', 'Slack', 'Code'], ['Slack']);
     expect(r.map((a) => a.title)).toEqual(['Chrome', 'VS Code']);
-    expect(r[0].payload.status).toBe('review');
+    expect(r[0]?.payload.status).toBe('review');
   });
   it('does not duplicate an app matched by several processes', () => {
     expect(detectApps(['ProtonVPN.Client', 'ProtonVPNService'], []).length).toBe(1);

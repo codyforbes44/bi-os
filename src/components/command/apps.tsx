@@ -14,7 +14,7 @@ export function AppsScreen(){
   const startEdit=(e:Entry)=>{setEditing(e.id);setName(e.title);setPurpose(e.payload['purpose']||'');setRequired(e.payload['required']!==false);setNotes(e.payload['notes']||'');};
   const reset=()=>{setEditing(null);setName('');setPurpose('');setNotes('');setRequired(true);};
   const imp=useImportApps();
-  const submit=async(ev:React.FormEvent)=>{ev.preventDefault();if(!name.trim()){toast.error('Give the app a name');return;}setBusy(true);const prev=editing?apps.find(a=>a.id===editing)?.payload||{}:{source:'manual'};const ok=await c.persist('app',name.trim(),{...prev,purpose:purpose.trim(),required,notes:notes.trim()},editing??undefined);setBusy(false);if(ok){toast.success(editing?'Entry updated':'Saved to your inventory');reset();}};
+  const submit=async(ev:React.FormEvent)=>{ev.preventDefault();if(!name.trim()){toast.error('Give the app a name');return;}setBusy(true);const prev=editing?apps.find((a:Entry)=>a.id===editing)?.payload||{}:{source:'manual'};const ok=await c.persist('app',name.trim(),{...prev,purpose:purpose.trim(),required,notes:notes.trim()},editing??undefined);setBusy(false);if(ok){toast.success(editing?'Entry updated':'Saved to your inventory');reset();}};
   return <>
     <PageHeading title="Apps & Workflows" description="What your PC must keep doing — the list that plans the move off Windows." action={<Button size="sm" disabled={imp.busy||!c.session} onClick={imp.run}><Download size={15}/>{imp.busy?'Importing…':'Import from my PC'}</Button>}/>
     <Section title={editing?'Edit entry':'Add an app or workflow'} kicker="YOUR ESSENTIAL LIST">
