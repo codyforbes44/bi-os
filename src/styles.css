@@ -71,3 +71,5 @@
 @media (max-width:640px){.os-tr{grid-template-columns:minmax(0,1fr) 56px 72px 52px;gap:6px}.os-tr>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 
 @media (min-width:1800px){.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.dash-card{padding:40px;gap:20px;min-height:520px;font-size:20px}.dash-card strong{font-size:56px}.dash-row{font-size:20px;padding-top:14px}.dash-bar{height:10px}}
+.remote-osd{position:fixed;z-index:80;top:calc(var(--top,80px) + 24px);right:32px;padding:14px 22px;border-radius:var(--radius);background:color-mix(in oklab,var(--card) 88%,transparent);border:1px solid var(--primary);color:var(--foreground);font-size:clamp(18px,1.6vw,40px);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.04em;box-shadow:0 20px 50px -20px var(--background)}
+.launcher-ch{font-size:clamp(10px,.8vw,18px);opacity:.75;font-variant-numeric:tabular-nums;letter-spacing:.08em}

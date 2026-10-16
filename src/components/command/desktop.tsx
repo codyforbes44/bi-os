@@ -167,7 +167,7 @@ export function DesktopScreen() {
                 <Icon />
               </span>
               <span>{it.label}</span>
-              <small>Open</small>
+              <small>CH {String(i + 1).padStart(2, "0")} · Open</small>
             </Link>
           );
         })}
@@ -192,6 +192,7 @@ export function DesktopScreen() {
                 <Icon />
               </span>
               <span>{it.label}</span>
+              <small className="launcher-ch">CH {String(i + 1).padStart(2, "0")}</small>
             </Link>
           );
         })}
