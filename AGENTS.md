@@ -13,7 +13,7 @@
 - Keep private service calls in authenticated server functions with an owner-role check; the public shell must never load connected private data without a session.
 - Store personal records by kind in command_entries with owner-only RLS; calculate insights only from real saved records.
 - Validate workspace source settings with the shared settings schema and consume the saved settings in weather, mail, calendar and playback; keep source selection separate from connected-account authorization.
-- Accept read-only Windows telemetry only with a hashed pairing token and bounded sensor values; hardware execution remains local to the user's PC.
+- Accept Windows telemetry and companion job results only with a hashed pairing token and bounded values; the companion runs only fixed whitelisted lookups (src/lib/pcchat/companion-jobs.ts) and the single close_app action after owner approval in pc_requests — keeps the PC safe from free-form commands.
 - Keep native OS work in a separate development project and describe local capabilities through a platform-neutral interface contract; the web app cannot build or deploy a kernel or drivers.
 - Drive metadata (folder tree, names, trash state) lives in the drive_items table and file bytes in the private `drive` bucket at `{user_id}/{item_id}`; renames and moves touch only rows so storage paths never change.
 
