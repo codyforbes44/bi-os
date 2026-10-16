@@ -11,7 +11,7 @@ import { telemetryIsFresh } from '@/lib/command/rules';
 import mountain from '@/assets/focus-landscape.jpg';
 import { formatClock, formatDay, formatTime, formatDateTime, formatZoneName, dayKey } from '@/lib/time/format';
 import { toast } from 'sonner';
-const navigation=[['/dashboard','Dashboard',Gauge],['/','Overview',LayoutGrid],['/calendar','Calendar & Tasks',CalendarDays],['/communications','Communications',Mail],['/media','Media',Music2],['/drive','Drive',HardDrive],['/sheets','Sheets',Table2],['/analytics','Analytics & Insights',ChartNoAxesCombined],['/contacts','Contacts & CRM',ContactRound],['/system','System Monitoring',Monitor],['/assistant','AI Assistant',Sparkles],['/settings','Settings',Settings2]] as const;
+const navigation=[['/dashboard','Dashboard',Gauge],['/','Overview',LayoutGrid],['/calendar','Calendar & Tasks',CalendarDays],['/communications','Communications',Mail],['/media','Media',Music2],['/drive','Drive',HardDrive],['/sheets','Sheets',Table2],['/browser','Browser',Globe],['/analytics','Analytics & Insights',ChartNoAxesCombined],['/contacts','Contacts & CRM',ContactRound],['/system','System Monitoring',Monitor],['/assistant','AI Assistant',Sparkles],['/settings','Settings',Settings2]] as const;
 const osNavigation=[['/os/desktop','Desktop',AppWindow],['/os/tasks','Task Manager',ListChecks],['/inventory','Apps & Workflows',Blocks],['/os/replacement','Windows Replacement',ShieldCheck],['/os/settings','OS Settings',SlidersHorizontal]] as const;
 const allNav=[...navigation,...osNavigation];
 export function CommandShell({children}:{children:ReactNode}){

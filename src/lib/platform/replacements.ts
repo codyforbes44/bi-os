@@ -18,7 +18,7 @@ export const parseAppPayload = (p: unknown): AppPayload => { const r = appPayloa
 type CatalogItem = { name: string; match: string[]; purpose: string; replacement: string; status: AppStatus; required: boolean };
 /** Suggested replacements for user apps; matched by Windows process name (case-insensitive). */
 export const catalog: CatalogItem[] = [
-  { name: 'Chrome', match: ['chrome'], purpose: 'Web browsing and this command center', replacement: 'Built-in web runtime on the new OS', status: 'planned', required: true },
+  { name: 'Chrome', match: ['chrome'], purpose: 'Web browsing and this command center', replacement: 'Built-in Browser page (tabs, bookmarks, history)', status: 'covered', required: true },
   { name: 'VS Code', match: ['code'], purpose: 'Coding', replacement: 'VS Code for the web / code-server in the web runtime', status: 'evaluate', required: true },
   { name: 'ChatGPT', match: ['chatgpt'], purpose: 'AI assistant', replacement: 'ChatGPT web + command center AI', status: 'covered', required: false },
   { name: 'Codex', match: ['codex'], purpose: 'AI coding agent', replacement: 'Codex web in the web runtime', status: 'evaluate', required: false },
