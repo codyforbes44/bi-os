@@ -15,6 +15,13 @@
       "when": 1792117385274,
       "tag": "0001_provision_verified_owner",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792122221010,
+      "tag": "0002_switch_owner_email",
+      "breakpoints": true
     }
   ]
 }
