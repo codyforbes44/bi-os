@@ -60,3 +60,13 @@ export const searchLocations=createServerFn({method:'GET'}).inputValidator(z.obj
 });
 export const getWeather=createServerFn({method:'GET'}).inputValidator(z.object({location:locationSchema,temperatureUnit:z.enum(['fahrenheit','celsius'])})).handler(async({data})=>{try{const params=new URLSearchParams({latitude:String(data.location.latitude),longitude:String(data.location.longitude),temperature_unit:data.temperatureUnit,current:'temperature_2m,weather_code,wind_speed_10m',daily:'temperature_2m_max,temperature_2m_min',wind_speed_unit:'mph',timezone:data.location.timeZone,forecast_days:'1'});const r=await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);if(!r.ok)return null;const d=await r.json();return {temperature:d.current.temperature_2m,code:d.current.weather_code,high:d.daily.temperature_2m_max[0],low:d.daily.temperature_2m_min[0],time:d.current.time};}catch{return null;}});
 export const pairPC=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{await requireOwner(context);const bytes=crypto.getRandomValues(new Uint8Array(32));const token=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),x=>x.toString(16).padStart(2,'0')).join('');const {supabaseAdmin}=await import('@/integrations/supabase/client.server');const r=await supabaseAdmin.from('pc_connections').upsert({user_id:context.userId,token_hash:hash,readings:{},updated_at:null});if(r.error)throw new Error(r.error.message);return {token};});
+
+/** Cheap change check: has anything in the calendar changed since `since`? Used to refresh the agenda within seconds. */
+export const calendarChanged=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({calendarId:z.string().min(1).max(300),since:z.string().datetime()})).handler(async({context,data})=>{
+ await requireOwner(context);
+ const key=process.env['LOVABLE_API_KEY'];const cal=process.env['GOOGLE_CALENDAR_API_KEY'];if(!key||!cal)return {changed:false};
+ const q=new URLSearchParams({updatedMin:data.since,showDeleted:'true',maxResults:'1',fields:'items(id)'});
+ const r=await fetch(`https://connector-gateway.lovable.dev/google_calendar/calendar/v3/calendars/${encodeURIComponent(data.calendarId)}/events?${q}`,{headers:{Authorization:`Bearer ${key}`,'X-Connection-Api-Key':cal}});
+ if(!r.ok){console.error(`Calendar change check [${r.status}] ${await r.text()}`);return {changed:false};}
+ const j=await r.json() as {items?:unknown[]};return {changed:(j.items?.length??0)>0};
+});
