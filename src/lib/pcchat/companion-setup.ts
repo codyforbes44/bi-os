@@ -20,16 +20,16 @@ if ($Uninstall) {
 }
 New-Item -ItemType Directory -Force -Path $Dir | Out-Null
 [IO.File]::WriteAllText($Script, [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('COMPANIONB64')))
-$Args = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $Script + '"'
+$RunArgs = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $Script + '"'
 $shell = New-Object -ComObject WScript.Shell
 $sc = $shell.CreateShortcut($Link)
 $sc.TargetPath = (Join-Path $PSHOME 'powershell.exe')
-$sc.Arguments = $Args
+$sc.Arguments = $RunArgs
 $sc.WorkingDirectory = $Dir
 $sc.WindowStyle = 7
 $sc.Description = 'Sends PC readings to the Command Center'
 $sc.Save()
-Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -ArgumentList $Args -WindowStyle Hidden
+Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -ArgumentList $RunArgs -WindowStyle Hidden
 Write-Host 'Done. The Command Center companion is running in the background and will start with Windows.'
 Write-Host 'To remove it later: powershell -ExecutionPolicy Bypass -File .\command-center-setup.ps1 -Uninstall'
 `;
