@@ -1,0 +1,73 @@
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { useCommand } from "./context";
+import { PageHeading } from "./common";
+import { getPcStatus } from "@/lib/pcchat/requests.functions";
+import { telemetryIsFresh } from "@/lib/command/rules";
+import type { HistoryPoint } from "@/lib/pcchat/messages";
+
+type Key = "cpu" | "ram" | "disk" | "network";
+const TILES: { key: Key; label: string; unit: string }[] = [
+  { key: "cpu", label: "CPU", unit: "%" },
+  { key: "ram", label: "Memory", unit: "%" },
+  { key: "disk", label: "Disk C:", unit: "% used" },
+  { key: "network", label: "Network", unit: "" },
+];
+const TEN_MIN = 10 * 60_000;
+
+const fmtNet = (b: number) => (b >= 1e6 ? `${(b / 1e6).toFixed(1)} MB/s` : b >= 1e3 ? `${(b / 1e3).toFixed(0)} KB/s` : `${Math.round(b)} B/s`);
+
+function Spark({ points, max }: { points: number[]; max: number }) {
+  if (points.length < 2) return <div className="pcs-spark empty">Trend appears after a few readings</div>;
+  const top = Math.max(max, ...points, 1);
+  const d = points.map((v, i) => `${(i / (points.length - 1)) * 100},${40 - (v / top) * 38}`).join(" ");
+  return (
+    <svg className="pcs-spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden>
+      <polyline points={d} fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+export function PcStatusScreen() {
+  const c = useCommand();
+  const fetchStatus = useServerFn(getPcStatus);
+  const q = useQuery({ queryKey: ["pc-status"], queryFn: () => fetchStatus(), refetchInterval: 5000, enabled: !!c.session });
+  if (!c.session) return <div className="empty">Sign in to see your PC.</div>;
+  if (q.isLoading) return <div className="empty">Loading…</div>;
+  const s = q.data;
+  if (!s || !s.updatedAt) return (
+    <>
+      <PageHeading title="PC Status" description="Live CPU, memory, disk and network from your PC." />
+      <div className="empty">No readings yet. Run the companion setup from System Monitoring on your PC.</div>
+    </>
+  );
+  const fresh = telemetryIsFresh(s.updatedAt);
+  const age = Math.max(0, Math.round((Date.now() - Date.parse(s.updatedAt)) / 1000));
+  const recent: HistoryPoint[] = s.history.filter((h) => Date.now() - Date.parse(h.t) < TEN_MIN);
+  return (
+    <div className="pcs">
+      <PageHeading
+        title="PC Status"
+        description={fresh ? `Live · updated ${age} seconds ago` : `Offline — last reading at ${new Date(s.updatedAt).toLocaleString()}`}
+        action={<span className={`tag ${fresh ? "mint" : "neutral"}`}>{fresh ? "Online" : "Offline"}</span>}
+      />
+      <div className="pcs-grid">
+        {TILES.map((t) => {
+          const v = s.now[t.key];
+          const pts = recent.map((h) => h[t.key]).filter((x): x is number => typeof x === "number");
+          return (
+            <div key={t.key} className={`pcs-tile ${fresh ? "" : "stale"}`}>
+              <span className="pcs-label">{t.label}</span>
+              <strong>
+                {v == null ? "Not reported" : t.key === "network" ? fmtNet(v) : `${Math.round(v)}${t.unit === "%" ? "%" : ""}`}
+                {v != null && t.unit === "% used" && <small>% used</small>}
+              </strong>
+              <Spark points={pts} max={t.key === "network" ? 0 : 100} />
+              <span className="pcs-foot">Last 10 minutes</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
