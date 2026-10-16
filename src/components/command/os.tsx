@@ -44,18 +44,6 @@ export function DashboardScreen() {
   </>;
 }
 
-const tiles = [['/dashboard', 'Dashboard', LayoutGrid], ['/calendar', 'Calendar', CalendarDays], ['/communications', 'Mail', Mail], ['/media', 'Media', Music2], ['/drive', 'Drive', HardDrive], ['/analytics', 'Analytics', ChartNoAxesCombined], ['/contacts', 'Contacts', ContactRound], ['/assistant', 'Assistant', Sparkles], ['/os/tasks', 'Task Manager', ListChecks], ['/os/settings', 'OS Settings', Settings2]] as const;
-
-export function DesktopScreen() {
-  const c = useCommand(); const drive = useDrive();
-  return <div className="os-desktop">
-    <div className="os-desktop-clock"><strong>{formatClock(c.now, c.timeZone, c.clockFormat)}</strong><span>{c.now.toLocaleDateString('en-US', { timeZone: c.timeZone, weekday: 'long', month: 'long', day: 'numeric' })}{c.weather ? ` · ${Math.round(c.weather.temperature)}°${c.temperatureSymbol} ${c.settings.location.name}` : ''}</span>
-      <Button onClick={enterFullscreen}><Maximize />Open on display</Button></div>
-    <div className="os-tiles">{tiles.map(([to, label, Icon]) => <Link key={to} to={to} className="os-tile"><Icon size={34} /><span>{label}</span></Link>)}</div>
-    <Section title="Recent files" kicker="DRIVE">{drive.data?.recent.length ? drive.data.recent.map(f => <div className="event-row" key={f.id}><strong>{f.name}</strong><span className="muted">{fmtBytes(f.size)}</span></div>) : <Empty text={c.session ? 'No files yet' : 'Sign in to see your files'} />}</Section>
-  </div>;
-}
-
 function usePlatform() {
   const c = useCommand(); const fresh = telemetryIsFresh(c.data?.pc?.updated_at || null);
   const [kind, setKind] = useState<'web' | 'windows-companion' | 'native'>('web');
