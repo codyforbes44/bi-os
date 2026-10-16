@@ -217,7 +217,7 @@ export function CommandProvider({ children }: { children: ReactNode }) {
   };
   const rotation = deviceRotation ?? settings.rotation;
   useEffect(() => {
-    document.documentElement.dataset.rotation = rotation;
+    document.documentElement.setAttribute("data-rotation", rotation);
   }, [rotation]);
   useEffect(() => {
     let presses: number[] = [];
