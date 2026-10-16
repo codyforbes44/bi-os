@@ -6,7 +6,7 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-const BUILD_ID = process.env.BUILD_ID || String(Date.now());
+const BUILD_ID = process.env['BUILD_ID'] || String(Date.now());
 
 export default defineConfig({
   vite: { define: { __APP_BUILD_ID__: JSON.stringify(BUILD_ID) } },
