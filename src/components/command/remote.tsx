@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import { useCommand, type Entry } from "./context";
 import { normalizeLayout } from "@/lib/os/launcher";
+import { remoteSuppressed } from "@/lib/os/keyboard";
 import { channelList, remoteAction, stepChannel, tune, type Channel } from "@/lib/os/remote";
 
 export function useChannels(): Channel[] {
@@ -34,6 +35,7 @@ export function RemoteControl() {
     const go = (ch: Channel | undefined, typed: string) => {
       if (!ch) return show(`CH ${typed.padStart(2, "0")} · No channel`);
       show(`CH ${String(ch.number).padStart(2, "0")} · ${ch.label}`);
+      sessionStorage.setItem("remote-nav", ch.to);
       void navigate({ to: ch.to });
     };
     const commit = () => {
@@ -43,7 +45,7 @@ export function RemoteControl() {
       if (typed) go(tune(channels, typed), typed);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || isEditable(e.target)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || isEditable(e.target) || remoteSuppressed(document)) return;
       const a = remoteAction(e.key);
       if (!a) return;
       if (a.type === "enter") {
