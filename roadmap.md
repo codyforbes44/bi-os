@@ -24,3 +24,12 @@
 - [ ] Re-download Windows companion to send process list (blocked: needs Cody on the PC)
 
 - Sheets page: Excel/CSV open from Drive or device, edit, save back to Drive (done, verified end-to-end)
+
+# Production release (plan 2026-10-16)
+- [x] Security scan clean; PC receiver rate-limited and size-capped
+- [x] Offline screen for the installed phone app
+- [ ] Split large screen files, remove loose types, shared owner check
+- [ ] Per-card retry states; diagnose duplicate calendar events
+- [ ] Polish + signed-in checks at 1080x1920, 2160x3840, phone
+- [ ] Remove password sign-in (waiting: Cody confirms Google sign-in works for him)
+- [ ] Test email + calendar event (waiting: Cody's approval)
