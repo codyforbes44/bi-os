@@ -20,7 +20,8 @@ function allDayDate(value: string): Date {
   return new Date(`${value}T12:00:00Z`);
 }
 
-export function formatClock(now: Date, timeZone: string, format: ClockFormat): string {
+export function formatClock(now: Date | null | undefined, timeZone: string, format: ClockFormat): string {
+  if (!now) return "--:--";
   return now.toLocaleTimeString('en-US', { timeZone, hour: format === '24h' ? '2-digit' : 'numeric', minute: '2-digit', hour12: format === '12h' });
 }
 
