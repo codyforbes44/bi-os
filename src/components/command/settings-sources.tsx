@@ -193,7 +193,8 @@ function SourcesForm() {
           </select>
         </label>
         <p className="settings-note">
-          Email is read from and sent through your connected Gmail. These settings do not change your sign-in email.
+          Email is read from and sent through your connected Gmail. These settings do not change
+          your sign-in email.
         </p>
       </Section>
       <Section title="Calendar source" kicker="GOOGLE CALENDAR">
