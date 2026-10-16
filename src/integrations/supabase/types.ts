@@ -59,8 +59,63 @@ export type Database = {
         }
         Relationships: []
       }
+      drive_changes: {
+        Row: {
+          created_at: string
+          id: number
+          item_id: string
+          op: string
+          user_id: string
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          id?: never
+          item_id: string
+          op: string
+          user_id: string
+          version: number
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          item_id?: string
+          op?: string
+          user_id?: string
+          version?: number
+        }
+        Relationships: []
+      }
+      drive_devices: {
+        Row: {
+          created_at: string
+          id: string
+          last_cursor: number
+          last_seen_at: string
+          name: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          last_cursor?: number
+          last_seen_at?: string
+          name: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_cursor?: number
+          last_seen_at?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       drive_items: {
         Row: {
+          content_hash: string | null
           created_at: string
           deleted_at: string | null
           id: string
@@ -72,8 +127,10 @@ export type Database = {
           type: string
           updated_at: string
           user_id: string
+          version: number
         }
         Insert: {
+          content_hash?: string | null
           created_at?: string
           deleted_at?: string | null
           id?: string
@@ -85,8 +142,10 @@ export type Database = {
           type: string
           updated_at?: string
           user_id: string
+          version?: number
         }
         Update: {
+          content_hash?: string | null
           created_at?: string
           deleted_at?: string | null
           id?: string
@@ -98,6 +157,7 @@ export type Database = {
           type?: string
           updated_at?: string
           user_id?: string
+          version?: number
         }
         Relationships: [
           {
