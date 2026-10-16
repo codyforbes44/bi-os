@@ -171,18 +171,21 @@ export type Database = {
       }
       pc_connections: {
         Row: {
+          inventory: Json | null
           readings: Json
           token_hash: string
           updated_at: string | null
           user_id: string
         }
         Insert: {
+          inventory?: Json | null
           readings?: Json
           token_hash: string
           updated_at?: string | null
           user_id: string
         }
         Update: {
+          inventory?: Json | null
           readings?: Json
           token_hash?: string
           updated_at?: string | null
