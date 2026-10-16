@@ -24,6 +24,7 @@ import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SheetsRouteImport } from './routes/sheets'
 import { Route as SystemRouteImport } from './routes/system'
 import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
+import { Route as ApiPcChatRouteImport } from './routes/api/pc-chat'
 import { Route as OsDesktopRouteImport } from './routes/os/desktop'
 import { Route as OsReplacementRouteImport } from './routes/os/replacement'
 import { Route as OsSettingsRouteImport } from './routes/os/settings'
@@ -106,6 +107,11 @@ const ApiAssistantRoute = ApiAssistantRouteImport.update({
   path: '/api/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPcChatRoute = ApiPcChatRouteImport.update({
+  id: '/api/pc-chat',
+  path: '/api/pc-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OsDesktopRoute = OsDesktopRouteImport.update({
   id: '/os/desktop',
   path: '/os/desktop',
@@ -153,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
+  '/api/pc-chat': typeof ApiPcChatRoute
   '/os/desktop': typeof OsDesktopRoute
   '/os/replacement': typeof OsReplacementRoute
   '/os/settings': typeof OsSettingsRoute
@@ -176,6 +183,7 @@ export interface FileRoutesByTo {
   '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
+  '/api/pc-chat': typeof ApiPcChatRoute
   '/os/desktop': typeof OsDesktopRoute
   '/os/replacement': typeof OsReplacementRoute
   '/os/settings': typeof OsSettingsRoute
@@ -200,6 +208,7 @@ export interface FileRoutesById {
   '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
   '/api/assistant': typeof ApiAssistantRoute
+  '/api/pc-chat': typeof ApiPcChatRoute
   '/os/desktop': typeof OsDesktopRoute
   '/os/replacement': typeof OsReplacementRoute
   '/os/settings': typeof OsSettingsRoute
@@ -225,6 +234,7 @@ export interface FileRouteTypes {
     | '/sheets'
     | '/system'
     | '/api/assistant'
+    | '/api/pc-chat'
     | '/os/desktop'
     | '/os/replacement'
     | '/os/settings'
@@ -248,6 +258,7 @@ export interface FileRouteTypes {
     | '/sheets'
     | '/system'
     | '/api/assistant'
+    | '/api/pc-chat'
     | '/os/desktop'
     | '/os/replacement'
     | '/os/settings'
@@ -271,6 +282,7 @@ export interface FileRouteTypes {
     | '/sheets'
     | '/system'
     | '/api/assistant'
+    | '/api/pc-chat'
     | '/os/desktop'
     | '/os/replacement'
     | '/os/settings'
@@ -295,6 +307,7 @@ export interface RootRouteChildren {
   SheetsRoute: typeof SheetsRoute
   SystemRoute: typeof SystemRoute
   ApiAssistantRoute: typeof ApiAssistantRoute
+  ApiPcChatRoute: typeof ApiPcChatRoute
   OsDesktopRoute: typeof OsDesktopRoute
   OsReplacementRoute: typeof OsReplacementRoute
   OsSettingsRoute: typeof OsSettingsRoute
@@ -410,6 +423,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/pc-chat': {
+      id: '/api/pc-chat'
+      path: '/api/pc-chat'
+      fullPath: '/api/pc-chat'
+      preLoaderRoute: typeof ApiPcChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/os/desktop': {
       id: '/os/desktop'
       path: '/os/desktop'
@@ -471,6 +491,7 @@ const rootRouteChildren: RootRouteChildren = {
   SheetsRoute: SheetsRoute,
   SystemRoute: SystemRoute,
   ApiAssistantRoute: ApiAssistantRoute,
+  ApiPcChatRoute: ApiPcChatRoute,
   OsDesktopRoute: OsDesktopRoute,
   OsReplacementRoute: OsReplacementRoute,
   OsSettingsRoute: OsSettingsRoute,
