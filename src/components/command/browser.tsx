@@ -42,7 +42,7 @@ export function BrowserScreen() {
 
   const saveBookmark = (url: string, title: string) => {
     if (!c.session) { toast.error('Sign in to save bookmarks'); return; }
-    if (bookmarks.some((b) => (b.payload as any).url === url)) { toast.success('Already bookmarked'); return; }
+    if (bookmarks.some((b: Entry) => (b.payload as any).url === url)) { toast.success('Already bookmarked'); return; }
     void c.persist('bookmark', title, { url }).then(() => toast.success('Bookmark saved'));
   };
 
