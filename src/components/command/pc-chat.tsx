@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import ReactMarkdown from "react-markdown";
-import { Cpu, Send, Square, RotateCcw } from "lucide-react";
+import { Cpu, Send, Square, RotateCcw, Search, Check, X } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { decidePcAction, listPcActions } from "@/lib/pcchat/requests.functions";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useCommand } from "./context";
@@ -101,12 +104,15 @@ function ChatWindow({ initial, pcOnline }: { initial: UIMessage[]; pcOnline: boo
                 ) : (
                   <p key={i}>{p.text}</p>
                 )
+              ) : p.type.startsWith("tool-") ? (
+                <ToolChip key={i} part={p as unknown as ToolPart} />
               ) : null,
             )}
           </div>
         ))}
         {status === "submitted" && <div className="pcchat-msg assistant pcchat-typing">Checking your PC…</div>}
         {error && <div className="pcchat-error">{error.message || "The assistant could not answer right now."}</div>}
+        <Approvals />
         <div ref={end} />
       </div>
       <form
@@ -140,6 +146,56 @@ function ChatWindow({ initial, pcOnline }: { initial: UIMessage[]; pcOnline: boo
           </Button>
         )}
       </form>
+    </div>
+  );
+}
+
+type ToolPart = { type: string; state: string; input?: { lookup?: string; process_name?: string }; output?: { error?: string; refused?: string } };
+
+function ToolChip({ part }: { part: ToolPart }) {
+  const name = part.type === "tool-ask_pc" ? `Asked your PC: ${(part.input?.lookup ?? "").replace(/_/g, " ")}` : `Approval requested: close ${part.input?.process_name ?? "app"}`;
+  const done = part.state === "output-available";
+  const failed = done && (part.output?.error || part.output?.refused);
+  return (
+    <div className="pcchat-tool">
+      <Search /> {name} · {!done ? "waiting for PC…" : failed ? "failed" : "done"}
+    </div>
+  );
+}
+
+const STATUS: Record<string, string> = { awaiting_approval: "Waiting for you", approved: "Approved — sending to PC", running: "PC is closing it…", done: "Done", error: "PC couldn't do it", denied: "Denied", expired: "Expired (PC didn't pick it up)" };
+
+function Approvals() {
+  const list = useServerFn(listPcActions);
+  const decide = useServerFn(decidePcAction);
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: ["pc-actions"], queryFn: () => list(), refetchInterval: 3000 });
+  const rows = (q.data ?? []).filter((r) => Date.now() - Date.parse(r.created_at) < 30 * 60_000);
+  if (!rows.length) return null;
+  const act = async (id: string, approve: boolean) => {
+    try {
+      await decide({ data: { id, approve } });
+      await qc.invalidateQueries({ queryKey: ["pc-actions"] });
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : String(e));
+    }
+  };
+  return (
+    <div className="pcchat-approvals">
+      {rows.map((r) => (
+        <div key={r.id} className={`pcchat-approval ${r.status}`}>
+          <div>
+            <strong>{r.summary}</strong>
+            <span>{STATUS[r.status] ?? r.status}{r.result && typeof r.result["message"] === "string" ? ` — ${r.result["message"]}` : ""}</span>
+          </div>
+          {r.status === "awaiting_approval" && (
+            <div className="pcchat-approval-actions">
+              <Button type="button" onClick={() => act(r.id, true)}><Check /> Approve</Button>
+              <Button type="button" variant="outline" onClick={() => act(r.id, false)}><X /> Deny</Button>
+            </div>
+          )}
+        </div>
+      ))}
     </div>
   );
 }

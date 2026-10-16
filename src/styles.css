@@ -88,3 +88,11 @@
 .pcchat-suggest button:hover,.pcchat-suggest button:focus-visible{border-color:var(--primary);outline:none}
 .pcchat-compose{display:flex;gap:12px;align-items:flex-end;border-top:1px solid var(--border);padding-top:16px}
 .pcchat-compose textarea{resize:none;font-size:clamp(15px,1.2vw,26px)}
+.pcchat-tool{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted-foreground);border:1px solid var(--border);border-radius:999px;padding:4px 12px;margin:4px 0}
+.pcchat-tool svg{width:14px;height:14px;color:var(--primary)}
+.pcchat-approvals{display:flex;flex-direction:column;gap:10px}
+.pcchat-approval{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;background:var(--card)}
+.pcchat-approval.awaiting_approval{border-color:var(--primary)}
+.pcchat-approval>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pcchat-approval span{font-size:13px;color:var(--muted-foreground)}
+.pcchat-approval-actions{display:flex;gap:8px}
