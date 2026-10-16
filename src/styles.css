@@ -124,7 +124,7 @@
 @media (max-width:640px){
  .pcs-grid{grid-template-columns:1fr}
  .pcchat{min-height:calc(100dvh - 160px)}
- .pcchat-compose{position:sticky;bottom:0;background:var(--background);padding-bottom:env(safe-area-inset-bottom)}
+ .pcchat-compose{position:sticky;bottom:calc(var(--dock, 0px) + 8px);z-index:5;background:var(--background);padding-bottom:env(safe-area-inset-bottom)}
  .pcchat-suggest>div{display:flex;overflow-x:auto;gap:8px;max-width:100%}
  .pcchat-suggest>div button{white-space:nowrap}
  .pcchat-msg{max-width:94%}

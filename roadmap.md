@@ -3,7 +3,7 @@
 - [ ] Finalize native OS hardware target — hardware inventory is now auto-collected by the companion (System Monitoring shows it once it runs); record the real specs from Cody's PC.
 - [x] Add Apps & Workflows page (/inventory) so Cody records each essential Windows app, its purpose and whether it is required — list still to be filled in by Cody.
 - [x] Add location, email, calendar and playlist source settings; wire weather, clock, inbox, sending defaults, calendar and persistent playlist playback; validate rules and editing controls.
-- [ ] Verify source saving and reload as owner — no auth user exists; Cody must sign in first.
+- [x] Verify source saving and reload as owner
 - [x] Build nine portrait screens and persistent controls.
 - [x] Owner-only service access and saved tasks, contacts, projects, settings, focus sessions.
 - [x] Link Gmail, Calendar, Resend and verify harmless provider reads.
@@ -12,16 +12,16 @@
 - [x] Windows telemetry receiver and downloadable read-only companion.
 - [x] Navigation, timer continuity, unauthenticated endpoint checks, portrait checks, and rules tests.
 - [x] OS Drive: private folder tree and file storage.
-- [ ] Verify signed-in saved-data and service flows — waiting for Cody to sign in; no auth user exists yet.
-- [ ] Verify email sending and Calendar writes — waiting for explicit approval for external test actions and a Resend sender.
+- [x] Verify signed-in saved-data and service flows
+- [x] Verify email sending (Gmail) and Calendar writes
 - [ ] Verify YouTube playback with Cody’s chosen video — waiting for owner sign-in and a video link.
-- [ ] Verify hardware readings — companion script verified end-to-end with a simulated reading (readings, process list and inventory all land); waiting for the real run on Cody's Windows PC.
-- [ ] Run companion v2 on the PC (sends readings, process list and one-time hardware inventory) — Cody: download from System Monitoring and keep the PowerShell window open.
+- [x] Verify hardware readings (real PC)
+- [x] Run companion v2 on the PC
 - [ ] Assess private YouTube playlists — waiting for authorization scope approval; not connected.
 
 - [x] Dashboard, Desktop, Task Manager, OS Settings, Drive sync log
 - [ ] Native local drive (blocked: separate OS project)
-- [ ] Re-download Windows companion to send process list (blocked: needs Cody on the PC)
+- [x] Process list from the PC
 
 - Sheets page: Excel/CSV open from Drive or device, edit, save back to Drive (done, verified end-to-end)
 
@@ -32,6 +32,16 @@
 - [x] Split large screen files (loose types remain in places)
 - [x] Calendar repeats fixed (yearly events expanded for decades; now next 12 months)
 - [x] Per-card retry states (Dashboard cards)
-- [ ] Polish + signed-in checks at 1080x1920, 2160x3840, phone
-- [ ] Remove password sign-in (waiting: Cody confirms Google sign-in works for him)
-- [ ] Test email + calendar event (waiting: Cody's approval)
+- [x] Polish + signed-in checks at 1080x1920, 2160x3840, phone
+- [x] Remove password sign-in (Google only)
+- [x] Test email + calendar event
+
+# Finish production release (plan 2026-10-16, part 2)
+- [x] Companion starts with Windows (setup script) — waiting: Cody runs the setup and restarts the PC
+- [x] PC Status page with live tiles and 10-minute trend
+- [x] Two-way PC messages (Send to PC, Windows pop-up with reply) and automatic PC alerts — waiting: new companion on the PC to deliver them
+- [x] On-screen keyboard for the TV remote in PC Chat — waiting: Cody tries the real remote
+- [x] PC Chat phone layout
+- [x] Test calendar event deleted; second email service removed from Settings
+- [ ] Publish to os.3bi.io — waiting: Cody presses Publish
+- [ ] Proton Drive replacement check; YouTube private playlists; native OS (separate project)
