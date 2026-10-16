@@ -30,7 +30,7 @@
 - [x] Offline screen for the installed phone app
 - [x] Shared owner check (with tests)
 - [ ] Split large screen files, remove loose types
-- [x] Calendar repeats fixed (yearly events expanded for decades; now next 90 days)
+- [x] Calendar repeats fixed (yearly events expanded for decades; now next 12 months)
 - [ ] Per-card retry states
 - [ ] Polish + signed-in checks at 1080x1920, 2160x3840, phone
 - [ ] Remove password sign-in (waiting: Cody confirms Google sign-in works for him)

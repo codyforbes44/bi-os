@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { locationSchema, normalizeSettings, settingsSchema } from './settings';
 import { isOwner, requireOwner } from './owner';
 /** How far ahead the agenda reads, so yearly events do not repeat for decades. */
-export const CALENDAR_WINDOW_DAYS = 90;
+export const CALENDAR_WINDOW_DAYS = 365;
 import { dedupeEvents, startOfToday, type CalendarEvent } from '@/lib/time/format';
 
 export const readCommand = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async ({context}) => {
