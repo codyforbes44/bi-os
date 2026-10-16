@@ -156,7 +156,7 @@ function ComposeDialog({ onClose }: { onClose: () => void }) {
   const [to, setTo] = useState("");
   const [subject, setSubject] = useState("");
   const [text, setText] = useState("");
-  const [from, setFrom] = useState(c.settings.senderEmail);
+  const from = "";
   const [confirmed, setConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
   return (
@@ -184,7 +184,7 @@ function ComposeDialog({ onClose }: { onClose: () => void }) {
       >
         <h2>{confirmed ? "Send this email?" : "New message"}</h2>
         <p className="muted" style={{ marginTop: 12 }}>
-          From your Gmail{c.user?.email ? ` · ${c.user.email}` : ""} — it appears in Gmail's Sent folder.
+          Sends from your connected Gmail — it appears in Gmail's Sent folder.
         </p>
         <label>
           To
