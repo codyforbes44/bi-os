@@ -7,6 +7,7 @@ import type { Database } from '@/integrations/supabase/types';
 import { isOwner } from '@/lib/command/owner';
 import { pcBriefing, SYSTEM_PROMPT, trimHistory } from './context';
 import { createLovableAiGatewayRunIdFetch, getLovableAiGatewayRunId } from './run-id.server';
+import { phoneBriefing } from '@/lib/mobile/rules';
 
 const MODEL = 'openai/gpt-6-astra';
 const KIND = 'pcchat';
@@ -69,8 +70,9 @@ export async function handleChat(request: Request) {
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
   const { data: pc } = await supabaseAdmin.from('pc_connections').select('readings,inventory,updated_at').eq('user_id', ctx.userId).maybeSingle();
   const { data: recent } = await ctx.supabase.from('pc_messages').select('author,kind,body,created_at').order('created_at', { ascending: false }).limit(10);
+  const mobile = await ctx.supabase.from('command_entries').select('payload').eq('user_id', ctx.userId).eq('kind', 'mobiletelemetry').limit(20);
   const msgLines = (recent ?? []).reverse().map((m) => `${m.created_at} ${m.author === 'pc' ? (m.kind === 'alert' ? 'PC alert' : 'PC reply') : 'Cody to PC'}: ${m.body}`).join('\n');
-  const instructions = `${SYSTEM_PROMPT}\n\nBRIEFING (as of ${new Date().toISOString()}):\n${pcBriefing(pc, Date.now())}\n\nRECENT PC MESSAGES AND ALERTS:\n${msgLines || 'none'}`;
+  const instructions = `${SYSTEM_PROMPT}\n\nBRIEFING (as of ${new Date().toISOString()}):\n${pcBriefing(pc, Date.now())}\n\nPHONE READINGS:\n${mobile.error ? 'Phone readings could not be loaded.' : phoneBriefing((mobile.data ?? []).map((r) => r.payload), Date.now())}\n\nRECENT PC MESSAGES AND ALERTS:\n${msgLines || 'none'}`;
 
   const runIdFetch = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
   const provider = createOpenAI({

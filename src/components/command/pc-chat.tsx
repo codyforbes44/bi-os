@@ -13,13 +13,14 @@ import { useCommand } from "./context";
 import { PageHeading } from "./common";
 import { telemetryIsFresh } from "@/lib/command/rules";
 import { toast } from "sonner";
+import { PhoneReadings } from './phone-readings';
 
 const authHeaders = async (): Promise<Record<string, string>> => {
   const { data } = await supabase.auth.getSession();
   return data.session ? { Authorization: `Bearer ${data.session.access_token}` } : {};
 };
 
-const SUGGESTIONS = ["Why is my PC slow?", "What's using the most memory?", "Is anything running I don't need?", "Summarise my hardware"];
+const SUGGESTIONS = ["What is my phone's battery level?", "Why is my PC slow?", "What's using the most memory?", "Summarise my hardware"];
 
 export function PcChatScreen() {
   const c = useCommand();
@@ -118,6 +119,7 @@ function ChatWindow({ initial, pcOnline }: { initial: UIMessage[]; pcOnline: boo
           </div>
         }
       />
+      <PhoneReadings />
       <div className="pcchat-log" aria-live="polite">
         {mode === "pc" ? (
           <PcThread rows={pcMsgs.data ?? []} />
