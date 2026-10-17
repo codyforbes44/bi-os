@@ -27,3 +27,4 @@
 - Keep the LG wrapper source in tv-app and navigate directly to the published TV launch page; file-origin network probes can block startup on LG firmware.
 - PC Chat answers only from a server-built briefing of saved companion data (src/lib/pcchat), streamed via /api/pc-chat with owner check; history is one command_entries row of kind pcchat — keeps answers factual and the chat read-only.
 - Android foreground telemetry uses runtime-checked platform APIs and owner-authenticated mobiletelemetry snapshots in command_entries; sharing lives in the root provider and stops sampling when hidden, so navigation preserves consent without implying background or native access.
+- Layout family comes from src/lib/platform/profile.ts (html[data-profile] set in the root provider from the visible, post-rotation size); portrait TV/phone styling lives in profile-scoped rules at the end of styles.css — keeps portrait first without rewriting per-page class names.
