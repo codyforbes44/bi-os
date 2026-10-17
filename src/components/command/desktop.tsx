@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ColorLegend } from "./remote";
+import { WallpaperPicker, useWallpaperUrl } from "./wallpaper";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { toast } from "sonner";
 import {
@@ -115,6 +116,7 @@ export function DesktopScreen() {
     }
   };
 
+  const wallUrl = useWallpaperUrl(layout.wallpaperImageId);
   const fullscreen = () => {
     if (!document.fullscreenElement)
       void document.documentElement
@@ -123,7 +125,11 @@ export function DesktopScreen() {
   };
 
   return (
-    <div className={`launcher wall-${layout.wallpaper}`} onKeyDown={onKey}>
+    <div
+      className={`launcher wall-${layout.wallpaper}`}
+      onKeyDown={onKey}
+      style={wallUrl ? { backgroundImage: `linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.35)), url("${wallUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
+    >
       <header className="launcher-status">
         <div className="min-w-0">
           <strong>{c.now ? formatClock(c.now, c.timeZone, c.clockFormat) : "\u00a0"}</strong>
@@ -231,6 +237,7 @@ export function DesktopScreen() {
               Wallpaper: {layout.wallpaper === "aurora" ? "Aurora" : "Dark teal"}
             </Button>
           </div>
+          <WallpaperPicker value={layout.wallpaperImageId} onChange={(id) => save({ ...layout, wallpaperImageId: id })} />
           <div className="launcher-editor-grid">
             {LAUNCHER_ITEMS.map((it) => {
               const Icon = ICONS[it.id] ?? Globe;

@@ -29,6 +29,8 @@ export const launcherSchema = z.object({
   cards: z.array(z.string()).max(MAX_CARDS),
   shortcuts: z.array(z.string()).max(LAUNCHER_ITEMS.length),
   wallpaper: z.enum(['aurora', 'teal']).default('aurora'),
+  /** Drive image shown behind the launcher; null uses the gradient wallpaper. */
+  wallpaperImageId: z.string().uuid().nullable().default(null),
 });
 export type LauncherLayout = z.infer<typeof launcherSchema>;
 
@@ -36,6 +38,7 @@ export const DEFAULT_LAYOUT: LauncherLayout = {
   cards: ['browser', 'media', 'drive'],
   shortcuts: ['dashboard', 'sheets', 'tasks', 'system', 'weather', 'mail', 'calendar', 'settings', 'apps', 'replacement'],
   wallpaper: 'aurora',
+  wallpaperImageId: null,
 };
 
 const known = new Set(LAUNCHER_ITEMS.map((i) => i.id));
@@ -45,7 +48,7 @@ export function normalizeLayout(raw: unknown): LauncherLayout {
   if (!p.success) return DEFAULT_LAYOUT;
   const seen = new Set<string>();
   const keep = (ids: string[]) => ids.filter((id) => known.has(id) && !seen.has(id) && seen.add(id));
-  return { cards: keep(p.data.cards), shortcuts: keep(p.data.shortcuts), wallpaper: p.data.wallpaper };
+  return { cards: keep(p.data.cards), shortcuts: keep(p.data.shortcuts), wallpaper: p.data.wallpaper, wallpaperImageId: p.data.wallpaperImageId };
 }
 
 export const itemById = (id: string) => LAUNCHER_ITEMS.find((i) => i.id === id);
