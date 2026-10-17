@@ -1,3 +1,4 @@
+import { screenProfile } from "@/lib/platform/profile";
 import {
   createContext,
   useCallback,
@@ -219,7 +220,16 @@ export function CommandProvider({ children }: { children: ReactNode }) {
   };
   const rotation = deviceRotation ?? settings.rotation;
   useEffect(() => {
-    document.documentElement.setAttribute("data-rotation", rotation);
+    const root = document.documentElement;
+    root.setAttribute("data-rotation", rotation);
+    const apply = () =>
+      root.setAttribute(
+        "data-profile",
+        screenProfile(window.innerWidth, window.innerHeight, rotation, matchMedia("(pointer: coarse)").matches),
+      );
+    apply();
+    window.addEventListener("resize", apply);
+    return () => window.removeEventListener("resize", apply);
   }, [rotation]);
   useEffect(() => {
     let presses: number[] = [];
