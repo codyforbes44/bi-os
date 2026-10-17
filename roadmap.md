@@ -1,5 +1,5 @@
 # Command center
-- [ ] Add Android foreground phone readings and verify saved readings in PC Chat.
+- [x] Add Android foreground phone readings; signed-in browser test verified save, stop, reload and PC Chat answer. Actual Android sensor check awaits Cody’s phone; publish before phone use.
 - [x] Exclude separate SystemJS and polyfill entries from the app startup manifest; regression tests cover both output formats.
 - [x] Repair LG startup package and add legacy-browser styling and scripts; automated startup and compatibility checks pass.
 - [ ] Publish TV compatibility changes, reinstall v4 package, and verify LG launch/sign-in — waiting for publishing and Cody's TV check.
