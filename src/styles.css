@@ -233,3 +233,9 @@ html[data-profile="phone"] .event-row>div>span,html[data-profile="phone"] .setti
 html[data-profile="phone"] .system-empty button,html[data-profile="phone"] .analytics-bars>div,html[data-profile="phone"] .assistant-strip p{font-size:12px!important}
 html[data-profile="phone"] .mail-row strong,html[data-profile="phone"] .event-row strong,html[data-profile="phone"] .dock-track strong,html[data-profile="phone"] .setting-row strong{font-size:14px!important}
 html[data-profile="phone"] .page-heading>button,html[data-profile="phone"] .section-heading button{min-height:40px}
+/* Portrait TV / rotated TV: Drive stacks folders above files; header actions wrap; monitor tiles stack */
+html[data-profile="tv-portrait"] .drive-layout,html[data-profile="tv-rotated"] .drive-layout{grid-template-columns:1fr}
+html[data-profile="tv-portrait"] .drive-tree,html[data-profile="tv-rotated"] .drive-tree{display:flex;flex-wrap:wrap;gap:6px}
+html[data-profile]:not([data-profile="desktop"]) .drive-actions,html[data-profile]:not([data-profile="desktop"]) .section-heading>div:last-child{flex-wrap:wrap}
+html[data-profile="phone"] .pcs-tv .pcs-grid{grid-template-columns:1fr}
+html[data-profile="phone"] .pcs-tv .pcs-tile strong{font-size:44px}
