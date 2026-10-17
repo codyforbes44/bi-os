@@ -16,6 +16,8 @@ import {
   ChevronRight,
   X,
   Search,
+  Link2,
+  FolderUp,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -29,6 +31,7 @@ import {
   updateItem,
   deleteForever,
   signedUrl,
+  shareLink,
 } from "@/lib/drive/drive.functions";
 import {
   formatClock,
@@ -38,6 +41,7 @@ import {
   formatZoneName,
   dayKey,
 } from "@/lib/time/format";
+import { SHARE_EXPIRY, type ShareExpiry, folderPaths, parentPath, baseName, isDuplicate, sha256 } from "@/lib/drive/import-rules";
 import { MAX_FILE_BYTES, TRASH_DAYS, formatBytes, nameSchema } from "@/lib/drive/rules";
 
 type Item = Awaited<ReturnType<typeof listDrive>>[number];
@@ -68,6 +72,8 @@ export function DriveScreen() {
   const [preview, setPreview] = useState<{ item: Item; url: string } | null>(null);
   const [moving, setMoving] = useState<Item | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const dirInput = useRef<HTMLInputElement>(null);
+  const shareLinkFn = useServerFn(shareLink);
   const refresh = () => qc.invalidateQueries({ queryKey: ["drive"] });
   const run = async (fn: () => Promise<unknown>, ok?: string) => {
     try {
@@ -123,23 +129,40 @@ export function DriveScreen() {
       </div>
     );
 
-  const upload = async (files: FileList | File[]) => {
-    const parent = folder === TRASH ? null : folder;
-    for (const f of Array.from(files)) {
-      if (f.size > MAX_FILE_BYTES) {
-        toast.error(`${f.name} is larger than 50 MB`);
-        continue;
+  type Pick = { file: File; rel: string };
+  const toPicks = (files: FileList | File[]): Pick[] =>
+    Array.from(files).map((f) => ({ file: f, rel: (f as any).webkitRelativePath || f.name }));
+  const upload = async (input: FileList | File[] | Pick[]) => {
+    const picks: Pick[] = Array.isArray(input) && input[0] && "rel" in (input[0] as any) ? (input as Pick[]) : toPicks(input as File[]);
+    const root = folder === TRASH ? null : folder;
+    const ids: Record<string, string | null> = { "": root };
+    const known = [...live];
+    let added = 0, skipped = 0, bytes = 0;
+    for (const path of folderPaths(picks.map((p) => p.rel))) {
+      const parent = ids[parentPath(path)] ?? null;
+      const name = baseName(path);
+      const existing = known.find((i) => i.type === "folder" && i.parent_id === parent && i.name === name);
+      if (existing) { ids[path] = existing.id; continue; }
+      try {
+        const f = await mkdir({ data: { name, parentId: parent } });
+        ids[path] = f.id; known.push(f as Item);
+      } catch (e) {
+        toast.error(`${path}: ${e instanceof Error ? e.message : "Folder failed"}`);
+        ids[path] = parent;
       }
+    }
+    const one = async ({ file: f, rel }: Pick) => {
+      const parent = ids[parentPath(rel)] ?? root;
+      if (f.size > MAX_FILE_BYTES) { skipped++; toast.error(`${f.name} is larger than 50 MB`); return; }
       const name = nameSchema.safeParse(f.name);
-      if (!name.success) {
-        toast.error(`${f.name}: ${name.error.issues[0]?.message}`);
-        continue;
-      }
-      const key = f.name + Date.now();
+      if (!name.success) { skipped++; toast.error(`${f.name}: ${name.error.issues[0]?.message}`); return; }
+      const key = rel + Date.now();
       setUploads((u) => ({ ...u, [key]: 5 }));
       try {
+        const hash = await sha256(f);
+        if (isDuplicate(name.data, hash, known.filter((i) => i.parent_id === parent))) { skipped++; return; }
         const { id, path } = await prep({
-          data: { name: name.data, parentId: parent, size: f.size, mimeType: f.type },
+          data: { name: name.data, parentId: parent, size: f.size, mimeType: f.type, contentHash: hash },
         });
         setUploads((u) => ({ ...u, [key]: 40 }));
         const r = await supabase.storage
@@ -149,17 +172,44 @@ export function DriveScreen() {
           await purge({ data: { id } }).catch(() => {});
           throw new Error(r.error.message);
         }
-        setUploads((u) => ({ ...u, [key]: 100 }));
+        added++; bytes += f.size;
       } catch (e) {
+        skipped++;
         toast.error(`${f.name}: ${e instanceof Error ? e.message : "Upload failed"}`);
+      } finally {
+        setUploads((u) => { const n = { ...u }; delete n[key]; return n; });
       }
-      setUploads((u) => {
-        const n = { ...u };
-        delete n[key];
-        return n;
-      });
-    }
+    };
+    const queue = [...picks];
+    await Promise.all([0, 1, 2].map(async () => { while (queue.length) await one(queue.shift()!); }));
     await refresh();
+    if (picks.length > 1) toast.success(`Uploaded ${added} files (${formatBytes(bytes)}) · ${skipped} skipped`);
+  };
+  const readDrop = async (dt: DataTransfer): Promise<Pick[]> => {
+    const entries = Array.from(dt.items).map((i) => (i as any).webkitGetAsEntry?.()).filter(Boolean);
+    if (!entries.length) return toPicks(dt.files);
+    const out: Pick[] = [];
+    const walk = async (e: any, prefix: string): Promise<void> => {
+      if (e.isFile) { const f: File = await new Promise((res, rej) => e.file(res, rej)); out.push({ file: f, rel: prefix + f.name }); return; }
+      const reader = e.createReader();
+      for (;;) {
+        const batch: any[] = await new Promise((res, rej) => reader.readEntries(res, rej));
+        if (!batch.length) break;
+        for (const c of batch) await walk(c, `${prefix}${e.name}/`);
+      }
+    };
+    for (const e of entries) await walk(e, "");
+    return out;
+  };
+  const share = async (i: Item) => {
+    const choice = window.prompt("Share link lasts: 1h, 1d or 7d", "1d");
+    if (!choice) return;
+    if (!(choice in SHARE_EXPIRY)) { toast.error("Choose 1h, 1d or 7d"); return; }
+    try {
+      const { url } = await shareLinkFn({ data: { id: i.id, expiry: choice as ShareExpiry } });
+      await navigator.clipboard?.writeText(url).catch(() => {});
+      window.prompt("Link copied. It stops working after " + choice + ":", url);
+    } catch (e) { toast.error(e instanceof Error ? e.message : "Could not create link"); }
   };
   const open = async (i: Item) => {
     if (i.type === "folder") {
@@ -226,7 +276,7 @@ export function DriveScreen() {
       onDrop={(e) => {
         e.preventDefault();
         setDrag(false);
-        if (folder !== TRASH && e.dataTransfer.files.length) void upload(e.dataTransfer.files);
+        if (folder !== TRASH && e.dataTransfer.items.length) void readDrop(e.dataTransfer).then((p) => upload(p));
       }}
     >
       <Heading />
@@ -281,6 +331,20 @@ export function DriveScreen() {
                   <Upload size={14} />
                   Upload
                 </Button>
+                <Button size="sm" variant="outline" onClick={() => dirInput.current?.click()}>
+                  <FolderUp size={14} />
+                  Upload folder
+                </Button>
+                <input
+                  ref={dirInput}
+                  type="file"
+                  hidden
+                  {...({ webkitdirectory: "", directory: "" } as any)}
+                  onChange={(e) => {
+                    if (e.target.files) void upload(e.target.files);
+                    e.target.value = "";
+                  }}
+                />
                 <input
                   ref={fileInput}
                   type="file"
@@ -330,6 +394,16 @@ export function DriveScreen() {
               <progress value={v} max={100} />
             </div>
           ))}
+          {folder === null && !search && (
+            <details className="drive-upload">
+              <summary>Move from Proton Drive</summary>
+              <ol className="muted">
+                <li>On your PC, open Proton Drive, select your folders and choose Download.</li>
+                <li>Unzip the download if Proton gives you a .zip.</li>
+                <li>Press Upload folder here (or drag the folder in). Sub-folders are kept and identical files are skipped, so it is safe to run again.</li>
+              </ol>
+            </details>
+          )}
           {drag && <div className="drive-drop">Drop files to upload here</div>}
           {q.isLoading ? (
             <Empty text="Opening your drive…" />
@@ -395,6 +469,11 @@ export function DriveScreen() {
                         {i.type === "file" && (
                           <IconButton label="Download" onClick={() => void download(i)}>
                             <Download size={15} />
+                          </IconButton>
+                        )}
+                        {i.type === "file" && (
+                          <IconButton label="Share link" onClick={() => void share(i)}>
+                            <Link2 size={15} />
                           </IconButton>
                         )}
                         <IconButton label="Rename" onClick={() => rename(i)}>
