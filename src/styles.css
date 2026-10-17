@@ -209,7 +209,7 @@ html[data-profile="tv-portrait"] .overview-bottom{grid-template-columns:1fr}
 html[data-profile="tv-portrait"] :focus-visible{outline:4px solid var(--primary);outline-offset:4px}
 @media (orientation:portrait) and (min-width:2000px){html[data-profile="tv-portrait"] body{zoom:2}}
 @media (orientation:portrait) and (min-width:1000px) and (max-width:1999px){html[data-profile="tv-portrait"] body{zoom:1.35}}
-html[data-profile="tv-rotated"] body{zoom:1.35}
+
 /* Rotated LG: same stacking as a portrait display */
 html[data-profile="tv-rotated"] .overview-priority,
 html[data-profile="tv-rotated"] .overview-middle,
