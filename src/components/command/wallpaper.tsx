@@ -37,8 +37,8 @@ export function WallpaperPicker({ value, onChange }: { value: string | null; onC
   const images = (q.data ?? []).filter((i) => i.type === "file" && !i.deleted_at && i.mime_type?.startsWith("image/"));
   const pictures = (q.data ?? []).find((i) => i.type === "folder" && i.parent_id === null && i.name === "Pictures" && !i.deleted_at);
   const upload = async (f: File) => {
-    if (!f.type.startsWith("image/")) return toast.error("Choose a picture file");
-    if (f.size > MAX_FILE_BYTES) return toast.error("Pictures must be 50 MB or smaller");
+    if (!f.type.startsWith("image/")) { toast.error("Choose a picture file"); return; }
+    if (f.size > MAX_FILE_BYTES) { toast.error("Pictures must be 50 MB or smaller"); return; }
     try {
       const { id, path } = await prep({ data: { name: `wallpaper-${Date.now()}-${f.name}`.slice(0, 255), parentId: pictures?.id ?? null, size: f.size, mimeType: f.type } });
       const r = await supabase.storage.from("drive").upload(path, f, { contentType: f.type });
