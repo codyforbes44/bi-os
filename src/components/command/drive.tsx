@@ -62,6 +62,9 @@ export function DriveScreen() {
     queryFn: () => list(),
     enabled,
     retry: false,
+    // Files uploaded from another screen (PC browser, phone) show up on the TV without reloading.
+    refetchInterval: 15_000,
+    refetchOnWindowFocus: true,
   });
   const items = q.data || [];
   const [folder, setFolder] = useState<string | null>(null);
