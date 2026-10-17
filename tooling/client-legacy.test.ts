@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolveConfig } from 'vite';
 import { manifestBundle } from './client-legacy';
-import type { OutputBundle } from 'rollup';
+import type { OutputBundle } from 'rolldown';
 
 describe('TV legacy boundary', () => {
   const bundle = {
