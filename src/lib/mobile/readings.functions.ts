@@ -8,6 +8,8 @@ export const savePhoneReading = createServerFn({ method: 'POST' })
   .inputValidator(phoneReadingSchema)
   .handler(async ({ context, data }) => {
     await requireOwner(context);
+    const existing = await context.supabase.from('command_entries').select('kind').eq('id', data.deviceId).maybeSingle();
+    if (existing.error || (existing.data && existing.data.kind !== 'mobiletelemetry')) throw new Error('Invalid phone record');
     const payload = { ...data, receivedAt: new Date().toISOString() };
     const result = await context.supabase.from('command_entries').upsert({
       id: data.deviceId, user_id: context.userId, kind: 'mobiletelemetry', title: 'Android phone', payload,

@@ -1,9 +1,9 @@
 import legacy from '@vitejs/plugin-legacy';
 import type { Plugin } from 'vite';
-import type { OutputBundle, OutputOptions } from 'rolldown';
+import type { OutputBundle } from 'rolldown';
 
 /** Start's manifest describes the module build, not the separate SystemJS boot path. */
-export function manifestBundle(options: Pick<OutputOptions, 'format'>, bundle: OutputBundle) {
+export function manifestBundle(options: { format?: string }, bundle: OutputBundle) {
   if (options.format === 'system') return null;
   return Object.fromEntries(Object.entries(bundle).filter(([, file]) =>
     file.type !== 'chunk' || !file.isEntry || !file.fileName.includes('polyfills')));
