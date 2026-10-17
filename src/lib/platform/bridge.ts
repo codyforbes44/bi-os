@@ -44,3 +44,14 @@ export function detectPlatform(companionFresh: boolean): PlatformKind {
   if (typeof window !== 'undefined' && (window as any).commandOS?.version) return 'native';
   return companionFresh ? 'windows-companion' : 'web';
 }
+
+/** Runtime-checked, foreground-only Android browser APIs; never implies native access. */
+export type PhoneBattery = { level: number; charging: boolean };
+export type PhoneNavigator = Navigator & {
+  getBattery?: () => Promise<PhoneBattery>;
+  connection?: { effectiveType?: string; downlink?: number; rtt?: number };
+};
+export function phoneCapabilities(nav: PhoneNavigator) {
+  const android = /Android/i.test(nav.userAgent);
+  return { android, battery: android && typeof nav.getBattery === 'function', network: android && !!nav.connection };
+}
