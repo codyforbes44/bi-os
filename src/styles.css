@@ -152,3 +152,7 @@ html[data-rotation="270"] body { transform: translateY(100vh) rotate(-90deg); }
 .pcs-tv .pcs-label,.pcs-tv .pcs-foot{font-size:clamp(16px,1.4vw,36px)}
 .pcs-tv .pcs-spark{height:clamp(60px,10vh,220px)}
 .pcs-tv .empty{font-size:clamp(20px,2vw,48px)}
+.pcs-tv .pcs-tile strong{font-size:clamp(40px,11vh,200px);line-height:1}
+.pcs-tv .pcs-spark{height:clamp(40px,7vh,160px)}
+.pcs-tv .pcs-grid{gap:2vh 2vw}
+.pcs-tv .pcs-tile{gap:1vh}
