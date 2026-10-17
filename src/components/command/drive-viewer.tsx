@@ -79,9 +79,10 @@ export function DriveViewer({ item, url, onClose, onDownload }: Props) {
       const dir = arrowDir(e.key);
       if (dir) {
         e.preventDefault();
-        if (document.activeElement === content.current) {
-          if (dir === 'up' && content.current.scrollTop <= 0) els[0]?.focus();
-          else content.current?.scrollBy({ top: dir === 'up' ? -240 : dir === 'down' ? 240 : 0, left: dir === 'left' ? -240 : dir === 'right' ? 240 : 0 });
+        const scrollArea = document.activeElement;
+        if (scrollArea instanceof HTMLElement && scrollArea.classList.contains('drive-viewer-content')) {
+          if (dir === 'up' && scrollArea.scrollTop <= 0) els[0]?.focus();
+          else scrollArea.scrollBy({ top: dir === 'up' ? -240 : dir === 'down' ? 240 : 0, left: dir === 'left' ? -240 : dir === 'right' ? 240 : 0 });
           return;
         }
         const active = document.activeElement;

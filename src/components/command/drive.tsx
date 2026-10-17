@@ -43,6 +43,7 @@ import {
 } from "@/lib/time/format";
 import { SHARE_EXPIRY, type ShareExpiry, folderPaths, parentPath, baseName, isDuplicate, sha256 } from "@/lib/drive/import-rules";
 import { MAX_FILE_BYTES, TRASH_DAYS, formatBytes, nameSchema } from "@/lib/drive/rules";
+import { DriveViewer } from './drive-viewer';
 
 type Item = Awaited<ReturnType<typeof listDrive>>[number];
 const TRASH = "__trash__";
@@ -547,21 +548,7 @@ export function DriveScreen() {
         </div>
       )}
       {preview && (
-        <div className="modal-backdrop" onClick={() => setPreview(null)}>
-          <div className="dialog-box drive-preview" onClick={(e) => e.stopPropagation()}>
-            <h2>{preview.item.name}</h2>
-            <Viewer item={preview.item} url={preview.url} />
-            <div className="flex gap-2 mt-4">
-              <Button onClick={() => void download(preview.item)}>
-                <Download size={14} />
-                Download
-              </Button>
-              <Button variant="ghost" onClick={() => setPreview(null)}>
-                Close
-              </Button>
-            </div>
-          </div>
-        </div>
+        <DriveViewer key={preview.item.id} item={preview.item} url={preview.url} onClose={() => setPreview(null)} onDownload={() => void download(preview.item)} />
       )}
     </div>
   );
@@ -578,13 +565,4 @@ function Heading() {
       </div>
     </div>
   );
-}
-function Viewer({ item, url }: { item: Item; url: string }) {
-  const t = item.mime_type || "";
-  if (t.startsWith("image/")) return <img src={url} alt={item.name} className="drive-media" />;
-  if (t.startsWith("video/")) return <video src={url} controls className="drive-media" />;
-  if (t.startsWith("audio/")) return <audio src={url} controls className="w-full" />;
-  if (t === "application/pdf" || t.startsWith("text/") || t === "application/json")
-    return <iframe src={url} title={item.name} className="drive-frame" />;
-  return <p className="muted">No preview for this file type. Download it to open it.</p>;
 }

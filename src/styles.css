@@ -177,3 +177,26 @@ html[data-idle][data-page="tv"] .pcs-tv{filter:brightness(.35);transition:filter
 .tv-dot-red{background:oklch(0.62 0.22 25)}.tv-dot-green{background:oklch(0.7 0.18 145)}.tv-dot-yellow{background:oklch(0.85 0.17 95)}.tv-dot-blue{background:oklch(0.6 0.18 255)}
 .tv-launch{min-height:100vh;display:grid;place-items:center;color:var(--muted-foreground);font-size:28px}
 .pcs-signin{display:grid;gap:24px;justify-items:center;padding:10vh 0}
+.drive-viewer{position:fixed;inset:0;z-index:110;background:var(--background);color:var(--foreground);display:flex;flex-direction:column;padding:24px;gap:16px}
+.drive-viewer-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex-shrink:0;border-bottom:1px solid var(--border);padding-bottom:12px}
+.drive-viewer-toolbar h2{flex:1;min-width:120px;font-size:20px;overflow-wrap:anywhere;margin:0}
+.drive-viewer-toolbar button{flex-shrink:0}
+.drive-viewer-content{flex:1;min-height:0;overflow:auto;position:relative;padding:16px}
+.drive-viewer-content video{width:100%;height:100%;object-fit:contain;background:var(--background)}
+.drive-viewer-content audio{width:100%;margin-top:40px}
+.drive-viewer-content>img{width:100%;height:100%;object-fit:contain}
+.drive-document{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:20px;line-height:1.8;max-width:1000px;margin:0 auto}
+.drive-pdf canvas{display:block;max-width:none;margin:0 auto;background:var(--foreground)}
+.drive-viewer-error{color:var(--destructive);padding:12px;border:1px solid var(--border);font-size:16px}
+.drive-viewer-status{color:var(--muted-foreground);padding:24px;font-size:18px;line-height:1.6}
+.drive-read-table{border-collapse:collapse;font-size:18px;min-width:100%}
+.drive-read-table td{border:1px solid var(--border);padding:12px;min-width:100px;white-space:pre-wrap;overflow-wrap:anywhere}
+.drive-read-table tr:nth-child(even){background:var(--card)}
+html[data-tv] .drive-viewer{padding:5vh 5vw}
+html[data-tv] .drive-viewer-toolbar h2{font-size:28px}
+html[data-tv] .drive-document{font-size:24px}
+html[data-tv] .drive-name strong,html[data-tv] .drive-tree-item{font-size:20px}
+html[data-tv] .drive-row{gap:20px;padding:12px 0}
+html[data-tv] .drive-actions{gap:8px}
+html[data-tv] .drive-actions button{width:48px}
+@media(max-width:600px){.drive-viewer{padding:12px;gap:10px}.drive-viewer-toolbar{gap:8px}.drive-viewer-toolbar h2{font-size:16px;min-width:140px}.drive-document{font-size:16px}.drive-viewer-content{padding:8px}.drive-read-table{font-size:14px}.drive-read-table td{padding:8px}}
