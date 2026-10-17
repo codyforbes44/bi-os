@@ -24,7 +24,7 @@ export const catalog: CatalogItem[] = [
   { name: 'Codex', match: ['codex'], purpose: 'AI coding agent', replacement: 'Codex web in the web runtime', status: 'evaluate', required: false },
   { name: 'Copilot', match: ['copilot-runtime'], purpose: 'AI assistant', replacement: 'Copilot web', status: 'covered', required: false },
   { name: 'Slack', match: ['slack'], purpose: 'Team chat', replacement: 'Slack web app', status: 'covered', required: true },
-  { name: 'Proton Drive', match: ['protondrive'], purpose: 'Cloud files', replacement: 'OS Drive + Proton Drive web', status: 'planned', required: true },
+  { name: 'Proton Drive', match: ['protondrive'], purpose: 'Cloud files', replacement: 'OS Drive (folder import from Proton, share links)', status: 'covered', required: true },
   { name: 'OneDrive', match: ['onedrive'], purpose: 'Microsoft cloud files', replacement: 'Move files into OS Drive, then retire', status: 'planned', required: false },
   { name: 'Proton VPN', match: ['protonvpn.client', 'protonvpnservice'], purpose: 'VPN', replacement: 'WireGuard VPN in the native network stack', status: 'planned', required: true },
   { name: 'File Explorer', match: ['explorer'], purpose: 'Files and desktop', replacement: 'OS Desktop and Drive pages', status: 'planned', required: true },
