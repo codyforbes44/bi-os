@@ -102,6 +102,7 @@ export function RemoteControl() {
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      if (document.querySelector('[data-drive-viewer]')) return;
       if (remoteSuppressed(document)) return;
       if (isTvBack(e.keyCode)) {
         e.preventDefault();
