@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
+import { ColorLegend } from "./remote";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { toast } from "sonner";
 import {
@@ -266,6 +267,7 @@ export function DesktopScreen() {
           </Button>
         </section>
       )}
+      <ColorLegend />
     </div>
   );
 }
