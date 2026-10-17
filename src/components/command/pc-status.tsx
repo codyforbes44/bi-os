@@ -1,3 +1,4 @@
+import { PhoneReadings } from "./phone-readings";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
@@ -84,6 +85,7 @@ export function PcStatusScreen({ tv = false }: { tv?: boolean }) {
         description={fresh ? `Live · updated ${age} seconds ago` : `Offline — last reading at ${new Date(s.updatedAt).toLocaleString()}`}
         action={<span className={`tag ${fresh ? "mint" : "neutral"}`}>{fresh ? "Online" : "Offline"}</span>}
       />
+      {tv && <PhoneReadings />}
       <div className="pcs-grid">
         {TILES.map((t) => {
           const v = s.now[t.key];
