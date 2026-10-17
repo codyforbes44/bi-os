@@ -18,6 +18,7 @@
 - Keep native OS work in a separate development project and describe local capabilities through a platform-neutral interface contract; the web app cannot build or deploy a kernel or drivers.
 - Drive metadata (folder tree, names, trash state) lives in the drive_items table and file bytes in the private `drive` bucket at `{user_id}/{item_id}`; renames and moves touch only rows so storage paths never change.
 - Drive file viewing stays in the shared shell with a focus-contained overlay; lazy browser document readers consume owner-signed file URLs, and viewer keys suppress channel navigation so TV reading never requires a PC or exposes files publicly.
+- Load PDF.js and its worker URL through a createClientOnlyFn boundary so Nitro never resolves its browser-only or native canvas dependencies in the Cloudflare server bundle.
 
 - Device capabilities go through src/lib/platform/bridge.ts (web / windows-companion / native); screens never assume a capability the bridge reports unsupported — keeps one UI for browser today and the native OS later.
 - Drive sync uses the drive_changes log written by a database trigger plus per-device cursors; clients never write the log directly — guarantees every change is captured once.

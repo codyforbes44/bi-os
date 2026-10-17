@@ -3,7 +3,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, Download, Maximize, Pause, Play, 
 import { Button } from '@/components/ui/button';
 import { arrowDir, FOCUSABLE, pickNext } from '@/lib/os/spatial';
 import { seekPosition, viewerKind } from '@/lib/drive/viewer-rules';
-import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.js?url';
+import { loadPdfReader } from '@/lib/drive/pdf-client';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import type { Grid } from '@/lib/sheets/grid';
 
@@ -143,9 +143,8 @@ function PdfReader({ bytes, onError }: { bytes: ArrayBuffer; onError: (error: st
   useEffect(() => {
     let disposed = false;
     let task: ReturnType<typeof import('pdfjs-dist')['getDocument']> | undefined;
-    void import('pdfjs-dist/legacy/build/pdf.js').then(pdf => {
+    void loadPdfReader().then(pdf => {
       if (disposed) return;
-      pdf.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
       task = pdf.getDocument({ data: bytes.slice(0), isEvalSupported: false });
       void task.promise.then(doc => { if (!disposed) setDocument(doc); }).catch(e => { if (!disposed) onError(e instanceof Error ? e.message : 'PDF could not be opened.'); });
     }).catch(() => { if (!disposed) onError('PDF reader could not be loaded.'); });
