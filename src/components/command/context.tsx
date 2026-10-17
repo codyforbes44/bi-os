@@ -1,3 +1,4 @@
+import { TV_FLAG_KEY } from "@/lib/os/tv";
 import { screenProfile } from "@/lib/platform/profile";
 import {
   createContext,
@@ -206,8 +207,11 @@ export function CommandProvider({ children }: { children: ReactNode }) {
 
   // Screen rotation: a device-only choice wins over the account setting.
   const [deviceRotation, setDeviceRotationState] = useState<string | null>(null);
+  // The account-wide rotation is meant for the sideways-mounted TV only; phones and PCs ignore it.
+  const [isTvDevice, setIsTvDevice] = useState(false);
   useEffect(() => {
     setDeviceRotationState(localStorage.getItem(ROTATION_KEY));
+    setIsTvDevice(localStorage.getItem(TV_FLAG_KEY) === "1");
   }, []);
   const setDeviceRotation = (r: string | null) => {
     setDeviceRotationState(r);
@@ -218,7 +222,7 @@ export function CommandProvider({ children }: { children: ReactNode }) {
       /* storage unavailable */
     }
   };
-  const rotation = deviceRotation ?? settings.rotation;
+  const rotation = deviceRotation ?? (isTvDevice ? settings.rotation : "0");
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-rotation", rotation);
