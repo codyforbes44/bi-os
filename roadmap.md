@@ -1,4 +1,5 @@
 # Command center
+- [x] Fix PDF reader server bundling failure with a compiled client-only boundary; automatic compilation passed, 11 regression tests passed, and a real PDF rendered through its worker in Chromium.
 - [x] Add Android foreground phone readings; signed-in browser test verified save, stop, reload and PC Chat answer. Actual Android sensor check awaits Cody’s phone; publish before phone use.
 - [x] Exclude separate SystemJS and polyfill entries from the app startup manifest; regression tests cover both output formats.
 - [x] Repair LG startup package and add legacy-browser styling and scripts; automated startup and compatibility checks pass.
