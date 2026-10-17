@@ -21,6 +21,6 @@
 - Device capabilities go through src/lib/platform/bridge.ts (web / windows-companion / native); screens never assume a capability the bridge reports unsupported — keeps one UI for browser today and the native OS later.
 - Drive sync uses the drive_changes log written by a database trigger plus per-device cursors; clients never write the log directly — guarantees every change is captured once.
 - TV-remote channels derive from the saved launcher layout (src/lib/os/remote.ts) and are handled once in the shell — keeps channel numbers matching the Desktop and working on every page.
-- Compile a legacy client bundle and post-process emitted CSS for older LG browsers; keep compatibility transforms build-only so the server runtime remains unchanged.
+- Compile a legacy client bundle and post-process emitted CSS for older LG browsers; keep these build-only sources in tooling (not ignored output folders such as build) so deployment includes them without changing the server runtime.
 - Keep the LG wrapper source in tv-app and navigate directly to the published TV launch page; file-origin network probes can block startup on LG firmware.
 - PC Chat answers only from a server-built briefing of saved companion data (src/lib/pcchat), streamed via /api/pc-chat with owner check; history is one command_entries row of kind pcchat — keeps answers factual and the chat read-only.
