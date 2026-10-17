@@ -34,7 +34,7 @@ export function PcStatusScreen({ tv = false }: { tv?: boolean }) {
   const c = useCommand();
   const fetchStatus = useServerFn(getPcStatus);
   const q = useQuery({ queryKey: ["pc-status"], queryFn: () => fetchStatus(), refetchInterval: 5000, enabled: !!c.session });
-  const wrap = (body: React.ReactNode) => (tv ? <div className="pcs-tv">{body}</div> : body);
+  const wrap = (body: import("react").ReactNode) => (tv ? <div className="pcs-tv">{body}</div> : body);
   if (!c.session) return wrap(<div className="empty">Sign in to see your PC.</div>);
   if (q.isLoading) return wrap(<div className="empty">Loading…</div>);
   const s = q.data;

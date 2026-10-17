@@ -25,6 +25,7 @@ import { Route as PcStatusRouteImport } from './routes/pc-status'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SheetsRouteImport } from './routes/sheets'
 import { Route as SystemRouteImport } from './routes/system'
+import { Route as TvRouteImport } from './routes/tv'
 import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
 import { Route as ApiPcChatRouteImport } from './routes/api/pc-chat'
 import { Route as OsDesktopRouteImport } from './routes/os/desktop'
@@ -115,6 +116,11 @@ const SystemRoute = SystemRouteImport.update({
   path: '/system',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TvRoute = TvRouteImport.update({
+  id: '/tv',
+  path: '/tv',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAssistantRoute = ApiAssistantRouteImport.update({
   id: '/api/assistant',
   path: '/api/assistant',
@@ -178,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
+  '/tv': typeof TvRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/api/pc-chat': typeof ApiPcChatRoute
   '/os/desktop': typeof OsDesktopRoute
@@ -205,6 +212,7 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
+  '/tv': typeof TvRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/api/pc-chat': typeof ApiPcChatRoute
   '/os/desktop': typeof OsDesktopRoute
@@ -233,6 +241,7 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/sheets': typeof SheetsRoute
   '/system': typeof SystemRoute
+  '/tv': typeof TvRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/api/pc-chat': typeof ApiPcChatRoute
   '/os/desktop': typeof OsDesktopRoute
@@ -262,6 +271,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sheets'
     | '/system'
+    | '/tv'
     | '/api/assistant'
     | '/api/pc-chat'
     | '/os/desktop'
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sheets'
     | '/system'
+    | '/tv'
     | '/api/assistant'
     | '/api/pc-chat'
     | '/os/desktop'
@@ -316,6 +327,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sheets'
     | '/system'
+    | '/tv'
     | '/api/assistant'
     | '/api/pc-chat'
     | '/os/desktop'
@@ -344,6 +356,7 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   SheetsRoute: typeof SheetsRoute
   SystemRoute: typeof SystemRoute
+  TvRoute: typeof TvRoute
   ApiAssistantRoute: typeof ApiAssistantRoute
   ApiPcChatRoute: typeof ApiPcChatRoute
   OsDesktopRoute: typeof OsDesktopRoute
@@ -469,6 +482,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SystemRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tv': {
+      id: '/tv'
+      path: '/tv'
+      fullPath: '/tv'
+      preLoaderRoute: typeof TvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/assistant': {
       id: '/api/assistant'
       path: '/api/assistant'
@@ -552,6 +572,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   SheetsRoute: SheetsRoute,
   SystemRoute: SystemRoute,
+  TvRoute: TvRoute,
   ApiAssistantRoute: ApiAssistantRoute,
   ApiPcChatRoute: ApiPcChatRoute,
   OsDesktopRoute: OsDesktopRoute,
