@@ -200,3 +200,35 @@ html[data-tv] .drive-row{gap:20px;padding:12px 0}
 html[data-tv] .drive-actions{gap:8px}
 html[data-tv] .drive-actions button{width:48px}
 @media(max-width:600px){.drive-viewer{padding:12px;gap:10px}.drive-viewer-toolbar{gap:8px}.drive-viewer-toolbar h2{font-size:16px;min-width:140px}.drive-document{font-size:16px}.drive-viewer-content{padding:8px}.drive-read-table{font-size:14px}.drive-read-table td{padding:8px}}
+
+/* ===== Screen profiles (portrait first). data-profile is set from the visible size in the root provider. ===== */
+/* Portrait wall TV: content stacks in full-width bands; 4K portrait scales the whole UI up for distance reading. */
+html[data-profile="tv-portrait"] .overview-priority,
+html[data-profile="tv-portrait"] .overview-middle,
+html[data-profile="tv-portrait"] .overview-bottom{grid-template-columns:1fr}
+html[data-profile="tv-portrait"] :focus-visible{outline:4px solid var(--primary);outline-offset:4px}
+@media (orientation:portrait) and (min-width:2000px){html[data-profile="tv-portrait"] body{zoom:2}}
+@media (orientation:portrait) and (min-width:1400px) and (max-width:1999px){html[data-profile="tv-portrait"] body{zoom:1.4}}
+/* Rotated LG: same stacking as a portrait display */
+html[data-profile="tv-rotated"] .overview-priority,
+html[data-profile="tv-rotated"] .overview-middle,
+html[data-profile="tv-rotated"] .overview-bottom{grid-template-columns:1fr}
+html[data-profile="tv-rotated"] :focus-visible{outline:4px solid var(--primary);outline-offset:4px}
+/* Phone: menu becomes a bottom icon bar above the player dock so content keeps full width; readable text floors. */
+html[data-profile="phone"] .command-shell{--rail:0px;padding-bottom:calc(var(--dock) + 56px)}
+html[data-profile="phone"] .sidebar{top:auto;bottom:var(--dock);width:100%;height:56px;padding:0 6px;border-right:0;border-top:1px solid var(--border);flex-direction:row;align-items:center;z-index:31}
+html[data-profile="phone"] .sidebar .wordmark,html[data-profile="phone"] .sidebar-bottom{display:none!important}
+html[data-profile="phone"] .sidebar nav{margin:0!important;display:flex;flex-direction:row;gap:4px;overflow-x:auto;width:100%;scrollbar-width:none}
+html[data-profile="phone"] .sidebar nav .nav-link{flex:0 0 44px;width:44px;height:44px!important}
+html[data-profile="phone"] .workspace-topline,html[data-profile="phone"] .workspace-topline b,
+html[data-profile="phone"] .page-heading .eyebrow,html[data-profile="phone"] .section-heading .eyebrow,
+html[data-profile="phone"] .metric-foot,html[data-profile="phone"] .mail-time,html[data-profile="phone"] .workspace-footer,
+html[data-profile="phone"] .dock-track .eyebrow,html[data-profile="phone"] .status-clock>span,html[data-profile="phone"] .status-weather span,
+html[data-profile="phone"] .calendar-day small,html[data-profile="phone"] .weekday{font-size:11px!important}
+html[data-profile="phone"] .page-heading p,html[data-profile="phone"] .mail-row p,html[data-profile="phone"] .mail-row>div>span,
+html[data-profile="phone"] .metric-top,html[data-profile="phone"] .empty,html[data-profile="phone"] .agenda-date,
+html[data-profile="phone"] .section-heading button,html[data-profile="phone"] .page-heading>button,html[data-profile="phone"] .dock-track>.muted,
+html[data-profile="phone"] .event-row>div>span,html[data-profile="phone"] .setting-row span,html[data-profile="phone"] .suggestions button,
+html[data-profile="phone"] .system-empty button,html[data-profile="phone"] .analytics-bars>div,html[data-profile="phone"] .assistant-strip p{font-size:12px!important}
+html[data-profile="phone"] .mail-row strong,html[data-profile="phone"] .event-row strong,html[data-profile="phone"] .dock-track strong,html[data-profile="phone"] .setting-row strong{font-size:14px!important}
+html[data-profile="phone"] .page-heading>button,html[data-profile="phone"] .section-heading button{min-height:40px}
