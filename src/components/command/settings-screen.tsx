@@ -174,3 +174,29 @@ export function SettingsScreen() {
     </>
   );
 }
+
+/** Saved on this TV only; the LG app's tile reads it when it opens. */
+function TvStartRow() {
+  const [start, setStart] = useState<TvStart>("desktop");
+  useEffect(() => setStart(parseTvStart(localStorage.getItem(TV_START_KEY))), []);
+  return (
+    <div className="setting-row">
+      <div>
+        <strong>TV app opens to</strong>
+        <span>Saved on this screen · used by the LG TV app tile</span>
+      </div>
+      <select
+        aria-label="TV app opens to"
+        value={start}
+        onChange={(e) => {
+          const v = parseTvStart(e.target.value);
+          localStorage.setItem(TV_START_KEY, v);
+          setStart(v);
+        }}
+      >
+        <option value="desktop">Desktop</option>
+        <option value="monitor">TV PC Monitor</option>
+      </select>
+    </div>
+  );
+}
