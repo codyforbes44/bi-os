@@ -1,9 +1,9 @@
 import legacy from '@vitejs/plugin-legacy';
 import type { Plugin } from 'vite';
-import type { OutputBundle, OutputOptions } from 'rollup';
+import type { OutputBundle } from 'rolldown';
 
 /** Start's manifest describes the module build, not the separate SystemJS boot path. */
-export function manifestBundle(options: Pick<OutputOptions, 'format'>, bundle: OutputBundle) {
+export function manifestBundle(options: { format?: string }, bundle: OutputBundle) {
   if (options.format === 'system') return null;
   return Object.fromEntries(Object.entries(bundle).filter(([, file]) =>
     file.type !== 'chunk' || !file.isEntry || !file.fileName.includes('polyfills')));
@@ -30,7 +30,7 @@ function legacyManifestBoundary(): Plugin {
 
 /** Legacy's configResolved hook predates Vite environments; never hand it server output options. */
 export function clientLegacy(): Plugin[] {
-  return legacy({ targets: ['Chrome 53'], additionalLegacyPolyfills: ['core-js/stable', 'core-js/web'] }).map(plugin => {
+  const plugins: Plugin[] = legacy({ targets: ['Chrome 53'], additionalLegacyPolyfills: ['core-js/stable', 'core-js/web'] }).map(plugin => {
     const hook = plugin.configResolved;
     return {
       ...plugin,
@@ -47,5 +47,6 @@ export function clientLegacy(): Plugin[] {
         },
       } : {}),
     } satisfies Plugin;
-  }).concat(legacyManifestBoundary());
+  });
+  return [...plugins, legacyManifestBoundary()];
 }

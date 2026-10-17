@@ -15,6 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { readCommand, saveEntry, deleteEntry, getWeather, calendarChanged } from "@/lib/command/services.functions";
 import { normalizeSettings } from "@/lib/command/settings";
 import { getServerTime } from "@/lib/time/time.functions";
+import { usePhoneSharing } from '@/lib/mobile/use-phone-sharing';
 import {
   clockIsOff,
   clockOffset,
@@ -123,6 +124,7 @@ export function CommandProvider({ children }: { children: ReactNode }) {
     retry: 1,
   });
   const entries = (query.data?.entries || []) as Entry[];
+  const phoneSharing = usePhoneSharing(query.data?.owner ? session?.user.id ?? null : null);
   const settings = normalizeSettings(entries.find((e) => e.kind === "settings")?.payload);
   const weather = useQuery({
     queryKey: ["weather", settings.location, settings.temperatureUnit],
@@ -236,6 +238,7 @@ export function CommandProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = {
+    phoneSharing,
     rotation,
     deviceRotation,
     setDeviceRotation,

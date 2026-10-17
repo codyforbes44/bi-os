@@ -24,3 +24,4 @@
 - Compile a legacy client bundle and post-process emitted CSS for older LG browsers; keep sources in tooling, isolate legacy hooks/output options to the client, and capture only the modern app entry in Start's manifest so SystemJS/polyfill entries cannot corrupt server bundles or startup metadata.
 - Keep the LG wrapper source in tv-app and navigate directly to the published TV launch page; file-origin network probes can block startup on LG firmware.
 - PC Chat answers only from a server-built briefing of saved companion data (src/lib/pcchat), streamed via /api/pc-chat with owner check; history is one command_entries row of kind pcchat — keeps answers factual and the chat read-only.
+- Android foreground telemetry uses runtime-checked platform APIs and owner-authenticated mobiletelemetry snapshots in command_entries; sharing lives in the root provider and stops sampling when hidden, so navigation preserves consent without implying background or native access.
