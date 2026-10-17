@@ -1,4 +1,5 @@
 # Command center
+- [x] Exclude separate SystemJS and polyfill entries from the app startup manifest; regression tests cover both output formats.
 - [x] Repair LG startup package and add legacy-browser styling and scripts; automated startup and compatibility checks pass.
 - [ ] Publish TV compatibility changes, reinstall v4 package, and verify LG launch/sign-in — waiting for publishing and Cody's TV check.
 - [x] Document the new-OS first-release specification, dependency register and local-service contract in docs/operating-system/.
