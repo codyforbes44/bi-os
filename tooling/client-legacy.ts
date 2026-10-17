@@ -10,7 +10,7 @@ export function clientLegacy(): Plugin[] {
       applyToEnvironment: environment => environment.name === 'client',
       ...(typeof hook === 'function' ? {
         configResolved(config) {
-          const client = config.environments.client;
+          const client = config.environments['client'];
           if (!client) return;
           const build = { ...config.build, ...client.build, ssr: false,
             rolldownOptions: { ...client.build.rolldownOptions } };
