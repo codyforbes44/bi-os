@@ -52,3 +52,5 @@
 - [ ] Publish to os.3bi.io — waiting: Cody presses Publish
 - [x] Proton Drive replacement (folder import, share links)
 - [ ] YouTube private playlists; native OS (separate project)
+
+- [ ] Add TV Drive viewer with remote video/audio controls and PDF, text, Word and spreadsheet reading.
