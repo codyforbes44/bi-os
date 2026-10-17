@@ -50,4 +50,5 @@
 - [x] PC Chat phone layout
 - [x] Test calendar event deleted; second email service removed from Settings
 - [ ] Publish to os.3bi.io — waiting: Cody presses Publish
-- [ ] Proton Drive replacement check; YouTube private playlists; native OS (separate project)
+- [x] Proton Drive replacement (folder import, share links)
+- [ ] YouTube private playlists; native OS (separate project)

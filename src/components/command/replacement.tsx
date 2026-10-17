@@ -155,7 +155,7 @@ export function ReplacementScreen() {
       </Section>
       <Section title="Migration order" kicker="RETIREMENT GATE">
         {[
-          "Files: move OneDrive and Proton Drive files into OS Drive",
+          "Files: download Proton Drive and OneDrive folders on the PC, then Drive › Upload folder",
           "Web apps: confirm Slack, ChatGPT, coding tools work in the web runtime",
           "Networking: VPN and Wi-Fi on the native system",
           "Drivers: graphics, storage, Wi-Fi, audio, input, display",

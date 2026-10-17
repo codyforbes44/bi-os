@@ -1,6 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
+import { SHARE_EXPIRY } from './import-rules';
 import { DEFAULT_FOLDERS, fileSizeSchema, nameSchema, trashExpired, wouldCreateCycle } from './rules';
 
 type Ctx = { supabase: any; userId: string };
@@ -27,7 +28,7 @@ export const listDrive = createServerFn({ method: 'POST' }).middleware([requireS
     await sb.from('drive_items').delete().in('id', expired.map((i: any) => i.id));
     data = data.filter((i: any) => !expired.includes(i));
   }
-  return data as Array<{ id: string; parent_id: string | null; type: 'folder' | 'file'; name: string; mime_type: string | null; size_bytes: number; storage_path: string | null; deleted_at: string | null; created_at: string; updated_at: string }>;
+  return data as Array<{ id: string; parent_id: string | null; type: 'folder' | 'file'; name: string; mime_type: string | null; size_bytes: number; storage_path: string | null; deleted_at: string | null; content_hash: string | null; created_at: string; updated_at: string }>;
 });
 
 export const createFolder = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
@@ -39,11 +40,11 @@ export const createFolder = createServerFn({ method: 'POST' }).middleware([requi
   });
 
 export const prepareUpload = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ name: nameSchema, parentId: z.string().uuid().nullable(), size: fileSizeSchema, mimeType: z.string().max(200) }))
+  .inputValidator(z.object({ name: nameSchema, parentId: z.string().uuid().nullable(), size: fileSizeSchema, mimeType: z.string().max(200), contentHash: z.string().regex(/^[0-9a-f]{64}$/).optional() }))
   .handler(async ({ context, data }) => {
     await owner(context);
     const id = crypto.randomUUID(); const path = `${context.userId}/${id}`;
-    const r = await context.supabase.from('drive_items').insert({ id, name: data.name, parent_id: data.parentId, type: 'file', size_bytes: data.size, mime_type: data.mimeType || 'application/octet-stream', storage_path: path, user_id: context.userId }).select().single();
+    const r = await context.supabase.from('drive_items').insert({ id, name: data.name, parent_id: data.parentId, type: 'file', size_bytes: data.size, mime_type: data.mimeType || 'application/octet-stream', storage_path: path, content_hash: data.contentHash ?? null, user_id: context.userId }).select().single();
     if (r.error) throw new Error(clean(r.error.message)); return { id, path };
   });
 
@@ -94,5 +95,15 @@ export const signedUrl = createServerFn({ method: 'POST' }).middleware([requireS
     const item = await context.supabase.from('drive_items').select('name,storage_path').eq('id', data.id).single();
     if (item.error || !item.data.storage_path) throw new Error('File not found');
     const s = await context.supabase.storage.from('drive').createSignedUrl(item.data.storage_path, 300, data.download ? { download: item.data.name } : undefined);
+    if (s.error) throw new Error(s.error.message); return { url: s.data.signedUrl };
+  });
+
+export const shareLink = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ id: z.string().uuid(), expiry: z.enum(['1h', '1d', '7d']) }))
+  .handler(async ({ context, data }) => {
+    await owner(context);
+    const item = await context.supabase.from('drive_items').select('name,storage_path').eq('id', data.id).is('deleted_at', null).single();
+    if (item.error || !item.data.storage_path) throw new Error('File not found');
+    const s = await context.supabase.storage.from('drive').createSignedUrl(item.data.storage_path, SHARE_EXPIRY[data.expiry], { download: item.data.name });
     if (s.error) throw new Error(s.error.message); return { url: s.data.signedUrl };
   });
