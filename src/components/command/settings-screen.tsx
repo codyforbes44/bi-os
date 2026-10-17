@@ -141,6 +141,7 @@ export function SettingsScreen() {
             }
           />
         </div>
+        <TvStartRow />
         <div className="setting-row">
           <div>
             <strong>Notifications</strong>
