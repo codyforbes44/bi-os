@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { Link } from "@tanstack/react-router";
 import { useCommand } from "./context";
+import { formatClock } from "@/lib/time/format";
 import { PageHeading } from "./common";
 import { getPcStatus } from "@/lib/pcchat/requests.functions";
 import { telemetryIsFresh } from "@/lib/command/rules";
@@ -28,14 +30,15 @@ function Spark({ points, max }: { points: number[]; max: number }) {
   );
 }
 
-export function PcStatusScreen() {
+export function PcStatusScreen({ tv = false }: { tv?: boolean }) {
   const c = useCommand();
   const fetchStatus = useServerFn(getPcStatus);
   const q = useQuery({ queryKey: ["pc-status"], queryFn: () => fetchStatus(), refetchInterval: 5000, enabled: !!c.session });
-  if (!c.session) return <div className="empty">Sign in to see your PC.</div>;
-  if (q.isLoading) return <div className="empty">Loading…</div>;
+  const wrap = (body: import("react").ReactNode) => (tv ? <div className="pcs-tv">{body}</div> : body);
+  if (!c.session) return wrap(<div className="empty">Sign in to see your PC.</div>);
+  if (q.isLoading) return wrap(<div className="empty">Loading…</div>);
   const s = q.data;
-  if (!s || !s.updatedAt) return (
+  if (!s || !s.updatedAt) return wrap(
     <>
       <PageHeading title="PC Status" description="Live CPU, memory, disk and network from your PC." />
       <div className="empty">No readings yet. Run the companion setup from System Monitoring on your PC.</div>
@@ -44,8 +47,14 @@ export function PcStatusScreen() {
   const fresh = telemetryIsFresh(s.updatedAt);
   const age = Math.max(0, Math.round((Date.now() - Date.parse(s.updatedAt)) / 1000));
   const recent: HistoryPoint[] = s.history.filter((h) => Date.now() - Date.parse(h.t) < TEN_MIN);
-  return (
+  return wrap(
     <div className="pcs">
+      {tv && (
+        <div className="pcs-tv-top">
+          <strong>{c.now ? formatClock(c.now, c.timeZone, c.clockFormat) : ""}</strong>
+          <Link to="/os/desktop" className="tag neutral">Exit TV view</Link>
+        </div>
+      )}
       <PageHeading
         title="PC Status"
         description={fresh ? `Live · updated ${age} seconds ago` : `Offline — last reading at ${new Date(s.updatedAt).toLocaleString()}`}

@@ -143,3 +143,16 @@ html[data-rotation="90"] body { transform: translateX(100vw) rotate(90deg); }
 html[data-rotation="270"] body { transform: translateY(100vh) rotate(-90deg); }
 .osk-key.space{flex:4}
 .osk-key.active{background:color-mix(in oklab,var(--primary) 35%,var(--background))}
+/* TV-only PC monitor: covers the app frame, landscape 2×2 tiles readable from the couch */
+.pcs-tv{position:fixed;inset:0;z-index:80;background:var(--background);overflow:auto;padding:3vh 4vw}
+.pcs-tv .pcs-tv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2vh}
+.pcs-tv .pcs-tv-top strong{font-size:clamp(28px,4vw,96px);color:var(--foreground)}
+.pcs-tv .pcs-grid{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+.pcs-tv .pcs-tile strong{font-size:clamp(48px,7vw,180px)}
+.pcs-tv .pcs-label,.pcs-tv .pcs-foot{font-size:clamp(16px,1.4vw,36px)}
+.pcs-tv .pcs-spark{height:clamp(60px,10vh,220px)}
+.pcs-tv .empty{font-size:clamp(20px,2vw,48px)}
+.pcs-tv .pcs-tile strong{font-size:clamp(40px,11vh,200px);line-height:1}
+.pcs-tv .pcs-spark{height:clamp(40px,7vh,160px)}
+.pcs-tv .pcs-grid{gap:2vh 2vw}
+.pcs-tv .pcs-tile{gap:1vh}
