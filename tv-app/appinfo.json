@@ -1,6 +1,6 @@
 {
   "id": "com.codyforbes.commandcenter",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "vendor": "Cody Forbes",
   "type": "web",
   "main": "index.html",
@@ -10,5 +10,6 @@
   "splashBackground": "splash.png",
   "bgColor": "#101414",
   "resolution": "1920x1080",
-  "disableBackHistoryAPI": true
+  "disableBackHistoryAPI": true,
+  "requiredACG": []
 }
