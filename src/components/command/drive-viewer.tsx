@@ -3,7 +3,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, Download, Maximize, Pause, Play, 
 import { Button } from '@/components/ui/button';
 import { arrowDir, FOCUSABLE, pickNext } from '@/lib/os/spatial';
 import { seekPosition, viewerKind } from '@/lib/drive/viewer-rules';
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.js?url';
+import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.js?url';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import type { Grid } from '@/lib/sheets/grid';
 
@@ -143,7 +143,7 @@ function PdfReader({ bytes, onError }: { bytes: ArrayBuffer; onError: (error: st
   useEffect(() => {
     let disposed = false;
     let task: ReturnType<typeof import('pdfjs-dist')['getDocument']> | undefined;
-    void import('pdfjs-dist').then(pdf => {
+    void import('pdfjs-dist/legacy/build/pdf.js').then(pdf => {
       if (disposed) return;
       pdf.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
       task = pdf.getDocument({ data: bytes.slice(0), isEvalSupported: false });

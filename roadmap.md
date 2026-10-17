@@ -53,4 +53,4 @@
 - [x] Proton Drive replacement (folder import, share links)
 - [ ] YouTube private playlists; native OS (separate project)
 
-- [ ] Add TV Drive viewer with remote video/audio controls and PDF, text, Word and spreadsheet reading.
+- [x] Add TV Drive viewer with remote playback controls and PDF, text, Word text and spreadsheet reading; signed-in browser upload/open/Back checks passed. Publishing and actual LG codec/remote checks await Cody.
