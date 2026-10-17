@@ -121,6 +121,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Scripts />
+        {!import.meta.env.DEV && <script noModule src="/assets/tv-legacy.js" />}
       </body>
     </html>
   );

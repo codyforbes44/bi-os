@@ -1,4 +1,5 @@
 # Command center
+- [ ] Repair LG startup package and legacy-browser styling; actual TV launch and sign-in require Cody's device check.
 - [x] Document the new-OS first-release specification, dependency register and local-service contract in docs/operating-system/.
 - [ ] Finalize native OS hardware target — hardware inventory is now auto-collected by the companion (System Monitoring shows it once it runs); record the real specs from Cody's PC.
 - [x] Add Apps & Workflows page (/inventory) so Cody records each essential Windows app, its purpose and whether it is required — list still to be filled in by Cody.
