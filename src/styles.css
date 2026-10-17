@@ -176,3 +176,4 @@ html[data-idle][data-page="tv"] .pcs-tv{filter:brightness(.35);transition:filter
 .tv-dot{width:14px;height:14px;border-radius:4px;display:inline-block}
 .tv-dot-red{background:oklch(0.62 0.22 25)}.tv-dot-green{background:oklch(0.7 0.18 145)}.tv-dot-yellow{background:oklch(0.85 0.17 95)}.tv-dot-blue{background:oklch(0.6 0.18 255)}
 .tv-launch{min-height:100vh;display:grid;place-items:center;color:var(--muted-foreground);font-size:28px}
+.pcs-signin{display:grid;gap:24px;justify-items:center;padding:10vh 0}

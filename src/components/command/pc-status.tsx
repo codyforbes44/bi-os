@@ -2,6 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { useCommand } from "./context";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { lovable } from "@/integrations/lovable";
 import { formatClock } from "@/lib/time/format";
 import { PageHeading } from "./common";
 import { getPcStatus } from "@/lib/pcchat/requests.functions";
@@ -35,8 +38,29 @@ export function PcStatusScreen({ tv = false }: { tv?: boolean }) {
   const fetchStatus = useServerFn(getPcStatus);
   const q = useQuery({ queryKey: ["pc-status"], queryFn: () => fetchStatus(), refetchInterval: 5000, enabled: !!c.session });
   const wrap = (body: import("react").ReactNode) => (tv ? <div className="pcs-tv">{body}</div> : body);
-  if (!c.session) return wrap(<div className="empty">Sign in to see your PC.</div>);
+  if (!c.session)
+    return wrap(
+      <div className="empty pcs-signin">
+        <p>Sign in once on this screen to see your PC's live readings.</p>
+        <Button
+          autoFocus
+          onClick={async () => {
+            const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}${window.location.pathname}` });
+            if (r.error) toast.error(r.error.message);
+          }}
+        >
+          Sign in with Google
+        </Button>
+      </div>,
+    );
   if (q.isLoading) return wrap(<div className="empty">Loading…</div>);
+  if (q.isError)
+    return wrap(
+      <div className="empty pcs-signin">
+        <p>Couldn't load your PC's readings.</p>
+        <Button autoFocus onClick={() => q.refetch()}>Try again</Button>
+      </div>,
+    );
   const s = q.data;
   if (!s || !s.updatedAt) return wrap(
     <>
