@@ -1,0 +1,14 @@
+{
+  "id": "com.codyforbes.commandcenter",
+  "version": "1.1.1",
+  "vendor": "Cody Forbes",
+  "type": "web",
+  "main": "index.html",
+  "title": "Command Center",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "splashBackground": "splash.png",
+  "bgColor": "#101414",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true
+}
