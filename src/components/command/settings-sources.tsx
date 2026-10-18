@@ -21,6 +21,7 @@ export function SettingsSources() {
   return <SourcesForm key={c.session?.user.id || "signed-out"} />;
 }
 function SourcesForm() {
+  const hydrated = useHydrated();
   const c = useCommand();
   const [draft, setDraft] = useState<WorkspaceSettings>(c.settings);
   const [query, setQuery] = useState("");
