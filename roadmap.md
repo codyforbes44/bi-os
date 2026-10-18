@@ -1,4 +1,6 @@
 # Command center
+- [ ] Resolve remaining SEO share-image finding — awaiting approval to create four public-page images; no suitable page imagery exists to reuse.
+- [ ] Homepage Google indexing — verified discovered/not indexed through Cody's Search Console; sitemap downloaded with zero errors and homepage links/canonical already correct. Awaiting Google's crawl; indexing requests require direct Search Console access.
 - [x] Correct SEO heading hierarchy on Contact, Features and Devices and replace generic share descriptions on nine workspace pages; verified unique rendered metadata on all 28 content routes and heading hierarchy at computer/phone sizes. Live changes require publishing.
 - [x] Finish Google Search Console: published and confirmed verification tag, verified os.3bi.io with owner access, added root property and submitted existing sitemap; Google downloaded all five submitted URLs with zero errors or warnings.
 - [x] Audit and update official parent-brand contacts, support channels, legal links and page metadata; preserve private owner access. Verified call/SMS/email links, company schema, phone layout, BookMe production response and 12 tests. No local legal pages, SMS disclosures or support notification senders exist; external policies on 3bi.io remain outside this project.
