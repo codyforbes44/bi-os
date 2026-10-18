@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, Cta } from "@/components/site/site-layout";
 import { pageHead } from "@/lib/site/public";
+import shareImage from "@/assets/share-features.jpg";
 
 export const Route = createFileRoute("/features")({
-  head: () => pageHead("/features", "Features — 3ʙɪ OS", "Desktop launcher, 3ʙɪ apps, live PC status, private Drive, Sheets, PC Chat and an approval-first assistant."),
+  head: () => pageHead("/features", "Features — 3ʙɪ OS", "Desktop launcher, 3ʙɪ apps, live PC status, private Drive, Sheets, PC Chat and an approval-first assistant.", { url: "https://os.3bi.io/og-features.jpg", alt: "Everything on one screen: Mail, Calendar, Drive and PC Chat." }),
   component: Features,
 });
 
@@ -21,6 +22,7 @@ function Features() {
       <section className="site-hero small"><p className="site-kicker">Features</p><h1>Everything on one screen.</h1></section>
       <section className="site-section">
         <h2>Workspace features</h2>
+        <img src={shareImage} alt="Everything on one screen: Mail, Calendar, Drive and PC Chat." width={1200} height={630} loading="lazy" className="mb-8 block h-auto w-full" />
         <div className="site-grid two">
           {GROUPS.map(([t, items]) => (
             <article key={t} className="site-card"><h3>{t}</h3><ul>{items.map((i) => <li key={i}>{i}</li>)}</ul></article>

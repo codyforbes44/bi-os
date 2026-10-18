@@ -19,7 +19,7 @@ export const orgJsonLd = () => JSON.stringify([
   { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: '3ʙɪ OS', url: SITE, applicationCategory: 'BusinessApplication', operatingSystem: 'Web, webOS, Windows, Android', publisher: { '@id': PARENT.url + '#org' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
 ]);
 
-export function pageHead(path: string, title: string, description: string) {
+export function pageHead(path: string, title: string, description: string, image?: { url: string; alt: string }) {
   return {
     meta: [
       { title },
@@ -29,6 +29,13 @@ export function pageHead(path: string, title: string, description: string) {
       { property: 'og:url', content: SITE + path },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
+      ...(image ? [
+        { property: 'og:image', content: image.url },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: image.alt },
+        { name: 'twitter:image', content: image.url },
+      ] : []),
     ],
     links: [{ rel: 'canonical', href: SITE + path }],
   };

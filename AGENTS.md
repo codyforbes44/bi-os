@@ -30,3 +30,4 @@
 - Layout family comes from src/lib/platform/profile.ts (html[data-profile] set in the root provider from the visible, post-rotation size); portrait TV/phone styling lives in profile-scoped rules at the end of styles.css — keeps portrait first without rewriting per-page class names.
 - Public marketing pages are listed in src/lib/site/public.ts and render outside the command shell; the owner Overview lives at /home — keeps visitors away from private screens.
 - Keep public company contacts and parent identity in src/lib/site/public.ts, separate from owner authentication and user-selected mail settings — prevents brand updates from changing private access or personal sending behavior.
+- Public-page share images use the optional image argument of pageHead; render the same image on its page and keep an optimized public copy for stable absolute sharing URLs — prevents mismatched or unavailable previews.
