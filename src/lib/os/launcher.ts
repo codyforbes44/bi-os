@@ -22,6 +22,7 @@ export const LAUNCHER_ITEMS: LauncherItem[] = [
   { id: 'pcstatus', label: 'PC Status', to: '/pc-status', tone: 'green' },
   { id: 'pcchat', label: 'PC Chat', to: '/pc-chat', tone: 'cyan' },
   { id: 'analytics', label: 'Analytics', to: '/analytics', tone: 'green' },
+  { id: 'suite', label: '3BI Suite', to: '/suite', tone: 'violet' },
 ];
 
 export const MAX_CARDS = 3;
