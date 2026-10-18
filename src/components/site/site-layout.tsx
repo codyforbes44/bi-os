@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { LogoMark } from "./logo-mark";
 import { useCommand } from "@/components/command/context";
 import { SUITE_APPS } from "@/lib/os/suite";
 import { PARENT, SUPPORT_EMAIL } from "@/lib/site/public";
@@ -17,7 +18,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     <div className="site">
       <header className="site-header">
         <div className="site-brand">
-          <Link to="/" className="site-logo">3ʙɪ <span>OS</span></Link>
+          <Link to="/" className="site-logo"><LogoMark size={26} /> 3ʙɪ <span>OS</span></Link>
           <a href={PARENT.url} className="site-by">by {PARENT.name}</a>
         </div>
         <nav aria-label="Main">
@@ -30,7 +31,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <main>{children}</main>
       <footer className="site-footer">
         <div>
-          <Link to="/" className="site-logo">3ʙɪ <span>OS</span></Link>
+          <Link to="/" className="site-logo"><LogoMark size={26} /> 3ʙɪ <span>OS</span></Link>
           <p>The operating system for your 3ʙɪ business — on your TV, PC and phone.</p>
         </div>
         <div>

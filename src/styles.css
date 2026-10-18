@@ -298,3 +298,4 @@ h1,h2,h3,.site-logo,.launcher-status strong,.status-clock>strong{font-family:var
 .launcher-card-icon{color:var(--primary);background:color-mix(in oklab,var(--primary) 14%,transparent)}
 .launcher-card small{color:var(--muted-foreground)!important;font-family:var(--font-mono);letter-spacing:.12em}
 .launcher-round{color:var(--primary-foreground)}
+.site-logo{display:inline-flex;align-items:center;gap:8px}.wordmark-mark{flex-shrink:0}

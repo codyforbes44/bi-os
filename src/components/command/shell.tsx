@@ -1,3 +1,4 @@
+import { LogoMark } from "@/components/site/logo-mark";
 import { UpdatePill } from "./update-pill";
 import { RemoteControl } from "./remote";
 import { Link, useLocation } from "@tanstack/react-router";
@@ -170,12 +171,7 @@ export function CommandShell({ children }: { children: ReactNode }) {
       </header>
       <aside className="sidebar">
         <Link to="/home" className="wordmark">
-          <span className="wordmark-grid">
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
+          <LogoMark size={26} className="wordmark-mark" />
           <div>
             COMMAND<span>CODY FORBES</span>
           </div>
