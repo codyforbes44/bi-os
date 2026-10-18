@@ -53,7 +53,7 @@ import {
 import { toast } from "sonner";
 const navigation = [
   ["/dashboard", "Dashboard", Gauge],
-  ["/", "Overview", LayoutGrid],
+  ["/home", "Overview", LayoutGrid],
   ["/calendar", "Calendar & Tasks", CalendarDays],
   ["/communications", "Communications", Mail],
   ["/media", "Media", Music2],

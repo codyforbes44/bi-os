@@ -9,7 +9,6 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnalyticsRouteImport } from './routes/analytics'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as BrowserRouteImport } from './routes/browser'
@@ -18,6 +17,7 @@ import { Route as CommunicationsRouteImport } from './routes/communications'
 import { Route as ContactsRouteImport } from './routes/contacts'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DriveRouteImport } from './routes/drive'
+import { Route as HomeRouteImport } from './routes/home'
 import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as PcChatRouteImport } from './routes/pc-chat'
@@ -38,11 +38,6 @@ import { Route as ApiPublicPcRequestsRouteImport } from './routes/api/public/pc-
 import { Route as ApiPublicTelemetryRouteImport } from './routes/api/public/telemetry'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AnalyticsRoute = AnalyticsRouteImport.update({
   id: '/analytics',
   path: '/analytics',
@@ -81,6 +76,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const DriveRoute = DriveRouteImport.update({
   id: '/drive',
   path: '/drive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InventoryRoute = InventoryRouteImport.update({
@@ -180,7 +180,6 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
   '/assistant': typeof AssistantRoute
   '/browser': typeof BrowserRoute
@@ -189,6 +188,7 @@ export interface FileRoutesByFullPath {
   '/contacts': typeof ContactsRoute
   '/dashboard': typeof DashboardRoute
   '/drive': typeof DriveRoute
+  '/home': typeof HomeRoute
   '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
   '/pc-chat': typeof PcChatRoute
@@ -210,7 +210,6 @@ export interface FileRoutesByFullPath {
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
   '/assistant': typeof AssistantRoute
   '/browser': typeof BrowserRoute
@@ -219,6 +218,7 @@ export interface FileRoutesByTo {
   '/contacts': typeof ContactsRoute
   '/dashboard': typeof DashboardRoute
   '/drive': typeof DriveRoute
+  '/home': typeof HomeRoute
   '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
   '/pc-chat': typeof PcChatRoute
@@ -241,7 +241,6 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
   '/assistant': typeof AssistantRoute
   '/browser': typeof BrowserRoute
@@ -250,6 +249,7 @@ export interface FileRoutesById {
   '/contacts': typeof ContactsRoute
   '/dashboard': typeof DashboardRoute
   '/drive': typeof DriveRoute
+  '/home': typeof HomeRoute
   '/inventory': typeof InventoryRoute
   '/media': typeof MediaRoute
   '/pc-chat': typeof PcChatRoute
@@ -273,7 +273,6 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/analytics'
     | '/assistant'
     | '/browser'
@@ -282,6 +281,7 @@ export interface FileRouteTypes {
     | '/contacts'
     | '/dashboard'
     | '/drive'
+    | '/home'
     | '/inventory'
     | '/media'
     | '/pc-chat'
@@ -303,7 +303,6 @@ export interface FileRouteTypes {
     | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
     | '/analytics'
     | '/assistant'
     | '/browser'
@@ -312,6 +311,7 @@ export interface FileRouteTypes {
     | '/contacts'
     | '/dashboard'
     | '/drive'
+    | '/home'
     | '/inventory'
     | '/media'
     | '/pc-chat'
@@ -333,7 +333,6 @@ export interface FileRouteTypes {
     | '/api/public/version'
   id:
     | '__root__'
-    | '/'
     | '/analytics'
     | '/assistant'
     | '/browser'
@@ -342,6 +341,7 @@ export interface FileRouteTypes {
     | '/contacts'
     | '/dashboard'
     | '/drive'
+    | '/home'
     | '/inventory'
     | '/media'
     | '/pc-chat'
@@ -364,7 +364,6 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   AnalyticsRoute: typeof AnalyticsRoute
   AssistantRoute: typeof AssistantRoute
   BrowserRoute: typeof BrowserRoute
@@ -373,6 +372,7 @@ export interface RootRouteChildren {
   ContactsRoute: typeof ContactsRoute
   DashboardRoute: typeof DashboardRoute
   DriveRoute: typeof DriveRoute
+  HomeRoute: typeof HomeRoute
   InventoryRoute: typeof InventoryRoute
   MediaRoute: typeof MediaRoute
   PcChatRoute: typeof PcChatRoute
@@ -396,13 +396,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/analytics': {
       id: '/analytics'
       path: '/analytics'
@@ -457,6 +450,13 @@ declare module '@tanstack/react-router' {
       path: '/drive'
       fullPath: '/drive'
       preLoaderRoute: typeof DriveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inventory': {
@@ -596,7 +596,6 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   AnalyticsRoute: AnalyticsRoute,
   AssistantRoute: AssistantRoute,
   BrowserRoute: BrowserRoute,
@@ -605,6 +604,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactsRoute: ContactsRoute,
   DashboardRoute: DashboardRoute,
   DriveRoute: DriveRoute,
+  HomeRoute: HomeRoute,
   InventoryRoute: InventoryRoute,
   MediaRoute: MediaRoute,
   PcChatRoute: PcChatRoute,

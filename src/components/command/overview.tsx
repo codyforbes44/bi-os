@@ -81,7 +81,7 @@ export function Overview() {
             note: "In your workspace",
             Icon: FolderKanban,
             accent: "amber",
-            link: "/",
+            link: "/home",
           },
           {
             label: "Tasks completed",
