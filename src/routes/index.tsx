@@ -36,7 +36,7 @@ function Home() {
     <SiteLayout>
       <section className="site-hero">
         <p className="site-kicker">3ʙɪ OS</p>
-        <h1>The operating system for your business.</h1>
+        <h1>The operating system for your <em>business</em>.</h1>
         <p className="site-lead">Mail, bookings, files, calls and directions — plus your PC and phone — on one calm screen you control from a TV remote, a keyboard or your thumb.</p>
         <div className="site-row">
           <a className="site-btn lg" href="https://3bi.io">Get started free</a>

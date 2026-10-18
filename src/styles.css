@@ -276,3 +276,25 @@ html[data-profile="phone"] .pcs-tv .pcs-tile strong{font-size:44px}
 .site-footer h4{font-weight:600}.site-footer small{grid-column:1/-1;color:var(--muted-foreground);padding-top:24px;border-top:1px solid var(--border)}
 @media (max-width:720px){.site-header nav{display:none}.site-header .site-btn{margin-left:auto}.site-footer{grid-template-columns:1fr 1fr}.site-footer>div:first-child{grid-column:1/-1}}
 @media (min-width:1100px){.site-grid.five{grid-template-columns:repeat(5,1fr)}}
+/* 3ʙɪ brand theme: navy-black, cyan accent, grid + glow */
+:root,.dark{--background:oklch(.13 .02 250);--foreground:oklch(.96 .005 240);--card:oklch(.17 .022 245);--secondary:oklch(.21 .022 245);--primary:oklch(.76 .13 210);--primary-foreground:oklch(.15 .03 230);--muted-foreground:oklch(.68 .02 240);--accent:oklch(.26 .05 215);--border:oklch(.27 .025 240);--destructive:oklch(.68 .17 22);--blue:oklch(.72 .12 240);--amber:oklch(.8 .12 75);--violet:oklch(.74 .1 290);--grid:oklch(.76 .13 210 / 7%);--glow:radial-gradient(60% 50% at 50% 15%,oklch(.76 .13 210 / 16%),transparent 70%);--brand-grid:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/72px 72px;--font-display:"Space Grotesk",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;--wall-aurora:var(--glow),var(--brand-grid),var(--background);--wall-teal:var(--glow),var(--background);--radius:10px}
+h1,h2,h3,.site-logo,.launcher-status strong,.status-clock>strong{font-family:var(--font-display);letter-spacing:-.02em}
+.eyebrow,.site-kicker,.tag,.launcher-ch,.status-clock b,.connection-label{font-family:var(--font-mono);letter-spacing:.22em;text-transform:uppercase}
+.site-kicker{font-size:12px;font-weight:500;opacity:1}
+.site{background:var(--glow),var(--brand-grid),var(--background);background-attachment:fixed}
+.site-hero{background:transparent;animation:none;text-align:left;max-width:1180px;margin:0 auto}
+.site-hero h1{font-weight:700;font-size:clamp(40px,7vw,88px);line-height:1.05;max-width:14ch}
+.site-hero .site-lead{margin-left:0;color:var(--muted-foreground);opacity:1}
+.site-hero .site-row,.site-hero .site-devices{justify-content:flex-start}
+.site-hero h1 em{font-style:normal;color:var(--primary)}
+.site-logo{display:inline-flex;align-items:center;gap:8px}
+.site-btn{border-radius:8px}.site-btn.ghost{background:transparent;color:var(--foreground);border:1px solid var(--border)}
+.site-header nav a{color:var(--muted-foreground)}.site-header nav a:hover,.site-header nav a.on{color:var(--foreground)}
+.site-card{border-radius:12px;background:color-mix(in oklab,var(--card) 80%,transparent)}.site-card svg{color:var(--primary)}
+.command-shell main,.command-shell>main{background:var(--brand-grid)}
+.launcher-card,.launcher-round{--card-tone:var(--primary)}
+.site-hero h1{margin-left:0;margin-right:0}
+.launcher-card{background:linear-gradient(160deg,color-mix(in oklab,var(--primary) 18%,var(--card)),var(--card))!important;color:var(--foreground)!important;border:1px solid color-mix(in oklab,var(--primary) 35%,var(--border))}
+.launcher-card-icon{color:var(--primary);background:color-mix(in oklab,var(--primary) 14%,transparent)}
+.launcher-card small{color:var(--muted-foreground)!important;font-family:var(--font-mono);letter-spacing:.12em}
+.launcher-round{color:var(--primary-foreground)}
