@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -14,6 +15,7 @@ import { CommandProvider } from "@/components/command/context";
 import { CommandShell } from "@/components/command/shell";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
+import { isPublicPath } from "@/lib/site/public";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -81,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Cody’s Command Center" },
+      { title: "3ʙɪ OS" },
       { name: "description", content: "A personal workspace for Cody Forbes." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Cody’s Command Center" },
+      { property: "og:title", content: "3ʙɪ OS" },
       { property: "og:description", content: "A personal workspace for Cody Forbes." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -129,6 +131,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const path = useLocation().pathname;
   useEffect(() => {
     // Offline fallback only in the published app; skip inside the editor preview.
     if (!("serviceWorker" in navigator) || import.meta.env.DEV || window.self !== window.top) return;
@@ -137,8 +140,8 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <CommandProvider><CommandShell><Outlet /></CommandShell><Toaster theme="dark" /></CommandProvider> breaks all child routes. */}
-      <CommandProvider><CommandShell><Outlet /></CommandShell><Toaster theme="dark" /></CommandProvider>
+      {/* Required: nested routes render here. Public marketing pages skip the private shell. */}
+      <CommandProvider>{isPublicPath(path) ? <Outlet /> : <CommandShell><Outlet /></CommandShell>}<Toaster theme="dark" /></CommandProvider>
     </QueryClientProvider>
   );
 }

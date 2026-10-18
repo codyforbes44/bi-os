@@ -102,7 +102,7 @@ export function DashboardScreen() {
         <SignInGate />
       ) : (
         <div className="dash-grid">
-          <Link to="/" className="dash-card">
+          <Link to="/home" className="dash-card">
             <div className="metric-top">
               <span>WEATHER · {c.settings.location.name}</span>
               <CloudSun size={18} />
