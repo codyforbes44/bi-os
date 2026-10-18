@@ -3,7 +3,7 @@ import { PcStatusScreen } from "@/components/command/pc-status";
 
 export const Route = createFileRoute("/pc-status")({
   head: () => ({
-    meta: [
+    meta: [{ property: 'og:image', content: 'https://os.3bi.io/og-pc-status.jpg' }, { name: 'twitter:image', content: 'https://os.3bi.io/og-pc-status.jpg' }, { property: 'og:image:width', content: '1200' }, { property: 'og:image:height', content: '630' }, { property: 'og:image:alt', content: 'PC Status — 3BI OS workspace' }, 
       { title: "PC Status · 3ʙɪ OS" },
       { name: "description", content: "Live CPU, memory, disk and network usage from your PC, with a 10-minute trend." },
       { property: "og:title", content: "PC Status · 3ʙɪ OS" },

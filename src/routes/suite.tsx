@@ -9,7 +9,7 @@ const T = '3BI Suite · 3BI OS';
 const D = 'Open 3BI Mail, Calendar, Drive, Meets and Maps from 3BI OS.';
 
 export const Route = createFileRoute('/suite')({
-  head: () => ({ meta: [{ title: T }, { name: 'description', content: D }, { property: 'og:title', content: T }, { property: 'og:description', content: D }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }] }),
+  head: () => ({ meta: [{ property: 'og:image', content: 'https://os.3bi.io/og-suite.jpg' }, { name: 'twitter:image', content: 'https://os.3bi.io/og-suite.jpg' }, { property: 'og:image:width', content: '1200' }, { property: 'og:image:height', content: '630' }, { property: 'og:image:alt', content: '3BI Suite — 3BI OS workspace' }, { title: T }, { name: 'description', content: D }, { property: 'og:title', content: T }, { property: 'og:description', content: D }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
   component: SuiteScreen,
 });
 
