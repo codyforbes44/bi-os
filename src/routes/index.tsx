@@ -4,10 +4,22 @@ import { SiteLayout, Cta } from "@/components/site/site-layout";
 import { pageHead, PARENT, orgJsonLd } from "@/lib/site/public";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    ...pageHead("/", "3ʙɪ OS — The operating system for your 3ʙɪ business", "Run 3ʙɪ Mail, Calendar, Drive, Meets and Maps from your TV, PC and phone, with live PC status and an assistant that waits for your approval."),
-    scripts: [{ type: "application/ld+json", children: orgJsonLd() }],
-  }),
+  head: () => {
+    const h = pageHead("/", "3ʙɪ OS — The operating system for your 3ʙɪ business", "Run 3ʙɪ Mail, Calendar, Drive, Meets and Maps from your TV, PC and phone, with live PC status and an assistant that waits for your approval.");
+    const img = "https://os.3bi.io/og-home.jpg";
+    return {
+      ...h,
+      meta: [
+        ...h.meta,
+        { property: "og:image", content: img },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: "3ʙɪ OS — The operating system for your business, shown on the TV Desktop." },
+        { name: "twitter:image", content: img },
+      ],
+      scripts: [{ type: "application/ld+json", children: orgJsonLd() }],
+    };
+  },
   component: Home,
 });
 
