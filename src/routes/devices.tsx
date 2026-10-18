@@ -19,6 +19,7 @@ function Devices() {
     <SiteLayout>
       <section className="site-hero small"><p className="site-kicker">Devices</p><h1>One system. Every screen you own.</h1></section>
       <section className="site-section">
+        <h2>Supported devices</h2>
         <div className="site-grid three">
           {DEVICES.map(([I, t, d, n]) => (
             <article key={t} className="site-card"><I /><h3>{t}</h3><p>{d}</p><p className="site-note">{n}</p></article>
