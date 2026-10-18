@@ -96,7 +96,7 @@ export function CommandShell({ children }: { children: ReactNode }) {
   const readings = c.data?.pc?.readings || {};
   const signIn = async (provider: "google" | "lovable") => {
     const r = await lovable.auth.signInWithOAuth(provider, {
-      redirect_uri: window.location.origin,
+      redirect_uri: window.location.origin + (window.location.pathname === "/" ? "/home" : window.location.pathname),
     });
     if (r.error) toast.error(r.error.message);
     else setLogin(false);
@@ -169,7 +169,7 @@ export function CommandShell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <aside className="sidebar">
-        <Link to="/" className="wordmark">
+        <Link to="/home" className="wordmark">
           <span className="wordmark-grid">
             <i />
             <i />

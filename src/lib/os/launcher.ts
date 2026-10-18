@@ -11,7 +11,7 @@ export const LAUNCHER_ITEMS: LauncherItem[] = [
   { id: 'sheets', label: 'Sheets', to: '/sheets', tone: 'green' },
   { id: 'tasks', label: 'Task Manager', to: '/os/tasks', tone: 'violet' },
   { id: 'system', label: 'System', to: '/system', tone: 'cyan' },
-  { id: 'weather', label: 'Weather', to: '/', tone: 'sky' },
+  { id: 'weather', label: 'Weather', to: '/home', tone: 'sky' },
   { id: 'mail', label: 'Mail', to: '/communications', tone: 'red' },
   { id: 'calendar', label: 'Calendar', to: '/calendar', tone: 'blue' },
   { id: 'settings', label: 'Settings', to: '/settings', tone: 'yellow' },
