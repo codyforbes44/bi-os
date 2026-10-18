@@ -61,6 +61,7 @@ const ICONS: Record<string, LucideIcon> = {
   contacts: ContactRound,
   assistant: Sparkles,
   analytics: ChartNoAxesCombined,
+  suite: Blocks,
 };
 const COLS = 4;
 

@@ -24,6 +24,7 @@ import { Route as PcChatRouteImport } from './routes/pc-chat'
 import { Route as PcStatusRouteImport } from './routes/pc-status'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SheetsRouteImport } from './routes/sheets'
+import { Route as SuiteRouteImport } from './routes/suite'
 import { Route as SystemRouteImport } from './routes/system'
 import { Route as TvRouteImport } from './routes/tv'
 import { Route as TvLaunchRouteImport } from './routes/tv-launch'
@@ -112,6 +113,11 @@ const SheetsRoute = SheetsRouteImport.update({
   path: '/sheets',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SuiteRoute = SuiteRouteImport.update({
+  id: '/suite',
+  path: '/suite',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SystemRoute = SystemRouteImport.update({
   id: '/system',
   path: '/system',
@@ -189,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/pc-status': typeof PcStatusRoute
   '/settings': typeof SettingsRoute
   '/sheets': typeof SheetsRoute
+  '/suite': typeof SuiteRoute
   '/system': typeof SystemRoute
   '/tv': typeof TvRoute
   '/tv-launch': typeof TvLaunchRoute
@@ -218,6 +225,7 @@ export interface FileRoutesByTo {
   '/pc-status': typeof PcStatusRoute
   '/settings': typeof SettingsRoute
   '/sheets': typeof SheetsRoute
+  '/suite': typeof SuiteRoute
   '/system': typeof SystemRoute
   '/tv': typeof TvRoute
   '/tv-launch': typeof TvLaunchRoute
@@ -248,6 +256,7 @@ export interface FileRoutesById {
   '/pc-status': typeof PcStatusRoute
   '/settings': typeof SettingsRoute
   '/sheets': typeof SheetsRoute
+  '/suite': typeof SuiteRoute
   '/system': typeof SystemRoute
   '/tv': typeof TvRoute
   '/tv-launch': typeof TvLaunchRoute
@@ -279,6 +288,7 @@ export interface FileRouteTypes {
     | '/pc-status'
     | '/settings'
     | '/sheets'
+    | '/suite'
     | '/system'
     | '/tv'
     | '/tv-launch'
@@ -308,6 +318,7 @@ export interface FileRouteTypes {
     | '/pc-status'
     | '/settings'
     | '/sheets'
+    | '/suite'
     | '/system'
     | '/tv'
     | '/tv-launch'
@@ -337,6 +348,7 @@ export interface FileRouteTypes {
     | '/pc-status'
     | '/settings'
     | '/sheets'
+    | '/suite'
     | '/system'
     | '/tv'
     | '/tv-launch'
@@ -367,6 +379,7 @@ export interface RootRouteChildren {
   PcStatusRoute: typeof PcStatusRoute
   SettingsRoute: typeof SettingsRoute
   SheetsRoute: typeof SheetsRoute
+  SuiteRoute: typeof SuiteRoute
   SystemRoute: typeof SystemRoute
   TvRoute: typeof TvRoute
   TvLaunchRoute: typeof TvLaunchRoute
@@ -488,6 +501,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SheetsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/suite': {
+      id: '/suite'
+      path: '/suite'
+      fullPath: '/suite'
+      preLoaderRoute: typeof SuiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/system': {
       id: '/system'
       path: '/system'
@@ -591,6 +611,7 @@ const rootRouteChildren: RootRouteChildren = {
   PcStatusRoute: PcStatusRoute,
   SettingsRoute: SettingsRoute,
   SheetsRoute: SheetsRoute,
+  SuiteRoute: SuiteRoute,
   SystemRoute: SystemRoute,
   TvRoute: TvRoute,
   TvLaunchRoute: TvLaunchRoute,

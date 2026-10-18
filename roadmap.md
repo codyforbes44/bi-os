@@ -55,3 +55,7 @@
 - [ ] YouTube private playlists; native OS (separate project)
 
 - [x] Add TV Drive viewer with remote playback controls and PDF, text, Word text and spreadsheet reading; signed-in browser upload/open/Back checks passed. Publishing and actual LG codec/remote checks await Cody.
+
+# 3BI OS (plan 2026-10-18)
+- [x] 3BI Suite page and Desktop shortcut for Mail, Calendar, Drive, Meets, Maps
+- [ ] Deep 3BI connections (bookings, Drive sync, Meets join) — waiting: 3BI app access/API details from Cody
