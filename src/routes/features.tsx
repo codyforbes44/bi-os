@@ -20,6 +20,7 @@ function Features() {
     <SiteLayout>
       <section className="site-hero small"><p className="site-kicker">Features</p><h1>Everything on one screen.</h1></section>
       <section className="site-section">
+        <h2>Workspace features</h2>
         <div className="site-grid two">
           {GROUPS.map(([t, items]) => (
             <article key={t} className="site-card"><h3>{t}</h3><ul>{items.map((i) => <li key={i}>{i}</li>)}</ul></article>

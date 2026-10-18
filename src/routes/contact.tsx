@@ -12,7 +12,7 @@ function Contact() {
     <SiteLayout>
       <section className="site-hero small">
         <p className="site-kicker">Contact</p>
-        <h1>We're here to help.</h1>
+        <h1>Contact 3ʙɪ OS support.</h1>
         <p className="site-lead">Questions about your setup? Call, text or email us.</p>
         <div className="site-row">
           <a className="site-btn lg" href={CONTACT.tel}>Call {CONTACT.phone}</a>
