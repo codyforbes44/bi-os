@@ -1,7 +1,7 @@
 {
-  "name": "Cody's Command Center",
-  "short_name": "Command",
-  "description": "A personal workspace for Cody Forbes.",
+  "name": "3ʙɪ OS",
+  "short_name": "OS",
+  "description": "Your TV, PC and phone workspace, made by Ʒʙɪ (3BI) in Durant, OK.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

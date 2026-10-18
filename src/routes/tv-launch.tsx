@@ -5,9 +5,9 @@ import { parseTvStart, TV_FLAG_KEY, TV_START_KEY, TV_START_PATH } from "@/lib/os
 export const Route = createFileRoute("/tv-launch")({
   head: () => ({
     meta: [
-      { title: "Opening · Cody’s Command Center" },
+      { title: "Opening · 3ʙɪ OS" },
       { name: "description", content: "Starting the Command Center TV app on your chosen opening page." },
-      { property: "og:title", content: "Opening · Cody’s Command Center" },
+      { property: "og:title", content: "Opening · 3ʙɪ OS" },
       { property: "og:description", content: "Starting the Command Center TV app." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

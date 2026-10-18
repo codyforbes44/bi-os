@@ -1,4 +1,5 @@
 import { LogoMark } from "@/components/site/logo-mark";
+import { CONTACT, PARENT, SUPPORT_EMAIL } from "@/lib/site/public";
 import { UpdatePill } from "./update-pill";
 import { RemoteControl } from "./remote";
 import { Link, useLocation } from "@tanstack/react-router";
@@ -173,7 +174,7 @@ export function CommandShell({ children }: { children: ReactNode }) {
         <Link to="/home" className="wordmark">
           <LogoMark size={26} className="wordmark-mark" />
           <div>
-            COMMAND<span>CODY FORBES</span>
+            OS<span>by {PARENT.name} (3BI)</span>
           </div>
         </Link>
         <span className="nav-caption">WORKSPACE</span>
@@ -211,6 +212,8 @@ export function CommandShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="sidebar-bottom">
+          <a href={PARENT.url}>Part of {PARENT.name} (3BI)</a>
+          <Link to="/contact">Help & contact</Link>
           <div className="system-label">
             <span className="status-dot" />
             {pcFresh ? "Windows connected" : "Windows offline"}
@@ -363,6 +366,7 @@ export function CommandShell({ children }: { children: ReactNode }) {
                 ? "Your connected services are private."
                 : "Sign in with the Google account connected to this workspace."}
             </p>
+            <p className="muted">Need help? <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> · <a href={CONTACT.tel}>{CONTACT.phone}</a></p>
             {c.session ? (
               <Button
                 onClick={() => {
