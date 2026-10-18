@@ -1,3 +1,4 @@
+import { useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
 import { timeZones } from "@/lib/time/format";
 import { useServerFn } from "@tanstack/react-start";
@@ -20,6 +21,7 @@ export function SettingsSources() {
   return <SourcesForm key={c.session?.user.id || "signed-out"} />;
 }
 function SourcesForm() {
+  const hydrated = useHydrated();
   const c = useCommand();
   const [draft, setDraft] = useState<WorkspaceSettings>(c.settings);
   const [query, setQuery] = useState("");
@@ -141,7 +143,7 @@ function SourcesForm() {
               required
             />
             <datalist id="tz-options">
-              {timeZones.map((z) => (
+              {hydrated && timeZones.map((z) => (
                 <option key={z} value={z} />
               ))}
             </datalist>
