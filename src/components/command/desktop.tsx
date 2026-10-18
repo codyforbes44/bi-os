@@ -131,6 +131,7 @@ export function DesktopScreen() {
       onKeyDown={onKey}
       style={wallUrl ? { backgroundImage: `linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.35)), url("${wallUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
     >
+      <h1 className="sr-only">Desktop</h1>
       <header className="launcher-status">
         <div className="min-w-0">
           <strong>{c.now ? formatClock(c.now, c.timeZone, c.clockFormat) : "\u00a0"}</strong>
