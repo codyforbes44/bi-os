@@ -1,4 +1,5 @@
 # Command center
+- [x] Finish Google Search Console: published and confirmed verification tag, verified os.3bi.io with owner access, added root property and submitted existing sitemap; Google downloaded all five submitted URLs with zero errors or warnings.
 - [x] Audit and update official parent-brand contacts, support channels, legal links and page metadata; preserve private owner access. Verified call/SMS/email links, company schema, phone layout, BookMe production response and 12 tests. No local legal pages, SMS disclosures or support notification senders exist; external policies on 3bi.io remain outside this project.
 - [x] Fix PDF reader server bundling failure with a compiled client-only boundary; automatic compilation passed, 11 regression tests passed, and a real PDF rendered through its worker in Chromium.
 - [x] Add Android foreground phone readings; signed-in browser test verified save, stop, reload and PC Chat answer. Actual Android sensor check awaits Cody’s phone; publish before phone use.
