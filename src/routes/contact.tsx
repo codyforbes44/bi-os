@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/site-layout";
 import { CONTACT, PARENT, pageHead, SUPPORT_EMAIL } from "@/lib/site/public";
+import shareImage from "@/assets/share-contact.jpg";
 
 export const Route = createFileRoute("/contact")({
-  head: () => pageHead("/contact", "Contact — 3ʙɪ OS", "Call or text Ʒʙɪ (3BI) at 580-238-4777 or email support@3bi.io. Local AI resources in Durant, OK, serving Bryan County and Texoma."),
+  head: () => pageHead("/contact", "Contact — 3ʙɪ OS", "Call or text Ʒʙɪ (3BI) at 580-238-4777 or email support@3bi.io. Local AI resources in Durant, OK, serving Bryan County and Texoma.", { url: "https://os.3bi.io/og-contact.jpg", alt: "Talk to 3BI OS support: 580-238-4777 and support@3bi.io." }),
   component: Contact,
 });
 
@@ -21,6 +22,9 @@ function Contact() {
         </div>
         <p className="site-note">{PARENT.name} (3BI) · Local AI resources in {CONTACT.location}<br />Serving {CONTACT.serviceArea}</p>
         <a href={PARENT.url}>Visit 3bi.io</a>
+      </section>
+      <section className="site-section narrow">
+        <img src={shareImage} alt="Talk to 3BI OS support: 580-238-4777 and support@3bi.io." width={1200} height={630} loading="lazy" className="block h-auto w-full" />
       </section>
     </SiteLayout>
   );
