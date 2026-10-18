@@ -137,8 +137,8 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <CommandProvider><CommandShell><Outlet /></CommandShell><Toaster theme="dark" /></CommandProvider> breaks all child routes. */}
-      <CommandProvider><CommandShell><Outlet /></CommandShell><Toaster theme="dark" /></CommandProvider>
+      {/* Required: nested routes render here. Public marketing pages skip the private shell. */}
+      <CommandProvider>{isPublicPath(path) ? <Outlet /> : <CommandShell><Outlet /></CommandShell>}<Toaster theme="dark" /></CommandProvider>
     </QueryClientProvider>
   );
 }
