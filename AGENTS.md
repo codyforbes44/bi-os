@@ -31,3 +31,4 @@
 - Public marketing pages are listed in src/lib/site/public.ts and render outside the command shell; the owner Overview lives at /home — keeps visitors away from private screens.
 - Keep public company contacts and parent identity in src/lib/site/public.ts, separate from owner authentication and user-selected mail settings — prevents brand updates from changing private access or personal sending behavior.
 - Public-page share images use the optional image argument of pageHead; render the same image on its page and keep an optimized public copy for stable absolute sharing URLs — prevents mismatched or unavailable previews.
+- Private workspace share previews are static page-title artwork with no account records or screenshots; leaf routes supply explicit absolute image URLs — keeps public link previews independent of private service access.

@@ -1,6 +1,6 @@
 # Command center
 - [x] Create approved Features, Devices, About and Contact share images; matching on-page images and absolute sharing tags verified at phone/computer sizes, nine tests passed. Publish to make them live.
-- [ ] Remaining share-image finding covers private workspace routes too — no suitable public imagery to reuse, and approval covered four public pages only; leave composite finding unresolved rather than expose private data or add unrelated images.
+- [x] Complete approved private-page previews with 23 distinct title-based artworks using no personal records; verify all page sharing tags and request publishing approval.
 - [ ] Homepage Google indexing — verified discovered/not indexed through Cody's Search Console; sitemap downloaded with zero errors and homepage links/canonical already correct. Awaiting Google's crawl; indexing requests require direct Search Console access.
 - [x] Correct SEO heading hierarchy on Contact, Features and Devices and replace generic share descriptions on nine workspace pages; verified unique rendered metadata on all 28 content routes and heading hierarchy at computer/phone sizes. Live changes require publishing.
 - [x] Finish Google Search Console: published and confirmed verification tag, verified os.3bi.io with owner access, added root property and submitted existing sitemap; Google downloaded all five submitted URLs with zero errors or warnings.

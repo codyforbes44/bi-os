@@ -4,13 +4,13 @@ import { parseTvStart, TV_FLAG_KEY, TV_START_KEY, TV_START_PATH } from "@/lib/os
 
 export const Route = createFileRoute("/tv-launch")({
   head: () => ({
-    meta: [
+    meta: [{ property: 'og:image', content: 'https://os.3bi.io/og-tv-launch.jpg' }, { name: 'twitter:image', content: 'https://os.3bi.io/og-tv-launch.jpg' }, { property: 'og:image:width', content: '1200' }, { property: 'og:image:height', content: '630' }, { property: 'og:image:alt', content: 'Opening — 3BI OS workspace' }, 
       { title: "Opening · 3ʙɪ OS" },
       { name: "description", content: "Starting the Command Center TV app on your chosen opening page." },
       { property: "og:title", content: "Opening · 3ʙɪ OS" },
       { property: "og:description", content: "Starting the Command Center TV app." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
     ],
   }),
