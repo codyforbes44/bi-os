@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useCommand } from "@/components/command/context";
 import { SUITE_APPS } from "@/lib/os/suite";
-import { SUPPORT_EMAIL } from "@/lib/site/public";
+import { PARENT, SUPPORT_EMAIL } from "@/lib/site/public";
 
 const NAV = [
   ["/features", "Features"],
@@ -16,7 +16,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="site">
       <header className="site-header">
-        <Link to="/" className="site-logo">3ʙɪ <span>OS</span></Link>
+        <div className="site-brand">
+          <Link to="/" className="site-logo">3ʙɪ <span>OS</span></Link>
+          <a href={PARENT.url} className="site-by">by {PARENT.name}</a>
+        </div>
         <nav aria-label="Main">
           {NAV.map(([to, l]) => (
             <Link key={to} to={to} activeProps={{ className: "on" }}>{l}</Link>
@@ -40,12 +43,20 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           {SUITE_APPS.map((a) => <a key={a.id} href={a.url}>{a.name}</a>)}
         </div>
         <div>
+          <h4>Company</h4>
+          <a href={PARENT.url}>3ʙɪ</a>
+          <a href={PARENT.links.business}>Business</a>
+          <a href={PARENT.links.contact}>Contact 3ʙɪ</a>
+          <a href={PARENT.links.install}>Download 3ʙɪ</a>
+        </div>
+        <div>
           <h4>Legal</h4>
-          <a href="https://3bi.io/privacy">Privacy</a>
-          <a href="https://3bi.io/terms">Terms</a>
+          <a href={PARENT.links.privacy}>Privacy</a>
+          <a href={PARENT.links.terms}>Terms</a>
+          <a href={PARENT.links.aup}>Acceptable use</a>
           <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
         </div>
-        <small>© {new Date().getFullYear()} 3ʙɪ. All rights reserved.</small>
+        <small>3ʙɪ OS is a product of <a href={PARENT.url}>3ʙɪ</a>. © {new Date().getFullYear()} 3ʙɪ. All rights reserved.</small>
       </footer>
     </div>
   );

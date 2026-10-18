@@ -1,10 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Tv, Monitor, Smartphone, Mail, CalendarDays, HardDrive, Video, MapPin, Gamepad2, Activity, Sparkles, FolderLock, ShieldCheck, EyeOff, BadgeCheck } from "lucide-react";
 import { SiteLayout, Cta } from "@/components/site/site-layout";
-import { pageHead } from "@/lib/site/public";
+import { pageHead, PARENT, orgJsonLd } from "@/lib/site/public";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("/", "3ʙɪ OS — The operating system for your 3ʙɪ business", "Run 3ʙɪ Mail, Calendar, Drive, Meets and Maps from your TV, PC and phone, with live PC status and an assistant that waits for your approval."),
+  head: () => ({
+    ...pageHead("/", "3ʙɪ OS — The operating system for your 3ʙɪ business", "Run 3ʙɪ Mail, Calendar, Drive, Meets and Maps from your TV, PC and phone, with live PC status and an assistant that waits for your approval."),
+    scripts: [{ type: "application/ld+json", children: orgJsonLd() }],
+  }),
   component: Home,
 });
 
@@ -39,6 +42,7 @@ function Home() {
           <a className="site-btn lg" href="https://3bi.io">Get started free</a>
           <Link className="site-btn ghost lg" to="/features">See what it does</Link>
         </div>
+        <p className="site-note">A 3ʙɪ product · Uses your 3ʙɪ account</p>
         <div className="site-devices">
           {[[Tv, "TV"], [Monitor, "PC"], [Smartphone, "Phone"]].map(([I, l]: any) => (
             <span key={l}><I size={18} /> {l}</span>
@@ -73,6 +77,16 @@ function Home() {
           {[[ShieldCheck, "Private by default", "Your data is visible only to your signed-in account."], [EyeOff, "No ads", "No tracking for advertising, ever."], [BadgeCheck, "You approve AI", "Suggestions wait for your review before anything changes."]].map(([I, t, d]: any) => (
             <article key={t} className="site-card"><I /><h3>{t}</h3><p>{d}</p></article>
           ))}
+        </div>
+      </section>
+
+      <section className="site-section narrow">
+        <p className="site-kicker">From the makers of 3ʙɪ</p>
+        <h2>Built by the company behind your suite.</h2>
+        <p className="site-lead">3ʙɪ OS is made by 3ʙɪ, the business suite founded in {PARENT.founded} by {PARENT.founder}. One 3ʙɪ account, no ads, and AI that only acts after you approve.</p>
+        <div className="site-row">
+          <a className="site-btn" href={PARENT.url}>Visit 3bi.io</a>
+          <a className="site-btn ghost" href={PARENT.links.business}>About 3ʙɪ</a>
         </div>
       </section>
 
