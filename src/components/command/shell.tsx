@@ -189,7 +189,7 @@ export function CommandShell({ children }: { children: ReactNode }) {
               asChild
               className={`nav-link ${path === to ? "active" : ""}`}
             >
-              <Link to={to}>
+              <Link to={to} aria-label={label} aria-current={path === to ? "page" : undefined}>
                 <Icon size={18} />
                 <span>{label}</span>
                 {path === to && <i />}
@@ -206,7 +206,7 @@ export function CommandShell({ children }: { children: ReactNode }) {
               asChild
               className={`nav-link ${path === to ? "active" : ""}`}
             >
-              <Link to={to}>
+              <Link to={to} aria-label={label} aria-current={path === to ? "page" : undefined}>
                 <Icon size={18} />
                 <span>{label}</span>
                 {path === to && <i />}
@@ -330,7 +330,7 @@ export function CommandShell({ children }: { children: ReactNode }) {
           />
         ) : (
           <div className="dock-controls">
-            <Link to="/media" className="dock-play">
+            <Link to="/media" className="dock-play" aria-label="Open media">
               <Music2 size={21} />
             </Link>
             <span>Choose a video</span>
