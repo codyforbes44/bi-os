@@ -1,3 +1,4 @@
+import { useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
 import { timeZones } from "@/lib/time/format";
 import { useServerFn } from "@tanstack/react-start";
@@ -141,7 +142,7 @@ function SourcesForm() {
               required
             />
             <datalist id="tz-options">
-              {timeZones.map((z) => (
+              {hydrated && timeZones.map((z) => (
                 <option key={z} value={z} />
               ))}
             </datalist>
