@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { LogoMark } from "./logo-mark";
 import { useCommand } from "@/components/command/context";
 import { SUITE_APPS } from "@/lib/os/suite";
-import { PARENT, SUPPORT_EMAIL } from "@/lib/site/public";
+import { CONTACT, PARENT, SUPPORT_EMAIL } from "@/lib/site/public";
 
 const NAV = [
   ["/features", "Features"],
@@ -33,6 +33,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div>
           <Link to="/" className="site-logo" aria-label="3ʙɪ OS home"><LogoMark size={26} /> <span>OS</span></Link>
           <p>The operating system for your 3ʙɪ business — on your TV, PC and phone.</p>
+          <p>{PARENT.name} (3BI) · Local AI resources<br />{CONTACT.location} · {CONTACT.serviceArea}</p>
         </div>
         <div>
           <h4>Product</h4>
@@ -45,9 +46,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
         <div>
           <h4>Company</h4>
-          <a href={PARENT.url}>3ʙɪ</a>
+          <a href={PARENT.url}>{PARENT.name} (3BI)</a>
           <a href={PARENT.links.business}>Business</a>
-          <a href={PARENT.links.contact}>Contact 3ʙɪ</a>
+          <Link to="/contact">Contact {PARENT.name}</Link>
           <a href={PARENT.links.install}>Download 3ʙɪ</a>
         </div>
         <div>
@@ -56,8 +57,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <a href={PARENT.links.terms}>Terms</a>
           <a href={PARENT.links.aup}>Acceptable use</a>
           <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+          <a href={CONTACT.tel}>Call {CONTACT.phone}</a>
+          <a href={CONTACT.sms}>Text {CONTACT.phone}</a>
         </div>
-        <small>3ʙɪ OS is a product of <a href={PARENT.url}>3ʙɪ</a>. © {new Date().getFullYear()} 3ʙɪ. All rights reserved.</small>
+        <small>3ʙɪ OS is a product of <a href={PARENT.url}>{PARENT.name} (3BI)</a>. © {new Date().getFullYear()} {PARENT.name}. All rights reserved.</small>
       </footer>
     </div>
   );

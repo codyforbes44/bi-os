@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/site-layout";
-import { pageHead, SUPPORT_EMAIL } from "@/lib/site/public";
+import { CONTACT, PARENT, pageHead, SUPPORT_EMAIL } from "@/lib/site/public";
 
 export const Route = createFileRoute("/contact")({
-  head: () => pageHead("/contact", "Contact — 3ʙɪ OS", "Questions about 3ʙɪ OS? Email the 3ʙɪ support team."),
+  head: () => pageHead("/contact", "Contact — 3ʙɪ OS", "Call or text Ʒʙɪ (3BI) at 580-238-4777 or email support@3bi.io. Local AI resources in Durant, OK, serving Bryan County and Texoma."),
   component: Contact,
 });
 
@@ -13,8 +13,14 @@ function Contact() {
       <section className="site-hero small">
         <p className="site-kicker">Contact</p>
         <h1>We're here to help.</h1>
-        <p className="site-lead">Email us and a real person will reply.</p>
-        <a className="site-btn lg" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+        <p className="site-lead">Questions about your setup? Call, text or email us.</p>
+        <div className="site-row">
+          <a className="site-btn lg" href={CONTACT.tel}>Call {CONTACT.phone}</a>
+          <a className="site-btn ghost lg" href={CONTACT.sms}>Text {CONTACT.phone}</a>
+          <a className="site-btn ghost lg" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+        </div>
+        <p className="site-note">{PARENT.name} (3BI) · Local AI resources in {CONTACT.location}<br />Serving {CONTACT.serviceArea}</p>
+        <a href={PARENT.url}>Visit 3bi.io</a>
       </section>
     </SiteLayout>
   );
