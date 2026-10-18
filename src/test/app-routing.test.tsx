@@ -15,3 +15,15 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 });
+
+describe("Public site", () => {
+  it("serves the Overview at /home and treats marketing pages as public", async () => {
+    const { isPublicPath } = await import("@/lib/site/public");
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/home").at(-1)?.routeId).toBe("/home");
+    expect(isPublicPath("/")).toBe(true);
+    expect(isPublicPath("/features")).toBe(true);
+    expect(isPublicPath("/home")).toBe(false);
+    expect(isPublicPath("/drive")).toBe(false);
+  });
+});

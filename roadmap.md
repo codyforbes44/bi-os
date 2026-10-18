@@ -59,3 +59,4 @@
 # 3BI OS (plan 2026-10-18)
 - [x] 3BI Suite page and Desktop shortcut for Mail, Calendar, Drive, Meets, Maps
 - [ ] Deep 3BI connections (bookings, Drive sync, Meets join) — waiting: 3BI app access/API details from Cody
+- [x] Public website: marketing home, features, devices, about, contact, footer with 3bi.io Privacy/Terms; Overview moved to /home
