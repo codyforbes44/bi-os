@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { locationSchema, normalizeSettings, settingsSchema } from './settings';
 import { isOwner, requireOwner } from './owner';
 import { dedupeEvents, startOfToday, type CalendarEvent } from '@/lib/time/format';
+import { openMeteoUrl, parseNws, parseOpenMeteo, type Weather } from './weather';
 /** How far ahead the agenda reads, so yearly events do not repeat for decades. */
 const CALENDAR_WINDOW_DAYS = 365;
 

@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { readCommand, saveEntry, deleteEntry, getWeather, calendarChanged } from "@/lib/command/services.functions";
 import { normalizeSettings } from "@/lib/command/settings";
+import { openMeteoUrl, parseOpenMeteo } from "@/lib/command/weather";
 import { getServerTime } from "@/lib/time/time.functions";
 import { usePhoneSharing } from '@/lib/mobile/use-phone-sharing';
 import {
@@ -130,13 +131,21 @@ export function CommandProvider({ children }: { children: ReactNode }) {
   const settings = normalizeSettings(entries.find((e) => e.kind === "settings")?.payload);
   const weather = useQuery({
     queryKey: ["weather", settings.location, settings.temperatureUnit],
-    queryFn: () =>
-      weatherFn({
+    queryFn: async () => {
+      const fromServer = await weatherFn({
         data: { location: settings.location, temperatureUnit: settings.temperatureUnit },
-      }),
+      }).catch(() => null);
+      if (fromServer) return fromServer;
+      // Backup: ask the weather service straight from this device.
+      const r = await fetch(openMeteoUrl({ ...settings.location, temperatureUnit: settings.temperatureUnit }));
+      const value = r.ok ? parseOpenMeteo(await r.json()) : null;
+      if (!value) throw new Error("Weather unavailable");
+      return value;
+    },
+    placeholderData: (prev) => prev,
     staleTime: 600_000,
     refetchInterval: 900_000,
-    retry: 1,
+    retry: 2,
   });
 
   const refresh = useCallback(
