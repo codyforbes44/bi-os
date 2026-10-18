@@ -293,3 +293,8 @@ h1,h2,h3,.site-logo,.launcher-status strong,.status-clock>strong{font-family:var
 .site-card{border-radius:12px;background:color-mix(in oklab,var(--card) 80%,transparent)}.site-card svg{color:var(--primary)}
 .command-shell main,.command-shell>main{background:var(--brand-grid)}
 .launcher-card,.launcher-round{--card-tone:var(--primary)}
+.site-hero h1{margin-left:0;margin-right:0}
+.launcher-card{background:linear-gradient(160deg,color-mix(in oklab,var(--primary) 18%,var(--card)),var(--card))!important;color:var(--foreground)!important;border:1px solid color-mix(in oklab,var(--primary) 35%,var(--border))}
+.launcher-card-icon{color:var(--primary);background:color-mix(in oklab,var(--primary) 14%,transparent)}
+.launcher-card small{color:var(--muted-foreground)!important;font-family:var(--font-mono);letter-spacing:.12em}
+.launcher-round{color:var(--primary-foreground)}
