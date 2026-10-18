@@ -58,7 +58,17 @@ export const createEvent=createServerFn({method:'POST'}).middleware([requireSupa
 export const searchLocations=createServerFn({method:'GET'}).inputValidator(z.object({query:z.string().trim().min(2).max(120)})).handler(async({data})=>{
  const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?${new URLSearchParams({name:data.query,count:'8',language:'en',format:'json'})}`);if(!r.ok)throw new Error('Location search is unavailable');const d=await r.json();return (d.results||[]).map((v:any)=>({name:[v.name,v.admin1,v.country].filter(Boolean).join(', '),latitude:v.latitude,longitude:v.longitude,timeZone:v.timezone||'UTC'}));
 });
-export const getWeather=createServerFn({method:'GET'}).inputValidator(z.object({location:locationSchema,temperatureUnit:z.enum(['fahrenheit','celsius'])})).handler(async({data})=>{try{const params=new URLSearchParams({latitude:String(data.location.latitude),longitude:String(data.location.longitude),temperature_unit:data.temperatureUnit,current:'temperature_2m,weather_code,wind_speed_10m',daily:'temperature_2m_max,temperature_2m_min',wind_speed_unit:'mph',timezone:data.location.timeZone,forecast_days:'1'});const r=await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);if(!r.ok)return null;const d=await r.json();return {temperature:d.current.temperature_2m,code:d.current.weather_code,high:d.daily.temperature_2m_max[0],low:d.daily.temperature_2m_min[0],time:d.current.time};}catch{return null;}});
+const weatherCache=new Map<string,{at:number;value:Weather}>();
+const UA={'User-Agent':'CommandCenter (os.3bi.io, codyforbes@gmail.com)',Accept:'application/json'};
+async function getJson(url:string,headers:Record<string,string>=UA){for(let i=0;i<2;i++){try{const r=await fetch(url,{headers,signal:AbortSignal.timeout(8000)});if(r.ok)return await r.json();console.error(`Weather ${new URL(url).host} [${r.status}] ${(await r.text()).slice(0,200)}`);}catch(e){console.error(`Weather ${new URL(url).host} failed`,e);}}return null;}
+export const getWeather=createServerFn({method:'POST'}).inputValidator(z.object({location:locationSchema,temperatureUnit:z.enum(['fahrenheit','celsius'])})).handler(async({data})=>{
+ const q={latitude:data.location.latitude,longitude:data.location.longitude,timeZone:data.location.timeZone,temperatureUnit:data.temperatureUnit};
+ const key=JSON.stringify(q);
+ let value=parseOpenMeteo(await getJson(openMeteoUrl(q)));
+ if(!value){const pts=await getJson(`https://api.weather.gov/points/${q.latitude.toFixed(4)},${q.longitude.toFixed(4)}`,{...UA,Accept:'application/geo+json'});const url=pts?.properties?.forecastHourly;if(url)value=parseNws(await getJson(url,{...UA,Accept:'application/geo+json'}),q.temperatureUnit);}
+ if(value){weatherCache.set(key,{at:Date.now(),value});return value;}
+ const cached=weatherCache.get(key);return cached&&Date.now()-cached.at<3_600_000?cached.value:null;
+});
 export const pairPC=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{await requireOwner(context);const bytes=crypto.getRandomValues(new Uint8Array(32));const token=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),x=>x.toString(16).padStart(2,'0')).join('');const {supabaseAdmin}=await import('@/integrations/supabase/client.server');const r=await supabaseAdmin.from('pc_connections').upsert({user_id:context.userId,token_hash:hash,readings:{},updated_at:null});if(r.error)throw new Error(r.error.message);return {token};});
 
 /** Cheap change check: has anything in the calendar changed since `since`? Used to refresh the agenda within seconds. */
