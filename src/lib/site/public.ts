@@ -5,8 +5,8 @@ export const SITE = 'https://os.3bi.io';
 export const SUPPORT_EMAIL = 'support@3bi.io';
 export const SYSTEM_EMAIL = 'x@3bi.io';
 export const CONTACT = {
-  phone: '580-238-4777', telephone: '+15802384777',
-  tel: 'tel:+15802384777', sms: 'sms:+15802384777',
+  phone: '580-217-8444', telephone: '+15802178444',
+  tel: 'tel:+15802178444', sms: 'sms:+15802178444',
   location: 'Durant, OK', serviceArea: 'Bryan County & Texoma region',
 } as const;
 export const BOOKME_URL = 'https://bookme.bet';
