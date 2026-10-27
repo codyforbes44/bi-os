@@ -8,11 +8,11 @@ describe('official company details', () => {
     expect(PARENT.url).toBe('https://3bi.io');
   });
   it('uses the official call number and dial link', () => {
-    expect(CONTACT.phone).toBe('580-238-4777');
-    expect(CONTACT.tel).toBe('tel:+15802384777');
+    expect(CONTACT.phone).toBe('580-217-8444');
+    expect(CONTACT.tel).toBe('tel:+15802178444');
   });
   it('uses the official SMS link', () => {
-    expect(CONTACT.sms).toBe('sms:+15802384777');
+    expect(CONTACT.sms).toBe('sms:+15802178444');
   });
   it('keeps support and system addresses distinct', () => {
     expect(SUPPORT_EMAIL).toBe('support@3bi.io');
@@ -28,7 +28,7 @@ describe('official company details', () => {
   it('publishes official support details in organization data', () => {
     const [org] = JSON.parse(orgJsonLd());
     expect(org.email).toBe('support@3bi.io');
-    expect(org.telephone).toBe('+15802384777');
+    expect(org.telephone).toBe('+15802178444');
     expect(org.address.addressLocality).toBe('Durant');
     expect(org.areaServed).toEqual(['Durant, OK', 'Bryan County', 'Texoma region']);
   });
